@@ -15,9 +15,9 @@ Känner du till den där känslan när du väntar på något spännande? Som nä
 
 ## Utforska asynkrona metoder
 
-Låt oss ta oss tid att förstå vad asynkrona metoder faktiskt är och hur de fungerar i Java. Traditionellt sett skulle en metod blockera huvudtråden i applikationen tills dess att metoden var klar. Detta kan göra applikationen seg och långsam, vilket inte är kul för någon. Men med asynkrona metoder i Java behöver vi inte vänta på att en metod ska avslutas innan vi fortsätter med andra operationer. Istället kan vi använda nyckelordet `Runnable` tillsammans med `Thread` för att ange att en metod ska köras asynkront.
+Låt oss ta oss tid att förstå vad asynkrona metoder faktiskt är och hur de fungerar i Java. Traditionellt sett skulle en metod blockera huvudtråden i applikationen tills dess att metoden var klar. Detta kan göra applikationen seg och långsam, vilket inte är kul för någon. Men med asynkrona metoder i Java behöver vi inte vänta på att en metod ska avslutas innan vi fortsätter med andra operationer. Istället kan vi använda gränssnittet `Runnable` tillsammans med en `Thread` för att köra kod asynkront.
 
-När en metod är markerad som `Runnable`, kommer den att returnera ett `Thread`-objekt som representerar den asynkrona operationen. Det betyder att när vi väntar på att den asynkrona operationen ska slutföras, släpps tråden som kör metoden och andra operationer kan utföras parallellt. Precis som att hoppa på en spårvagn och se flera sevärdheter på en och samma gång!
+En `Runnable` beskriver jobbet som ska göras. När du lämnar den till en `Thread` och anropar `start()` körs jobbet i en egen tråd, medan resten av programmet fortsätter. Behöver du vänta in resultatet anropar du `join()`. Precis som att hoppa på en spårvagn och se flera sevärdheter på en och samma gång!
 
 ## När ska man använda asynkrona metoder?
 
@@ -39,11 +39,9 @@ Precis som i den spännande världen av superhjältar finns det både fördelar 
 
 ### Begränsningar:
 
-1. **Komplexitet**: Som en mästarkodare vet du att med stora krafter kommer stort ansvar. Asynkron programmering kan vara mer komplex än synkron programmering, särskilt när det gäller att hantera fel och synchronisering mellan olika operationer. Men misströsta inte! Med övning blir du en expert på att hantera komplexitet som den mästare du är!
+1. **Komplexitet**: Som en mästarkodare vet du att med stora krafter kommer stort ansvar. Asynkron programmering kan vara mer komplex än synkron programmering, särskilt när det gäller att hantera fel och synkronisering mellan olika operationer. Men misströsta inte! Med övning blir du en expert på att hantera komplexitet som den mästare du är!
 
-2. **Ökad CPU-användning**: Att använda asynkrona metoder kan göra applikationen snabbare, men det kan också resultera i en ökad CPU-användning på grund av överhead för att starta och hantera nya tr
-
-ådar eller arbetsenheter. Se till att du använder dina superkrafter med omsorg för att undvika onödig resursanvändning.
+2. **Ökad CPU-användning**: Att använda asynkrona metoder kan göra applikationen snabbare, men det kan också resultera i en ökad CPU-användning på grund av överhead för att starta och hantera nya trådar eller arbetsenheter. Se till att du använder dina superkrafter med omsorg för att undvika onödig resursanvändning.
 
 3. **Felhantering**: Att hantera fel i asynkrona metoder kan vara en utmaning, särskilt när flera operationer körs samtidigt. Men oroa dig inte! Med din superhjältestatus kommer du att lära dig att hantera fel på ett elegant sätt och säkerställa att din applikation fungerar felfritt.
 

@@ -32,13 +32,13 @@ for (int i = 1; i <= 5; i++) {
 
 I exemplet ovan initieras räknaren (variabeln) `i` till 1. Sedan kontrolleras villkoret `i <= 5`. Om villkoret är sant, skrivs värdet på räknaren ut och räknaren ökar med ett steg. Detta upprepas tills villkoret är falskt, dvs. när räknaren når värdet 6.
 
-´´´text
+```text
 1
 2
 3
 4
 5
-´´´
+```
 
 ## Fördelar
 

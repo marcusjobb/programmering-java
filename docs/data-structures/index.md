@@ -30,7 +30,7 @@ System.out.println(avengers[0]);  // Output: Iron Man
 En lista är en dynamisk samling av element av samma datatyp. Till skillnad från en array kan storleken på en lista ändras dynamiskt när element läggs till eller tas bort. Listor tillhandahåller också en mängd användbara metoder för att söka, sortera och manipulera elementen i listan. Listor används när du behöver en samling av element som kan ändras i storlek under körningstid.
 
 ```java
-List<int> numbers = new ArrayList<>(Arrays.asList(1, 2, 3, 4, 5));
+List<Integer> numbers = new ArrayList<>(Arrays.asList(1, 2, 3, 4, 5));
 numbers.add(6);
 System.out.println(numbers.size());  // Output: 6
 ```

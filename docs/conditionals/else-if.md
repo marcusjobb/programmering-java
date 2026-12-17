@@ -6,7 +6,9 @@ nav_order: 20
 ---
 # Else if
 
-## Introduktion I Detta avsnitt kommer vi att utforska den viktiga
+## Introduktion
+
+I detta avsnitt kommer vi att utforska den viktiga
 programmeringskonstruktionen "Else if" i Java. Vi kommer att upptäcka hur denna
 konstruktion erbjuder flexibilitet och tydlighet när det gäller att hantera
 olika villkor och beslut. "Else if" är användbart i olika situationer där vi

@@ -47,10 +47,10 @@ FTPFile[] files = client.listFiles();
 
 ## Skapa en ny fil
 
-För att skapa en ny fil på servern använder du metoden `bigFile`:
+För att skapa en ny fil på servern använder du metoden `storeFile`:
 
 ```java
-client.bigFile("new_file.txt", new ByteArrayInputStream("".getBytes()));
+client.storeFile("new_file.txt", new ByteArrayInputStream("".getBytes()));
 ```
 
 ## Läsa en fil
@@ -71,10 +71,10 @@ client.deleteFile("file_to_delete.txt");
 
 ## Kopiera från lokal dator till servern
 
-För att kopiera en fil från din lokala dator till servern använder du metoden `bigFile`:
+För att kopiera en fil från din lokala dator till servern använder du metoden `storeFile`:
 
 ```java
-client.bigFile("local_file.txt", new FileInputStream("local_file.txt"));
+client.storeFile("local_file.txt", new FileInputStream("local_file.txt"));
 ```
 
 ## Kopiera från servern till lokal dator
@@ -87,10 +87,12 @@ client.retrieveFile("server_file.txt", new FileOutputStream("server_file.txt"));
 
 ## Hantera multipla filer
 
-För att hantera flera filer åt gången använder du metoden `mput`:
+För att hantera flera filer åt gången loopar du igenom filnamnen och laddar upp dem en i taget med `storeFile`:
 
 ```java
-client.mput(new String[] { "file1.txt", "file2.txt", "file3.txt" });
+for (String filename : new String[] { "file1.txt", "file2.txt", "file3.txt" }) {
+    client.storeFile(filename, new FileInputStream(filename));
+}
 ```
 
 ## Stäng anslutningen

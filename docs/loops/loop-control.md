@@ -6,11 +6,11 @@ nav_order: 90
 ---
 # Loop kontroller
 
-I den här övningen kommer vi att utforska olika loopkontroller som ger oss mer kontroll över hur loopar beter sig i programmering. Dessa loopkontroller inkluderar `break`, `continue`, `return`, och `yield`.
+I den här övningen kommer vi att utforska olika loopkontroller som ger oss mer kontroll över hur loopar beter sig i programmering. Dessa loopkontroller inkluderar `break`, `continue` och `return`. Vi tittar också på `yield`, som ofta blandas ihop med dem.
 
 ## TL;DR
 
-Loopkontroller ger oss möjlighet att anpassa loopars beteende. `break` avbryter en loop, `continue` hoppar över en iteration, `return` avslutar en metod, och `yield` avslutar en iterator. Genom att använda dessa loopkontroller kan vi skräddarsy våra loopar efter våra behov och förbättra våra programmeringsfärdigheter.
+Loopkontroller ger oss möjlighet att anpassa loopars beteende. `break` avbryter en loop, `continue` hoppar över en iteration, `return` avslutar en metod, och `yield` lämnar tillbaka ett värde från ett `switch`-uttryck. Genom att använda dessa loopkontroller kan vi skräddarsy våra loopar efter våra behov och förbättra våra programmeringsfärdigheter.
 
 ## Vad är Loopkontroller?
 
@@ -97,37 +97,35 @@ Resultatet av koden ovan kommer att vara:
 
 I detta exempel avslutas hela `main`-metoden när `return`-uttrycket körs.
 
-## Yield - Avsluta en Iterator
+## Yield - Lämna tillbaka ett värde
 
-`yield` används för att avsluta en iterator innan den är klar. Detta kan vara användbart om vi vill avsluta en iterator när ett visst villkor är uppfyllt.
+`yield` är inget sätt att styra en loop. Det används i ett `switch`-uttryck (från Java 14) när en gren behöver flera rader och ska lämna tillbaka ett värde.
 
 ```java
 public static void main(String[] args) {
-    int max = 5;
-    for(int i = 0; i < 10; i++) {
-        if(i >= max) {
-            yield;
+    int day = 6;
+    String type = switch (day) {
+        case 6, 7 -> "Helg";
+        default -> {
+            String result = "Vardag";
+            yield result;
         }
-        System.out.println(i);
-    }
+    };
+    System.out.println(type);
 }
 ```
 
 Resultatet av koden ovan kommer att vara:
 
 ```text
-0
-1
-2
-3
-4
+Helg
 ```
 
-I detta exempel använder vi `yield` för att avsluta hela iteratorn när variabeln `i` blir lika med eller större än `max`. Skillnaden mellan `break` och `yield` är att `yield` avslutar hela iteratorn, medan `break` bara avslutar loopen.
+Skillnaden mellan `break` och `yield` är att `break` avslutar en loop, medan `yield` lämnar tillbaka ett värde från en gren i `switch`.
 
 ## Summan av kardemumman
 
-Loopkontroller ger oss möjlighet att ha mer kontroll över loopar i programmering. Genom att använda `break`, `continue`, `return`, och `yield`, kan vi anpassa loopar och metoder efter våra behov.
+Loopkontroller ger oss möjlighet att ha mer kontroll över loopar i programmering. Genom att använda `break`, `continue` och `return`, kan vi anpassa loopar och metoder efter våra behov.
 
 ## Termer
 
@@ -138,8 +136,8 @@ Här är en lista över termer som används i artikeln:
 | break    | Avbryter en loop eller en switch-sats när ett villkor är uppfyllt. |
 | continue | Hoppa över en iteration i en loop när ett villkor är uppfyllt.     |
 | return   | Avsluta en metod och returnera tillbaka till den anropande koden.  |
-| yield    | Avsluta en iterator när ett villkor är uppfyllt.                   |
+| yield    | Lämnar tillbaka ett värde från ett switch-uttryck.                 |
 
 ## Slutsats
 
-Loopkontroller ger oss verktyg för att forma loopar och metoder på ett mer flexibelt sätt. Genom att använda `break`, `continue`, `return`, och `yield` kan vi förbättra kontrollen och prestandan i våra program.
+Loopkontroller ger oss verktyg för att forma loopar och metoder på ett mer flexibelt sätt. Genom att använda `break`, `continue` och `return` kan vi förbättra kontrollen och prestandan i våra program.
