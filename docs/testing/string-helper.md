@@ -2,7 +2,7 @@
 title: Stringhelper
 author: Marcus Ackre Medina
 parent: Testa din kod
-nav_order: 40
+nav_order: 16
 ---
 # Stringhelper
 

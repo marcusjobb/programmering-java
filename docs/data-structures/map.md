@@ -79,7 +79,7 @@ public class BactaSmuggler {
         // Observera den diskreta och snygga ternary operatorn jag smög in här ;)
         boolean coruscantExists = planetBactaMap.containsKey("Coruscant");
         System.out.println("Finns planeten Coruscant i listan? "
-                + coruscantExists? "Ja" : "Nej");
+                + (coruscantExists ? "Ja" : "Nej"));
 
         // List
         // Skriv ut alla planeternas namn och Bacta-mängder
@@ -91,6 +91,66 @@ public class BactaSmuggler {
     }
 }
 ```
+
+## Map med objekt som värde
+
+Värdet i en Map kan vara en egen klass, inte bara `Integer` eller `String`. Nyckeln är det du söker på, värdet är ett helt objekt:
+
+```java
+public class Hero {
+    String name;
+    String alias;
+    Hero cousin;
+
+    Hero(String name, String alias) {
+        this.name = name;
+        this.alias = alias;
+    }
+}
+```
+
+```java
+Map<String, Hero> flying = new HashMap<>();
+
+Hero superman = new Hero("Clark Kent", "Superman");
+Hero supergirl = new Hero("Kara Danvers", "Supergirl");
+supergirl.cousin = superman;
+superman.cousin = supergirl;
+
+flying.put("Superman", superman);
+flying.put("Supergirl", supergirl);
+
+System.out.println(flying.get("Supergirl").cousin.name);
+System.out.println(flying.get("Supergirl").cousin.cousin.name);
+```
+
+### Output
+
+```
+Clark Kent
+Kara Danvers
+```
+
+Titta på ordningen. `supergirl.cousin = superman` kan sättas direkt, för `superman` finns redan. Men `superman.cousin = supergirl` måste sättas efteråt, eftersom supergirl inte fanns när superman skapades. Nu pekar de två på varandra, en så kallad cirkulär referens. Det är lagligt och kraschar inte, men en `while`-loop som följer `.cousin` utan stoppvillkor snurrar för evigt.
+
+### Map håller referenser
+
+Variabeln `supergirl` och Mapens värde är **samma objekt**, inte två kopior:
+
+```java
+flying.get("Supergirl").name = "Kara Zor-El";
+System.out.println(supergirl.name);
+System.out.println(flying.get("Supergirl") == supergirl);
+```
+
+### Output
+
+```
+Kara Zor-El
+true
+```
+
+Ändrar du via Mapen ändras objektet överallt. I Java är det alltid så med objekt (till skillnad från C#:s `struct`, som kopieras). Läs mer i [typer](../variables/types.md).
 
 ## Termer
 

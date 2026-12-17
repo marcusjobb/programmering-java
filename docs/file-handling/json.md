@@ -235,6 +235,39 @@ public class JSONCRUDOperations {
 
 I detta exempel visar vi hur man kan skapa, uppdatera och ta bort data i en JSON-array. Vi skapar en ny karaktär med hjälp av `JSONObject`, uppdaterar en karaktärs ålder och tar bort en annan karaktär från JSON-arrayen.
 
+### Gettrar ger tom JSON
+
+`org.json` kan göra om ett vanligt Java-objekt till JSON, men bara via **gettrar** (`getName()`, `getHealth()`). Ett objekt med enbart publika fält blir tomt:
+
+```java
+public class FieldHero {
+    public String name = "Mira";
+    public int health = 100;
+}
+
+System.out.println(new JSONObject(new FieldHero()));
+```
+
+```
+{}
+```
+
+Lägg till gettrar och allt kommer med. Vill du ha läsbar text med radbrytningar och indrag skickar du antal mellanslag till `toString`:
+
+```java
+JSONObject json = new JSONObject(new PropHero("Mira", 100));   // PropHero har getName() och getHealth()
+System.out.println(json.toString(2));
+```
+
+```
+{
+  "name": "Mira",
+  "health": 100
+}
+```
+
+Gson (nästa avsnitt) fungerar tvärtom: den läser fälten direkt och behöver inga gettrar. Därför gav `new Gson().toJson(new FieldHero())` `{"name":"Mira","health":100}`. Vilket bibliotek du använder avgör alltså vad som kommer med.
+
 ### Skapa JSON-data från Java-objekt
 
 OK vi kan skapa klasser som `Character` och vi kan skapa `JSONObject`, men hur skapar vi JSON-data från våra Java-objekt? Nu ställer du rätt fråga! Utan den länken mellan klass och JSONobject har vi ingen praktiskt nytta av allt detta!

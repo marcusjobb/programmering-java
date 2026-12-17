@@ -71,6 +71,8 @@ jobs:
       run: mvn clean verify
 ```
 
+Vilka tester som ska köras i pipelinen, och hur du mäter täckning där med JaCoCo, står i [Tester i CI](../../testing/tests-in-ci.md).
+
 ## Termer
 
 | Term           | Förklaring                                           |

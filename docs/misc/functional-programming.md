@@ -96,6 +96,46 @@ public class FunctionalExample {
 
 I detta funktionella exempel använder vi strömmar och lambda-uttryck för att uppnå samma resultat. Med `numbers.stream()` omvandlar vi listan `numbers` till en ström och använder sedan `map()` för att dubbla varje tal. Slutligen samlar vi de dubblerade talen i en lista med `collect(Collectors.toList())`.
 
+## Filtrera på typ
+
+I en lista med en basklass eller ett interface ligger objekt av olika slag. I Java plockar du ut dem som är av en viss typ med `filter` och `map` tillsammans:
+
+```java
+List<Character> scene = List.of(
+    new Hero("Mira", 100), new Monster("Gruff", 60), new Wizard("Zelda", 70));   // Wizard implementerar Healer
+
+scene.stream()
+    .filter(Hero.class::isInstance)
+    .map(Hero.class::cast)
+    .forEach(h -> System.out.println("Hjälte: " + h.name));
+
+scene.stream()
+    .filter(Healer.class::isInstance)
+    .map(Healer.class::cast)
+    .forEach(h -> h.heal(scene.get(0)));
+```
+
+### Output
+
+```
+Hjälte: Mira
+Zelda läker Mira
+```
+
+`Hero.class::isInstance` frågar "är du en `Hero`?" och `Hero.class::cast` gör om objektet till typen. Efter `map` är strömmen en `Stream<Hero>`, så du slipper egen cast. Det fungerar lika bra på ett interface som på en klass. Vill du ha allt i ett steg finns `mapMulti` (Java 16):
+
+```java
+scene.stream()
+    .<Hero>mapMulti((c, out) -> { if (c instanceof Hero h) out.accept(h); })
+    .forEach(h -> System.out.println("mapMulti: " + h.name));
+```
+
+```
+mapMulti: Mira
+```
+
+C#-läsare känner igen det som `OfType<T>()`, som Java saknar som färdig metod.
+
 ## Jämförelse och Slutsats
 Som vi kan se ger funktionell programmering oss möjligheten att skriva snyggare och kortare kod, vilket gör våra program mer läsbara och underhållbara. Genom att använda strömmar och lambda-uttryck kan vi uttrycka våra intentioner tydligare och undvika onödig kodupprepning.
 

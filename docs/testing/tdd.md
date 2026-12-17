@@ -102,3 +102,9 @@ Det känns bakvänt att testa något som inte finns, eller hur? Efter några var
 ## Slutsats
 
 Testdriven Utveckling (TDD) är en kraftfull metod för att säkerställa att våra program fungerar korrekt och är robusta. Genom att skriva testerna först får vi en tydlig bild av hur vår kod ska fungera och vilket beteende som förväntas. Detta hjälper oss att skriva enkel och lättläslig kod som är lätt att underhålla och utveckla vidare. Nä alltså helt ärligt. Du kommer att skriva mindre kod när du vet att du enbart ska skapa kod som uppfyller specifika kriterier. Detta är en av de största fördelarna med TDD.
+
+## Vidare
+
+- [Enhetstester från grunden](unit-tests.md): arbetet med JUnit steg för steg.
+- [TDD i praktiken](tdd-in-practice.md): testlista, fake it och buggen först.
+- [Testdubbletter](test-doubles.md): när koden pratar med något du inte vill köra på riktigt.

@@ -267,6 +267,35 @@ for (String hero : retiredJedi) {
 }
 ```
 
+## Hämta och sätta på plats — get och set
+
+I Java finns inga hakparenteser för listor. Där man i andra språk skriver `heroes[1]` använder du `get(1)`, och `set(1, "Zelda")` byter ut värdet på platsen:
+
+```java
+List<String> heroes = new ArrayList<>(List.of("Mira", "Gruff"));
+System.out.println(heroes.get(1));
+heroes.set(1, "Zelda");
+System.out.println(heroes);
+```
+
+```
+Gruff
+[Mira, Zelda]
+```
+
+Samma sak gäller dina egna klasser. Vill du låta andra läsa och byta på index skriver du metoderna själv, och Java bygger inget `party[0]`-stöd åt dig:
+
+```java
+static class Party {
+    private final List<String> members = new ArrayList<>();
+    void add(String m) { members.add(m); }
+    String get(int i) { return members.get(i); }
+    void set(int i, String m) { members.set(i, m); }
+}
+```
+
+Frågar du efter ett index som inte finns får du `IndexOutOfBoundsException`, till exempel `Index 5 out of bounds for length 2`.
+
 ## Slutsats
 
 Nu har vi använt `ArrayList` och `List` för att utföra CRUDL-operationer med våra galaktiska hjältar. Vi har skapat listor, lagt till, sökt, uppdaterat, tagit bort och listat våra hjältar med hjälp av Star Wars-tema. Genom att behärska dessa operationer kan du nu bli en mästare på att hantera data med `ArrayList` och `List` i Java-programmeringens galax. Låt inte din resa sluta här - låt Kraften vägleda dig till ännu större äventyr i Java-programmeringens värld!

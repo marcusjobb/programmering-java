@@ -48,6 +48,25 @@ I Java-programmering innebär kvalitetssäkring att tillämpa olika tekniker och
 och validera koden. Detta kan inkludera enhetstester, integrationstester, användartester och
 statisk kodanalys.
 
+## Vad du hittar här
+
+- [TDD](tdd.md): skriv testet först, implementera sedan.
+- [Röd Grön Blå](red-green-blue.md), [Budgetexempel](budget-example.md), [Fler exempel](more-examples.md) och [Stringhelper](string-helper.md): TDD i flera exempel.
+- [Enhetstester från grunden](unit-tests.md): ditt första JUnit-test, Arrange–Act–Assert, `@Test` och `@ParameterizedTest`.
+- [Vad kan gå fel?](edge-cases.md): checklistan för `null`, tomma värden, gränser och dåliga indata.
+- [TDD i praktiken](tdd-in-practice.md): testlista, fake it och buggen först.
+- [Bra tester och testtäckning](test-quality.md): varför 100 procent täckning inte bevisar något, och hur mutationer hittar hålen.
+- [Testdubbletter](test-doubles.md): dummy, stub, fake, spy och mock.
+- [Mockning med Mockito](mocking.md): interface, konstruktorinjektion och låtsasobjekt.
+- [Dolda beroenden: tid och slump](hidden-dependencies.md): klockan och tärningen som går att styra.
+- [Testa kod som pratar med internet](testing-http-clients.md): API-anrop utan internet.
+- [Karaktärstester](characterization-tests.md): skyddsnät runt kod som saknar tester.
+- [Testramverk och mock-bibliotek](test-frameworks.md): JUnit 5, TestNG, JUnit 4, AssertJ, Hamcrest och Mockito.
+- [Integrationstester](integration-tests.md) och [mot en databas med SQLite i minnet](testing-with-sqlite.md).
+- [Testpyramiden](test-pyramid.md): hur många av vilken sorts test?
+- [Testtäckning](code-coverage.md) och [flaky tests](flaky-tests.md): vad siffran säger, och varför tester blinkar.
+- [Tester i CI](tests-in-ci.md): roboten som kör testerna åt dig.
+
 ## TDD med Maven
 
 För att kunna köra TDD med Maven behöver du lägga till följande i din pom.xml:
@@ -57,7 +76,7 @@ För att kunna köra TDD med Maven behöver du lägga till följande i din pom.x
     <dependency>
         <groupId>org.junit.jupiter</groupId>
         <artifactId>junit-jupiter</artifactId>
-        <version>5.9.3-M1</version>
+        <version>5.11.4</version>
         <scope>test</scope>
     </dependency>
 </dependencies>
@@ -145,29 +164,30 @@ granska kodens struktur och syntax.
 Här är ett exempel på hur du kan implementera en enkel enhetstest i Java med hjälp av JUnit:
 
 ```java
-import org.junit.Test;
-import static org.junit.Assert.assertEquals;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class CalculatorTest {
+public class MeasurementsTest {
     @Test
     public void testGetDeciliters() {
         Measurements measurements = new Measurements();
-        float result = measurements.getDecilitres(1);
+        double result = measurements.getDeciliters(1);
         assertEquals(2.37, result, 0.01);
     }
 }
 
-public class Measurements{
-    public float getDecilitres(float cups){
+public class Measurements {
+    public double getDeciliters(double cups) {
         return cups * 2.36588237;
     }
 }
-
 ```
 
 I detta exempel testas en metod som konverterar koppar till deciliter. Testet skapar en instans av
 klassen Measurements och anropar sedan metoden getDeciliters() med värdet 1. Testet jämför sedan
-resultatet med det förväntade värdet 2.37. Om testet misslyckas visas ett felmeddelande.
+resultatet med det förväntade värdet 2.37, med en tolerans på 0.01 eftersom decimaltal inte alltid blir exakta. Om testet misslyckas visas ett felmeddelande.
+
+De två klasserna ligger i varsin fil i en riktig kodbas: `Measurements.java` i `src/main/java` och `MeasurementsTest.java` i `src/test/java`. Hur du sätter upp det steg för steg står i [Enhetstester från grunden](unit-tests.md).
 
 ## Rekommendationer
 

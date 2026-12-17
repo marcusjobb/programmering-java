@@ -144,9 +144,10 @@ enum kan inte ärva från andra klasser,och du kan inte heller instansiera enums
 med "new" -operatorn. Detta innebär att enums inte kan användas för att skapa
 objekt med olika egenskaper.
 
-Dessutom kan en enum inte vara en inre klass i en annan klass, och en enum kan
-inte utöka andra klasser. Denna begränsning gör att enums inte är lämpliga när
-vi behöver skapa en komplex hierarki av klasser.
+Dessutom kan en enum inte utöka andra klasser (den ärver alltid från
+`java.lang.Enum`). Denna begränsning gör att enums inte är lämpliga när vi
+behöver skapa en komplex hierarki av klasser. En enum får däremot gärna ligga
+som en inre typ i en annan klass, och den kan implementera interface.
 
 ## Användningsområden
 
@@ -207,8 +208,8 @@ public class Main {
 I detta exempel har vi skapat en enum `UserRole` som representerar olika användarroller. Varje konstant har också en beskrivning av rollen som lagras i en privat instansvariabel. Vi använder sedan denna enum i en användarobjektklass för att definiera användarnas roller. I `Main`-klassen skapar vi två användare med olika roller och skriver ut deras användarnamn och roller. Resultatet blir:
 
 ```
-JohnDoe has role: Administrator
-JaneSmith has role: User
+JohnDoe har rollen: Administratör
+JaneSmith har rollen: Användare
 ```
 
 Som vi kan se ger enums oss en tydligare representation av användarrollerna, vilket gör vår kod mer lättläst och lättförståelig.
@@ -301,14 +302,83 @@ public class Main {
 I detta exempel har vi utökat det tidigare exemplet genom att använda en switch-sats för att utföra olika operationer baserat på användarens roll. Vi har även skapat en metod i vår enum för att få rollens beskrivning. Resultatet blir:
 
 ```
-JohnDoe has role: Administrator
-JaneSmith has role: User
-JohnDoe has administratorPermissions.
+JohnDoe har rollen: Administratör
+JaneSmith har rollen: Användare
+JohnDoe har administratörsbehörighet.
 ```
 
 Som vi kan se ger enums oss möjligheten att enkelt jämföra olika värden och utföra olika operationer baserat på dessa värden, vilket gör vår kod mer flexibel och lättläst.
 
 Tänk trafikljus: rött, gult, grönt. Ingen ska kunna skicka in "lite lila".
+
+## Från text till enum — valueOf
+
+Användaren skriver in text och du vill ha ett enum-värde. Ta en labyrint där spelaren väljer väg:
+
+```java
+public enum Direction {
+    UP, DOWN, NORTH, SOUTH, EAST, WEST
+}
+```
+
+Varje enum har två metoder som kompilatorn lägger till åt dig: `values()` ger en array med alla konstanter, och `valueOf(String)` slår upp en konstant på namnet. Varje konstant har dessutom en `ordinal()`, dess plats i deklarationen:
+
+```java
+Direction[] all = Direction.values();
+System.out.println(all.length + " riktningar, först " + all[0]);
+
+Direction choice = Direction.valueOf("north".toUpperCase());
+System.out.println(choice + " " + choice.ordinal());
+```
+
+### Output
+
+```
+6 riktningar, först UP
+NORTH 2
+```
+
+Lägg märke till att `NORTH` skrevs ut som `2`, inte `0`. Siffrorna räknas från toppen av deklarationen, och `UP` och `DOWN` kom först. Använd inte `ordinal()` som ett värde du sparar: lägger någon till en konstant i mitten ändras alla siffror efter den.
+
+`valueOf` skiljer på stora och små bokstäver, så `"north"` hade kastat undantag. Därför `toUpperCase()` ovan. Och skriver användaren något som inte finns kastar `valueOf` ett `IllegalArgumentException`. Java har ingen `TryParse`, så när texten kommer från en människa fångar du undantaget:
+
+```java
+for (String s : new String[] { "WEST", "southeast" }) {
+    try {
+        Direction d = Direction.valueOf(s.toUpperCase());
+        System.out.println("Du går " + d);
+    } catch (IllegalArgumentException e) {
+        System.out.println("Okänd riktning: " + s);
+    }
+}
+```
+
+### Output
+
+```
+Du går WEST
+Okänd riktning: southeast
+```
+
+Tumregel: `valueOf` direkt när du vet att texten är rätt, `try`/`catch` när användaren skriver fritt. En trevlig skillnad mot C#: `valueOf("42")` godkänns aldrig, för det är namnet som slås upp och inte siffran. Du får `No enum constant Direction.42`.
+
+### EnumSet — en mängd konstanter
+
+Vill du ha flera konstanter i en grupp, till exempel "alla väderstreck utom upp och ner", finns `EnumSet`. Den är snabb och håller ordningen från deklarationen:
+
+```java
+EnumSet<Direction> vertical = EnumSet.of(Direction.UP, Direction.DOWN);
+EnumSet<Direction> compass = EnumSet.complementOf(vertical);
+System.out.println(compass);
+System.out.println(compass.contains(Direction.EAST));
+```
+
+### Output
+
+```
+[NORTH, SOUTH, EAST, WEST]
+true
+```
 
 ## Slutsats
 

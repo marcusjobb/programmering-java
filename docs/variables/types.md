@@ -101,6 +101,48 @@ fruits.add("Banan");
 fruits.remove("Äpple");
 ```
 
+## Kolla inputen först
+
+Referenstyper kan vara `null`, och ibland är `null` helt enkelt fel. Då är det bättre att stoppa direkt än att låta det krypa vidare. Som när du bakar: titta i skafferiet innan du smälter chokladen.
+
+```java
+record Order(List<BigDecimal> items) { }
+
+static BigDecimal calculateTotal(Order order) {
+    // 1. Kolla ingredienserna
+    Objects.requireNonNull(order, "order får inte vara null");
+    if (order.items().isEmpty()) {
+        return BigDecimal.ZERO;
+    }
+    // 2. Nu kan vi baka
+    return order.items().stream().reduce(BigDecimal.ZERO, BigDecimal::add);
+}
+```
+
+`Objects.requireNonNull(order, "...")` kastar ett `NullPointerException` med ditt meddelande om värdet är `null`. Felet kommer direkt och tydligt, i stället för långt därifrån och svårt att spåra. Anropar vi metoden med `null` blir utskriften:
+
+```
+NPE: order får inte vara null
+```
+
+När `null` är ett **förväntat** svar, till exempel "det finns kanske inget smeknamn", är `Optional` ett tydligare sätt att säga det än att returnera `null`:
+
+```java
+static Optional<String> findNickname(String name) {
+    return name.equals("Clark") ? Optional.of("Superman") : Optional.empty();
+}
+
+System.out.println(findNickname("Clark").orElse("saknas"));
+System.out.println(findNickname("Lois").orElse("saknas"));
+```
+
+```
+Superman
+saknas
+```
+
+Tumregel: `requireNonNull` för det som aldrig får vara `null`, `Optional` för returvärden som ibland saknas.
+
 ## Termer
 
 | Term          | Förklaring                                                                               |
