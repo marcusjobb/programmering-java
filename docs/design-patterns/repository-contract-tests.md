@@ -19,7 +19,7 @@ Webbshopen för begagnade gummiankor sparar ordrar. Idag i minnet, imorgon i en 
 
 Att två klasser implementerar samma interface betyder bara att *signaturerna* stämmer. Det säger inget om att de *beter sig* likadant. Svaret är ett **kontraktstest**: kontrollerna skrivs en gång mot interfacet, och körs sedan mot varje lagring. Lagringen får vara hur ful som helst inuti, men den måste hålla kontraktet.
 
-Grunden för Repository står på Repository och Dependency Inversion. Idén med ett kontrakt som ett test kontrollerar kommer från [LSP](solid/ocp-lsp.md#lsp-kontraktet-är-mer-än-signaturen).
+Grunden för Repository står på [Repository och Dependency Inversion](repository-dependency-inversion.md). Idén med ett kontrakt som ett test kontrollerar kommer från [LSP](solid/ocp-lsp.md#lsp-kontraktet-är-mer-än-signaturen).
 
 ## Kontraktet
 

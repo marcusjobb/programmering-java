@@ -27,7 +27,7 @@ Skillnaden mellan princip, teknik och verktyg är värd att hålla isär:
 | Dependency Injection | Ge en klass dess beroenden utifrån | En teknik |
 | DI-container | Ett bibliotek som skapar objekten åt dig | Ett verktyg |
 
-Du kan följa principen utan container. Du kan använda en container och ändå bryta mot principen, till exempel genom att skicka runt containern och be den om saker överallt. Principen finns på Repository och Dependency Inversion och på [SOLID: ISP och DIP](solid/isp-dip.md).
+Du kan följa principen utan container. Du kan använda en container och ändå bryta mot principen, till exempel genom att skicka runt containern och be den om saker överallt. Principen finns på [Repository och Dependency Inversion](repository-dependency-inversion.md) och på [SOLID: ISP och DIP](solid/isp-dip.md).
 
 ## Exemplet: en order med två rabatter
 

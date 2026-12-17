@@ -1,0 +1,44 @@
+---
+title: Claude
+description: "Claude är Anthropics AI-assistent. Den är känd för lång kontext, noggrant resonemang och att följa instruktioner väl."
+parent: AI-modeller
+nav_order: 10
+---
+# Claude
+
+Claude är Anthropics AI-assistent. Den är känd för lång kontext, noggrant resonemang och att följa instruktioner väl. Som programmeringsassistent förklarar den sin kod och erkänner när den är osäker.
+
+## Versioner
+
+| Modell | Styrka | Användning |
+|--------|--------|-----------|
+| Claude Opus | Mest kapabel, djupare resonemang | Komplexa arkitekturbeslut |
+| Claude Sonnet | Balans mellan kapabilitet och hastighet | Vardaglig kodning |
+| Claude Haiku | Snabb och billig | Enkel textbearbetning, hög volym |
+
+## Komma igång
+
+- **Webb:** claude.ai, kräver konto, gratisversion finns
+- **API:** api.anthropic.com, betalt, per token
+- **Claude Code:** CLI-verktyg som körs direkt i terminalen
+
+## Styrkor för programmerare
+
+- Förklarar kod på begäran: inte bara svar utan resonemang
+- Stort kontextfönster: kan hålla mycket av kodbasen i minnet
+- Säkerhetsinriktat: vägrar skriva skadlig kod
+- Bra på svenska: fungerar på ditt modersmål
+
+## API: snabbstart
+
+```java
+// Se AI-API → Anthropic för fullständigt exempel
+ClaudeClient client = new ClaudeClient(apiKey);
+String answer = client.ask("Förklara streams i Java", "");
+```
+
+## Prissättning (ungefärlig)
+
+Kontrollera aktuella priser på anthropic.com/pricing, eftersom modellpriser ändras.
+
+API debiteras per token (ungefär 750 ord = 1000 tokens).

@@ -400,7 +400,7 @@ Det leder till en fråga som delar Java-världen: behövs ett eget repository ov
 
 Tumregel: skriv ett repository när du har ett skäl (byta lagring, isolera i test, domänfrågor). "Alla gör så" är inget skäl. Ett vanligt mönster på arbetsplatser är tre lager som bara skickar vidare: en controller som anropar en service som anropar ett repository som anropar databasen, och ingen av dem gör något. Fråga alltid vad lagret *lägger till*. Är svaret "ingenting, men det är så vi gör", ta bort det.
 
-Grunderna för Repository finns på Repository och Dependency Inversion, och på [Kontraktstester för repositories](repository-contract-tests.md) ser du hur du vet att två lagringar är utbytbara.
+Grunderna för Repository finns på [Repository och Dependency Inversion](repository-dependency-inversion.md), och på [Kontraktstester för repositories](repository-contract-tests.md) ser du hur du vet att två lagringar är utbytbara.
 
 ## Prova själv
 

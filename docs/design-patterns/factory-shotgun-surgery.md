@@ -13,7 +13,7 @@ nav_order: 12
 - Välja mellan `Optional`, `null` och undantag när en factory får en okänd nyckel
 - Avgöra när en factory ännu inte behövs
 
-Factory och Strategy visar hur en factory ser ut. Den här sidan visar *när* du ska skriva en, och vad den kostar. Först problemet, sedan namnet.
+[Factory och Strategy](factory-strategy.md) visar hur en factory ser ut. Den här sidan visar *när* du ska skriva en, och vad den kostar. Först problemet, sedan namnet.
 
 ## Tre kunder, tre stavningar
 
@@ -98,11 +98,11 @@ Optional[Coupon[code=JULANKA10, percent=10, minimumOrder=200, expiresOn=2026-12-
 Optional.empty
 ```
 
-Det här är den enklaste formen, *Simple Factory*. Den ingår inte bland GoF:s 23 mönster men är första stationen dit, se Skapande mönster. Abstract Factory, som skapar hela familjer av objekt, är sällan det du behöver i vardagen.
+Det här är den enklaste formen, *Simple Factory*. Den ingår inte bland GoF:s 23 mönster men är första stationen dit, se [Skapande mönster](gof/creational/index.md#innan-gof--simple-factory). [Abstract Factory](gof/creational/abstract-factory.md), som skapar hela familjer av objekt, är sällan det du behöver i vardagen.
 
 ## Avvägningar
 
-**`Optional`, `null` eller undantag?** Här är en okänd kod inget fel. Det händer varje dag när kunder skriver fel, så ett svar som kan saknas passar bättre. I Java är `Optional` det vanliga sättet att säga det i typen, och då tvingas den som anropar ta ställning. (Returnerar du i stället `null` måste den som anropar komma ihåg att kontrollera, och kompilatorn hjälper inte till.) I Factory och Strategy kastar `NotifierFactory` i stället ett undantag, eftersom en okänd kanal där är ett programmeringsfel och inte en inmatning från en människa. Ett undantag ska göra ljud direkt, i stället för att ge `null` som kraschar tre lager längre ner. Välj efter vem som kan ha gjort felet.
+**`Optional`, `null` eller undantag?** Här är en okänd kod inget fel. Det händer varje dag när kunder skriver fel, så ett svar som kan saknas passar bättre. I Java är `Optional` det vanliga sättet att säga det i typen, och då tvingas den som anropar ta ställning. (Returnerar du i stället `null` måste den som anropar komma ihåg att kontrollera, och kompilatorn hjälper inte till.) I [Factory och Strategy](factory-strategy.md) kastar `NotifierFactory` i stället ett undantag, eftersom en okänd kanal där är ett programmeringsfel och inte en inmatning från en människa. Ett undantag ska göra ljud direkt, i stället för att ge `null` som kraschar tre lager längre ner. Välj efter vem som kan ha gjort felet.
 
 **`switch` som växer.** Med tre kuponger är `switch` rätt. Med trettio hör kupongerna hemma i en tabell eller en konfigurationsfil, och factoryn läser därifrån. Att lägga till utan att öppna det som fungerar är [OCP](solid/ocp-lsp.md#ocp-öppen-för-utökning-stängd-för-ändring) igen.
 

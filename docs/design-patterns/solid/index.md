@@ -28,4 +28,4 @@ Tre saker skiljer sig från C#-boken, så att koden ser ut som Java-kod:
 - Java har ingen `decimal`. För att hålla exemplen korta räknas pengar och vikt i heltal (hela kronor, hela kilon). I en riktig butik använder du `BigDecimal` för pengar.
 - Testerna skrivs med JUnit 5. Alla exempel på sidorna är kompilerade och körda med JDK 21.
 
-Vill du se hur principerna hänger ihop med mönstren? Repository och Dependency Inversion tar dependency inversion ett steg längre, och Factory och Strategy visar mönstren som OCP ofta slutar i.
+Vill du se hur principerna hänger ihop med mönstren? [Repository och Dependency Inversion](../repository-dependency-inversion.md) tar dependency inversion ett steg längre, och [Factory och Strategy](../factory-strategy.md) visar mönstren som OCP ofta slutar i.

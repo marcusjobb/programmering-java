@@ -1,0 +1,29 @@
+---
+title: AI-modeller
+description: "Det finns flera stora AI-modeller och verktyg. Här är en översikt av de vanligaste: vad de är bra på, vad de kostar och hur de används av programmerare."
+parent: AI
+nav_order: 20
+has_children: true
+---
+# AI-modeller
+
+Det finns flera stora AI-modeller och verktyg. Här är en översikt av de vanligaste: vad de är bra på, vad de kostar och hur de används av programmerare.
+
+## Jämförelsetabell
+
+| Modell/Verktyg | Tillverkare | Styrka | Gratis tier |
+|----------------|-------------|--------|-------------|
+| [Claude](claude.md) | Anthropic | Lång kontext, noggrant resonemang, säkert | Ja |
+| [ChatGPT](chatgpt.md) | OpenAI | Bred kunskap, plugins, image generation | Ja |
+| [Claude Code](claude-code.md) | Anthropic | Kodar direkt i din terminal/IDE | Nej |
+| [Gemini](gemini.md) | Google | Integrerad med Google Workspace | Ja |
+| [Codex](codex.md) | OpenAI | Kodgenerering (nu integrerat i GPT-4) | Nej |
+
+## Hur väljer man?
+
+- **Skriva och förklara kod:** Claude eller ChatGPT fungerar bra
+- **Jobba i terminalen:** Claude Code
+- **Google-ekosystemet:** Gemini
+- **API-anrop i applikation:** Anthropic API (Claude) eller OpenAI API
+
+Alla stora modeller förbättras snabbt, så kontrollera aktuella benchmarks vid val för produktionssystem.

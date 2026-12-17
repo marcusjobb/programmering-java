@@ -204,7 +204,7 @@ Att `GiftOrderService` får sina beroenden utifrån är nästa princip, [depende
 
 Den som delar upp allt får klasser med tre rader och ett flöde som bara går att följa med en debugger: `WeightChecker`, `LabelTextBuilder`, `OrderRegisterAdder`. Tumregel: dela när **två olika aktörer** har skäl att ändra samma kod, inte innan. En klass med tre metoder för *samma* aktör är oftast bra som den är.
 
-Klassen som aldrig slutar växa har ett namn, God Object. Se Antipatterns.
+Klassen som aldrig slutar växa har ett namn, God Object. Se [Antipatterns](../anti-patterns.md#god-object-god-class).
 
 ## Prova själv
 

@@ -14,7 +14,7 @@ nav_order: 14
 - Skilja Singleton-*mönstret* från en singleton-livstid i en DI-container
 - Ersätta en global inställning med ett injicerat, oföränderligt objekt
 
-Singleton i GoF-katalogen visar hur mönstret skrivs. Den här sidan visar vad det kostar. Först problemet, sedan lösningen.
+[Singleton](gof/creational/singleton.md) i GoF-katalogen visar hur mönstret skrivs. Den här sidan visar vad det kostar. Först problemet, sedan lösningen.
 
 ## Inställningarna som alla delar
 

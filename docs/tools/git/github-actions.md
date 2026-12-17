@@ -1,7 +1,7 @@
 ---
 title: GitHub Actions
 author: Marcus Ackre Medina
-parent: Verktyg
+parent: Git
 nav_order: 30
 has_children: true
 ---

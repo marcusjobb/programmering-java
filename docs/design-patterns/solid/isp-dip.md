@@ -217,7 +217,7 @@ public class PriceCalculator {
 
 Den har inte fått något interface, och det finns en anledning (se nedan).
 
-Skillnaden mot Dependency Inversion vs Dependency Injection är att DIP är principen du följer här. Att *någon* skapar `InMemoryBookingRepository` och skickar in den är injektionen, och den tas upp i [Composition root](../composition-root.md).
+Skillnaden mot [Dependency Inversion vs Dependency Injection](../repository-dependency-inversion.md#dependency-inversion-vs-dependency-injection--inte-samma-sak) är att DIP är principen du följer här. Att *någon* skapar `InMemoryBookingRepository` och skickar in den är injektionen, och den tas upp i [Composition root](../composition-root.md).
 
 Kör vi båda versionerna ser det likadant ut utifrån:
 
