@@ -1,7 +1,8 @@
 {
   "/algoritmer": "/programmering-java/algorithms/",
   "/andra-ebocker": "/programmering-java/other-books/",
-  "/api/apimicroservices": "/programmering-java/api/api-and-microservices/",
+  "/api/api-and-microservices": "/programmering-java/api/microservices/",
+  "/api/apimicroservices": "/programmering-java/api/microservices/",
   "/api/ftp/ftp-file-handling": "/programmering-java/api/ftp/ftp-basics/",
   "/api/ftp/ftp-file-handling-java": "/programmering-java/api/ftp/ftp-in-code/",
   "/api/ftp/ftpfilhantering": "/programmering-java/api/ftp/ftp-basics/",
