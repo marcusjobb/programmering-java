@@ -19,8 +19,7 @@ Innan vi börjar leka med decimaltal, är det viktigt att du förstår de olika 
 
 - [String](string-handling.md)
 - [Decimal](decimal.md)
-- [Double](double.md)
-- [Float](float.md)
+- [double och float](double-float.md)
 
 ## Vad är DecimalFormat?
 
