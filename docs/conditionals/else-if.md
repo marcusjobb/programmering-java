@@ -150,6 +150,8 @@ if (nu.getHour() < 12) {
 
 I detta kodexempel berättar vi historien om hur vi hanterar aktuell tid och hälsar användare med lämpliga hälsningar baserat på tiden på dygnet.
 
+Glöm inte att ordningen spelar roll: den första som är sann vinner, resten får inte ens säga något.
+
 ## Termer
 
 Här är en lista på termer som används i artikeln:

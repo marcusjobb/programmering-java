@@ -7,7 +7,7 @@ has_children: true
 ---
 # Asynkron
 
-Välkommen till vår artikel om asynkrona metoder i Java! Här kommer vi att utforska hur asynkrona metoder gör det möjligt för oss att köra flera metoder samtidigt och därigenom förbättra applikationens responsivitet. Vi lovar att hålla det pedagogiskt, inspirerande och med en nypa Göteborgshumor för att göra inlärningen till en spännande och lärorik resa!
+Står du och stirrar på ett program som hänger sig? Då behöver det lära sig att göra två saker samtidigt. Vi tar det med en nypa Göteborgshumor.
 
 ## En snabb förklaring för de ivriga
 
@@ -100,7 +100,7 @@ Denna kod gör ett asynkront HTTP GET-anrop till "https://www.example.com" med h
 
 ## Slutsats
 
-Grattis, du har nu blivit en riktig Java-superhjälte som behärskar konsten att använda asynkrona metoder för att göra applikationen snabbare, smidigare och mer responsiv! Du kan nu parallellt utföra flera operationer samtidigt och göra applikationen redo för alla utmaningar som kommer dess väg. Kom ihåg att använda dina superkrafter med omsorg och medvetenhet om deras begränsningar. Med din nya kunskap kommer du att imponera på dina programmeringskamrater och ge applikationen en ännu bättre upplevelse för användarna!
+Vad har vi lärt oss? Låt inte huvudtråden stå och vänta på spårvagnen. Och glöm inte: fler trådar betyder också fler ställen där det kan bli tokigt.
 
 ## Termtabell
 

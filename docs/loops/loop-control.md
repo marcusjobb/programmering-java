@@ -123,6 +123,8 @@ Helg
 
 Skillnaden mellan `break` och `yield` är att `break` avslutar en loop, medan `yield` lämnar tillbaka ett värde från en gren i `switch`.
 
+Verkar det många? `break` och `continue` är de du kommer att möta oftast, resten får du lära känna efter hand.
+
 ## Summan av kardemumman
 
 Loopkontroller ger oss möjlighet att ha mer kontroll över loopar i programmering. Genom att använda `break`, `continue` och `return`, kan vi anpassa loopar och metoder efter våra behov.

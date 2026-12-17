@@ -9,6 +9,8 @@ has_children: true
 
 Github Actions är ett automatiseringsverktyg som tillåter utvecklare att automatisera, anpassa och utföra arbetsflöden direkt i sina GitHub-repositorier. Det används för att hantera allt från att bygga, testa och leverera kod till att hantera projektets arbetsflöden. Men hur fungerar GitHub Actions egentligen? Och varför har det blivit så populärt bland programmerare som arbetar med Java?
 
+Har du någonsin glömt att köra testerna innan du pushade? Välkommen i klubben. Tänk om någon annan alltid gjorde det åt dig.
+
 ## Introduktion
 
 GitHub Actions är ett kraftfullt verktyg som ger oss möjligheten att skapa automatiserade arbetsflöden inom våra GitHub-projekt. Men vad innebär det? Hur kan vi använda GitHub Actions för att effektivisera vårt arbete med Java? Dessa frågor kommer att besvaras under avsnittets gång.
@@ -80,6 +82,8 @@ jobs:
 ## Slutsats
 
 GitHub Actions är ett kraftfullt verktyg som erbjuder mångsidighet och effektivitet för Java-utvecklare. Genom att använda detta verktyg kan du spara tid, öka kvaliteten på din kod och fokusera på det som verkligen betyder något: att skapa fantastiska program. Fortsätt utforska och ha roligt med att automatisera med GitHub Actions!
+
+Blir det ett rött kryss första gången? Helt normalt. YAML är petigt med indrag, börja leta där.
 
 ## Obligatorisk dad joke:
 

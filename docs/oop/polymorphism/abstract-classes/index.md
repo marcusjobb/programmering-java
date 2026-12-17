@@ -105,6 +105,8 @@ for (Shape shape : shapes) {
 
 Genom att använda abstrakta klasser och polymorfism kan vi på ett smidigt sätt beräkna arean av olika geometriska former med samma kod. Det är verkligen kraftfullt och kreativt!
 
+"En form" går inte att rita, men en cirkel gör det. Det är precis därför `Shape` får vara abstrakt.
+
 ## Referenser
 
 - [Abstrakta klasser - Microsoft](https://docs.microsoft.com/en-us/dotnet/Java/programming-guide/classes-and-structs/abstract-classes)

@@ -8,3 +8,5 @@ nav_order: 40
 # Diagram
 
 Det här avsnittet är under uppbyggnad. Innehållet kommer att fyllas på i takt med undervisningen.
+
+Ha papper och penna redo, det kommer att ritas.

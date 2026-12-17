@@ -96,7 +96,7 @@ Sammanfattningsvis har vi i detta kodexempel utforskat hur man arbetar med mappa
 
 Det är viktigt att vara försiktig när man arbetar med mappar och filer och att hantera eventuella fel eller undantag som kan uppstå. Det kan vara användbart att använda try-catch-block för att fånga och hantera eventuella undantag som genereras vid arbete med mappar och filer.
 
-Jag hoppas att Detta avsnitt har varit användbar och gett dig en bättre förståelse för hur man arbetar med mappar i Java. Om du har några frågor eller vill lära dig mer, tveka inte att utforska dokumentationen och resurserna från Oracle som jag har länkat till ovan. Ha kul med att organisera dina filer och mappar i dina Java-projekt!
+Nu kan du skapa mappar av bara farten. Kör du fast så fråga, och kolla sökvägen en extra gång. Det är oftast den.
 
 **Källor**:
 

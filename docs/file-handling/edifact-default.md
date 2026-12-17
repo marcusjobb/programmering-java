@@ -52,7 +52,7 @@ NAD+BY+SUP789::91++Superman's Fortress+Metropolis++
 INV+PAY+FLA321::91++Flash's Speedy Services+Central City++50000'
 ```
 
-Självklart! Här nedan hittar du en artikel som beskriver hur man kan hantera Edifact-meddelanden i Java, inklusive att ta emot och skicka dem via HTTP. Jag har också inkluderat kod för att skapa modellklasser för Köp, Betalning, Faktura och Kvitto.
+Att läsa ett meddelande för hand är en sak. Nu låter vi Java ta emot och skicka dem över HTTP, med modellklasser för Köp, Betalning, Faktura och Kvitto.
 
 ## Hantering av Edifact-meddelanden i Java
 
@@ -331,7 +331,7 @@ public class Application {
 
 ## Slutsats
 
-Att arbeta med Edifact i Java kan vara både utmanande och givande. Med rätt kunskaper och verktyg kan du skapa effektiva och tillförlitliga affärsprocesser! Edifact i grundform är en fascinerande och viktig del av modern datakommunikation, till och med för DC-hjältar! Förståelsen för detta ämne kan hjälpa dig att bli en hjälte i din programmeringsresa!
+Vad har vi lärt oss? Edifact ser ut som om någon somnat på tangentbordet, men varje tecken har sin plats. Till och med Batman måste följa formatet.
 
 ## Obligatorisk dad joke:
 

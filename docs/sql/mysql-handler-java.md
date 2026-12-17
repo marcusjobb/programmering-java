@@ -254,6 +254,8 @@ public class Main {
 
 ---
 
+La du märke till hur lugn `Main` blev? Det är belöningen för att vi flyttade ut allt stök.
+
 ## C# vs Java — samma mönster, annan syntax
 
 | Koncept | C# | Java |

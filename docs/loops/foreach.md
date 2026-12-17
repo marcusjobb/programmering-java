@@ -81,6 +81,8 @@ Resultatet av koden ovan kommer att vara:
 5
 ```
 
+"För varje strumpa i tvättkorgen, häng upp den." Du behöver inte veta vilken som är nummer sju.
+
 ## Termer
 
 Här är en lista på termer som används i artikeln:

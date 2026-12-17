@@ -69,6 +69,8 @@ Result with BigDecimal: 123.456789
 
 Märk skillnaden i exakthet och avrundning i resultaten.
 
+Vad har vi lärt oss? Till vardags räcker `double`. Gäller det pengar, ta `BigDecimal`.
+
 ## Slutsats
 
 I denna resa genom numeriska datatyper i Java har vi sett hur "double", "float" och "BigDecimal" erbjuder olika egenskaper och möjligheter. "Double" med sin höga precision är kungen av flyttal, "float" flyger med begränsningar men sparar värdefullt minnesutrymme, medan "BigDecimal" strävar efter absolut exakthet i sina matematiska äventyr. Valet av rätt datatyp beror på applikationens krav och de uppgifter du behöver hantera. Så omfamna mångfalden av numeriska datatyper och låt dem leda dig till framgångsrika och precisa programmeringsprojekt!

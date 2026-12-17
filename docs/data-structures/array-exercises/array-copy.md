@@ -7,6 +7,8 @@ nav_order: 20
 ---
 # ArrayCopy
 
+Du har tio tal men vill bara ha de fem första. Ska du skriva av dem för hand? Nej då, vi ber Java kopiera.
+
 ## När du läst detta ska du kunna
 
 - Förstå hur man plockar ut en del av en array och skapar en ny array i Java.
@@ -75,4 +77,4 @@ Det är alltid bra att experimentera och utforska olika sätt att lösa probleme
 
 ## Avslutande ord
 
-Jag hoppas att detta exempel har varit användbart för dig att förstå hur man plockar ut en del av en array och skapar en ny array i Java. Att kunna hantera arrayer och kopiera deras innehåll är viktiga färdigheter inom programmering. Om du har fler frågor eller behöver ytterligare hjälp, tveka inte att fråga!
+Inte så lurigt, eller hur? Testa att kopiera de fem sista i stället. Kör du fast så är det bara att fråga!

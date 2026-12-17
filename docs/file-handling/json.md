@@ -321,6 +321,8 @@ Output blir
 
 Najs! _Som Taylor Swift skulle sagt! (Om du inte är en Swiftie så ropar hon **Nice!** i låten Bejeweled)_
 
+La du märke till att Java-klassen och JSON-objektet ser nästan likadana ut? Det är det som gör det så smidigt att hoppa mellan dem.
+
 ## Slutsats
 
 JSON är en kraftfull och lättläst struktur för datautbyte som används över hela programmeringsvärlden. Med `org.json`-biblioteket kan vi enkelt hantera JSON-data i Java och utföra CRUD-operationer för att manipulera vår data. Genom att förstå hur man bygger JSON-strukturer med objekt och arrayer kan vi skapa komplexa datastrukturer som hjälper oss att representera och utbyta data på ett organiserat sätt. Så ge dig ut i den datavävda galaxen och utforska möjligheterna med JSON i din Java-programmering!

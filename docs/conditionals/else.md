@@ -6,6 +6,8 @@ nav_order: 10
 ---
 # Else
 
+Vad händer om svaret är nej? Det vore ju tråkigt om programmet bara satt där och teg.
+
 I programmeringsspråket Java används nyckelordet "Else" för att skapa en alternativ väg i en kodblockstruktur. Det ger möjlighet att utföra en annan sekvens av kod om en "if"-sats utvärderas som falsk. Med andra ord kan "Else" användas för att hantera fall där "if"-villkoret inte är uppfyllt, och programmet kan utföra en annan uppsättning instruktioner istället.
 
 ## När du läst detta ska du kunna
@@ -63,6 +65,8 @@ if (number >= 0) {
 ```
 
 I detta exempel är "nummer" satt till -5. Eftersom -5 är mindre än 0, utvärderas "if"-villkoret som falskt, och programmet skriver ut "Numret är negativt".
+
+La du märke till att `else` aldrig har något eget villkor? Den tar hand om allt som blev över.
 
 ## Termer och förklaringar
 

@@ -6,6 +6,8 @@ nav_order: 30
 ---
 # Budgetexempel
 
+Vart tog pengarna vägen? Vi bygger något som kan svara, och vi skriver testerna först.
+
 Vi ska nu utforska hur du kan använda TDD-metodiken för att skapa en budgetapplikation som hjälper användare att hålla koll på sina inkomster och utgifter per månad. Vi kommer att gå igenom processen steg för steg, börjande med att skapa pseudoklasser med tomma metoder, sedan skriva testerna för att säkerställa att allt fungerar som förväntat, och till sist implementera funktionaliteten för applikationen.
 
 ### Pseudoklasser med tomma metoder

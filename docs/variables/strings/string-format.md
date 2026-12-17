@@ -158,6 +158,8 @@ Visst är  "String format" coolt?. Det är så grymt att kunna skapa strukturera
 
 `String.format` ger dig möjlighet att skapa strängar med variabler på ett flexibelt och lättläst sätt, vilket är användbart när du vill presentera information på ett dynamiskt sätt! ;)
 
+Tänk på att ordningen på värdena måste stämma med platshållarna, annars hälsar programmet på Stockholm och bor i Marcus.
+
 ## Obligatorisk dad joke:
 
 Varför älskar Java-utvecklare "String format" så mycket?

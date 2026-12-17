@@ -115,6 +115,8 @@ Här finns en lista på några viktiga termer som används när vi pratar om hel
 | int       | En primitiv datatyp som representerar heltal.         |
 | Integer   | En klass som representerar heltal som objekt.         |
 
+La du märke till att heltalsdivision slänger bort decimalerna? `7 / 2` blir 3. Java avrundar inte, den kapar.
+
 ## Slutsats
 
 Heltal är en grundläggande och värdefull datatyp inom programmeringens värld. Genom att använda heltal kan vi utföra beräkningar och hantera numeriska värden på ett effektivt sätt. Trots sina begränsningar ger heltal stabilitet och noggrannhet till programmerade applikationer. Genom att bemästra användningen av heltal öppnas dörren till en värld av numeriska möjligheter och spännande programmeringsutmaningar. Så tveka inte att omfamna heltal och låt dem leda dig mot en framgångsrik programmeringsresa!

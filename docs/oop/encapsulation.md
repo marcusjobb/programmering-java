@@ -118,6 +118,8 @@ Inkapsling är som en glänsande juvel inom objektorienterad programmering som f
 
 Med inkapslingens magiska kraft kan vi skapa glänsande och hållbara program som sprider glädje och löser programmeringsutmaningar med lätthet! Så låt oss omfamna inkapslingens förtrollning och låta våra programmeringsäventyr lysa som stjärnor på den digitala himlen!
 
+Vad har vi lärt oss? Ingen ska få gräva direkt i dina variabler. Godisskålen står framme, men det är du som delar ut.
+
 ## Obligatorisk dad-joke
 
 För att avsluta med en härlig skrattattack: Varför älskar programmerare att använda inkapsling?

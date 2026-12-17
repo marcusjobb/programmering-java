@@ -6,7 +6,7 @@ nav_order: 20
 ---
 # File-klassen
 
-Tänk dig om du skulle göra en resa in i Java-programmeringens filvärld och utforska en värld av filhantering. Vi ska tillsammans dyka in i File-klassen i Java, som tillhör paketet `java.io`, och upptäcka en mängd användbara metoder för att hantera filer. Oavsett om du är en nybörjare eller en erfaren kodare kommer du att lära dig hur du skapar, skriver, läser och tar bort filer på ett enkelt och effektivt sätt.
+Ditt program glömmer allt när du stänger det. Lite tråkigt. Med File-klassen i `java.io` får det ett minne: vi skapar, skriver, läser och tar bort filer.
 
 ## TL;DR - Filhantering med Java
 
@@ -156,5 +156,5 @@ I detta exempel använder vi metoden `Files.delete` för att ta bort filen "C:\\
 
 ## Slutsats
 
-Grattis! Du har nu fullföljt din filhanteringsresa med File-klassen i Java. Genom att använda dessa kraftfulla metoder kan du enkelt skapa, skriva, läsa och ta bort filer i dina Java-program. Med File-klassen har du verktygen för att effektivt hantera filsystemet och göra spännande filrelaterade operationer.
-Vi hoppas att du har haft en trevlig resa genom filhanteringsvärlden i Java med File-klassen. Genom att använda dessa metoder har du nu verktygen för att smidigt hantera filer i dina Java-program. Oavsett om du ska skapa en ny fil, skriva data till en befintlig fil, läsa information från en fil eller ta bort en fil från filsystemet, finns det en metod i File-klassen som passar dina behov. Glöm inte att utforska dokumentationen för att upptäcka fler spännande metoder och möjligheter för filhantering i Java! Lycka till med dina framtida filoperationer!
+Vad har vi lärt oss? Skapa, skriva, läsa, ta bort. Och kontrollera att filen finns innan du gör något med den.
+Tänk på att `delete` inte har någon papperskorg. Borta är borta, så öva på testfiler och inte på semesterbilderna!

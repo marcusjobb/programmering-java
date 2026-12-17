@@ -6,6 +6,8 @@ nav_order: 30
 ---
 # Constraints
 
+Vem stoppar någon från att spara en person som är -5 år gammal? Det gör vi, redan i tabellen.
+
 Begränsningar i SQL för att säkerställa datan i tabeller
 
 ### Introduktion

@@ -125,6 +125,8 @@ fruits.remove("Äpple");
 | Wrapperklass  | En klass som används för att "linda in" primitiva typer och ge dem extra funktionalitet. |
 | Wrapperobjekt | Ett objekt som innehåller en referens till en primitiv typ.                              |
 
+Tänk på det så här: en primitiv typ är pengarna i fickan, en referenstyp är adressen till bankfacket.
+
 ## Slutsats
 
 I denna guide har vi utforskat olika typer i Java, inklusive primitiva typer och referenstyper. Primitiva typer används för enklare värden som heltal och flyttal, medan referenstyper används för mer komplexa datastrukturer och objekt. Genom att förstå skillnaderna mellan dessa typer kan vi effektivt använda dem för att bygga kraftfulla och mångsidiga Java-program. Fortsätt utforska Java-världen och låt inte de olika typerna skrämma dig - de är alla vänner som hjälper dig att skapa fantastiska program! Happy coding! 😊🚀

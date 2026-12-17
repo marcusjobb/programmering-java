@@ -68,6 +68,8 @@ När du kör detta program kommer du att se skillnaden i utskriften för de olik
 
 Kom ihåg att använda primitiva datatyper när du inte behöver hög precision och när prestanda är viktigt. Å andra sidan, om precision är avgörande för din applikation, bör du överväga att använda BigDecimal för att säkerställa korrekta beräkningar. Lycka till med dina programmeringsäventyr!
 
+Räknar du pengar? Tänk efter en gång extra. Banken blir ledsen över försvunna ören, och kunden ännu ledsnare.
+
 ## Slutsats
 
 Decimaltal är en viktig del av programmering, och det är viktigt att förstå hur de representeras i Java. Genom att använda primitiva datatyper som float och double får du bra prestanda, men offrar viss precision. Om precision är avgörande bör du överväga att använda BigDecimal. Nu när du förstår skillnaden mellan dessa representationer, kan du fatta välgrundade beslut om vilken typ som passar bäst för dina applikationer.

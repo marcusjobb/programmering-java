@@ -98,6 +98,8 @@ public class MenuExample {
 }
 ```
 
+Sitter programmet fast? Oh noes! Lugnt, Ctrl+C i terminalen räddar dig. Sen ger du loopen en nödutgång.
+
 ## Termer
 
 Här finns en lista på termer som används i artikeln:

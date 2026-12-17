@@ -191,7 +191,7 @@ I den här övningen har vi skapat en abstrakt klass för webbskrapning i Java o
 
 JSoup-biblioteket har varit till stor hjälp för att hantera HTML-dokumentet och filtrera ut kattbilder från webbsidan.
 
-Nu är det dags för dig att fortsätta öva och experimentera med abstrakta klasser och webbskrapning i Java. Var inte rädd för att prova nya idéer och utmana dig själv i din programmeringsresa. Fortsätt inspireras och ha roligt med programmering! 😺💻🚀
+Nu är det din tur. Byt ut kattbilderna mot något annat du gillar (finns det något annat?) och var inte rädd för att ha sönder saker på vägen.
 
 ## Termer
 

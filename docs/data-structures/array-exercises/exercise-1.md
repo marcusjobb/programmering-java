@@ -92,7 +92,7 @@ Här finns en lista på termer som används i artikeln:
 
 ## Slutsats
 
-Att summera element i en array är en vanlig och grundläggande uppgift inom programmering. I den här artikeln har vi undersökt två olika sätt att utföra summeringen: genom att använda en loop och genom att använda den inbyggda metoden `sum` i klassen `Arrays`. Båda metoderna ger oss det önskade resultatet, men valet mellan dem kan bero på faktorer som kodens komplexitet och prestanda. Genom att förstå hur man kan summera element i en array kan programmerare lösa många relaterade problem och förbättra sina färdigheter inom programmering.
+Vad har vi lärt oss? Loopen visar hur det går till, `sum()` gör jobbet åt dig. Båda är rätt. Förstå loopen först, sen får du vara lat med gott samvete :-)
 
 ## TL;DR
 

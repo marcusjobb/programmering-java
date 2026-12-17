@@ -76,6 +76,8 @@ Fastän denna bugg inte existerade i verkligheten blev "Nuclear Gandhi" en av de
 
 I Detta avsnitt har vi dykt in i den spännande världen av "byte" och "short" som små men kraftfulla numeriska datatyper i Java. Dessa datatyper ger oss möjlighet att hantera små heltal och samtidigt optimera minnesanvändningen i våra program. Genom att välja rätt datatyp för våra applikationer kan vi förbättra prestanda och effektivt utnyttja den begränsade resursen av minne. Så låt inte storleken lura dig, "byte" och "short" har bevisat att de kan vara viktiga komponenter i din Java-kod och bidra till en smidig och effektiv programmeringserfarenhet!
 
+La du märke till vad som händer när man går över gränsen? Det slår runt, tyst och stilla. Fråga Gandhi.
+
 ## Obligatorisk dad joke
 
 Varför kan inte "byte" se på skräckfilmer på bio?

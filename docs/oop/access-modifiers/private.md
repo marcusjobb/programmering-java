@@ -47,4 +47,4 @@ Jaja det är ju bara ett exempel. Det får räcka som Dad-Joke för den här art
 
 ## Slutsats
 
-`private` är en viktig åtkomstmodifikator i Java som hjälper oss att skydda våra klassers integritet och hålla våra hemligheter säkra. Genom att använda `private` kan vi enkelt definiera interna detaljer i våra klasser och samtidigt erbjuda en kontrollerad åtkomst till dessa detaljer genom "getter" och "setter" metoder. Så nästa gång du skapar en klass, överväg att använda `private` för att hålla dina hemligheter säkra och implementera den viktiga principen om inkapsling i din Java-kod!
+Vad har vi lärt oss? Börja med `private`. Öppna upp först när någon faktiskt behöver komma in.

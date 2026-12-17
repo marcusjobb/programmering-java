@@ -6,6 +6,8 @@ nav_order: 10
 ---
 # Arbetad tid
 
+Slutet av månaden, och timrapporten ska in. Vi låter Java summera så slipper vi räkna på fingrarna.
+
 Vi ska göra en beräkning av arbetad tid på en månad, vi gör detta genom att
 skapa variabler för varje dag och varje vecka, sedan skapar vi en variabel för
 hela månaden.

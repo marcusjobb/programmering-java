@@ -102,6 +102,8 @@ Detta är bara ett grundläggande exempel på hur händelser kan användas i Jav
 
 Händelser i Java ger oss en fantastisk möjlighet att skapa mer interaktiva och dynamiska program. Genom att separera logiken för att hantera händelser från den del av koden som utlöser händelsen, blir våra program mer modulära och lättare att underhålla. Använd händelser för att förbättra dina grafiska användargränssnitt, skapa spännande spelupplevelser, optimera flertrådade applikationer och kommunicera med externa enheter. Genom att använda händelser kan du ge dina Java-program en extra dimension av funktionalitet och interaktivitet!
 
+Tänk dörrklocka. Du sitter inte och stirrar på dörren hela dagen, du väntar på pling.
+
 ## Obligatorisk dad joke:
 
 Varför använde Java-programmeraren glasögon?

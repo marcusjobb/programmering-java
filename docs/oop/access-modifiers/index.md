@@ -53,6 +53,8 @@ public class Person {
 
 I detta exempel har vi en klass `Person` med olika medlemmar som har olika åtkomstmodifikatorer. `name` är en publik medlem och är tillgänglig från alla klasser. `age` är privat och kan bara nås inom `Person`-klassen. `address` är skyddad och kan nås av `Person`-klassen och dess underklasser. `phoneNumber` har ingen åtkomstmodifikator och är därmed endast tillgänglig inom samma paket som `Person`-klassen.
 
+Tänk på det som ditt hem: vardagsrummet får gästerna se, dagboken får de inte.
+
 ## Slutsats
 
 Åtkomstmodifikatorer ger oss möjligheten att styra hur våra klassmedlemmar kan nås av andra delar av vårt program. Genom att välja rätt åtkomstmodifikatorer kan vi skapa säkra och välstrukturerade program som främjar återanvändbarhet och underhållbarhet. Så använd åtkomstmodifikatorer klokt och skapa robusta Java-program som glänser med kontrollerad åtkomst till klassmedlemmar!

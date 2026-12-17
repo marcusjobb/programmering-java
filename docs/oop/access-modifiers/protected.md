@@ -81,6 +81,8 @@ I det här exemplet kan både klassen "Cat" och "Dog" använda egenskapen "sound
 
 Grattis! Du har nu utforskat hemligheterna med "protected" och dess roll inom polymorfism och arv i Java. Genom att använda "protected" kan du skapa välbalanserade och strukturerade kodstrukturer, vilket främjar återanvändning och underhållbarhet. Så var modig och fortsätt att utveckla kreativa och spännande program med Java! Världen av möjligheter väntar på dig!
 
+Familjehemligheten, alltså. Barnen får veta, grannarna får gissa.
+
 ## Obligatorisk Dad-Joke
 
 Varför var nyckelordet "protected" så noga med sina privata detaljer?

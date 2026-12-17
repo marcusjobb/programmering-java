@@ -7,6 +7,8 @@ has_children: true
 ---
 # If
 
+"Regnar det? Ta paraply." Du skriver redan if-satser i huvudet varje morgon, nu ska vi bara skriva dem i Java.
+
 If är en kontrollstruktur som används inom Java för att ställa logiska frågor. Svaren på dessa frågor kan vara antingen sant eller falskt. Baserat på svaret kommer Java att utföra olika handlingar. Om svaret är sant kommer koden efter if att exekveras. Om svaret är falskt kommer Java att hoppa över koden efter if och fortsätta med resten av programmet.
 
 ## Exempel
@@ -46,6 +48,8 @@ If-satser används i många olika situationer och scenarier inom programmering. 
 ## TL;DR
 
 If är ett kommando inom Java som används för att ställa logiska frågor och utföra olika handlingar baserat på svaren. Det ger oss möjlighet att kontrollera villkor och anpassa programbeteendet. If-satser används för att validera användarinput, styra programflödet, hantera loopar och hantera undantagssituationer.
+
+Tänk på att läsa dina villkor högt. Låter meningen konstig så är koden oftast det också.
 
 ## Obligatorisk dad joke
 

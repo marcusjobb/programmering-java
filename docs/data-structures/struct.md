@@ -73,6 +73,8 @@ public class Point {
 
 Även om Java tekniskt sett inte har en "struct", kan dess klasser fungera som en. Medan det finns några skillnader och begränsningar, erbjuder Java-klasser en flexibel och kraftfull mekanism för att gruppera relaterad data under ett enda namn, precis som en struct skulle göra i andra språk.
 
+Har du kommit hit från C eller C++ och saknar din struct? Ta en klass, ge den det den behöver och inget mer.
+
 ## Obligatorisk dad joke:
 
 Varför kunde Javabönan inte programmera? Den var inte bryggd än!

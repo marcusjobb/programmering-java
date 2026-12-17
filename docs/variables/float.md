@@ -70,6 +70,8 @@ Här finns en lista på termer som används i artikeln:
 
 I Detta avsnitt har vi utforskat datatyperna "float" och "double" i Java. Vi har lärt oss att "float" används för att representera enkla precisionstal medan "double" används för dubbel precisionstal. Valet mellan dessa datatyper beror på applikationskrav och önskad precision. Genom att förstå deras skillnader kan vi välja den mest lämpliga datatypen för att skapa effektiva och exakta Java-applikationer. Så var modig, låt din kreativitet flöda och låt Java guida dig mot spännande programmeringsmöjligheter!
 
+Glöm inte `f` efter talet, annars tror Java att du menade `double` och säger ifrån.
+
 ## Obligatorisk dad joke:
 
 Varför älskar programmerare att använda "float" och "double"?

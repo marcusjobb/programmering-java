@@ -110,6 +110,8 @@ Slutligen använder vi performCalculation-metoden för att utföra de beräkning
 
 Grattis! Nu har du utforskat den spännande världen av delegater i Java. Delegater är ett kraftfullt verktyg som ger oss möjlighet att skapa flexibla och återanvändbara metoder. Genom att använda delegater kan vi hantera händelser och implementera callback-funktioner på ett smidigt sätt. Fortsätt att utforska Java och dess många möjligheter för att skapa fantastiska program och applikationer!
 
+Verkar det abstrakt? Helt okej. Byt ut en av funktionerna mot din egen och kör igen, då brukar polletten trilla ner.
+
 ## Obligatorisk dad joke:
 
 Vad är en programmerares favoritverktyg? En byte-sax!

@@ -6,6 +6,8 @@ nav_order: 50
 ---
 # Path-klassen
 
+`"C:\\mapp\\" + namn`... har du klistrat ihop sökvägar så? Det går, tills någon kör programmet på Linux. Oh noes!
+
 I Java erbjuder Path-klassen verktyg för att hantera sökvägar till filer och mappar. Genom att använda Path-klassens olika metoder kan vi enkelt utföra olika operationer, såsom att slå ihop sökvägar, extrahera information om filer och mappar, ändra filändelser och mycket mer. Denna förmåga underlättar arbetet med filsystemet inom våra program och möjliggör skapandet av bättre och mer robusta applikationer.
 
 ## TL;DR
@@ -97,7 +99,7 @@ New File Path: C:\Users\User\Documents\file.csv
 Has Extension: true
 ```
 
-Som du kan se ger Path-klassen oss enkla och effektiva verktyg för att hantera sökvägar till filer och mappar i Java-program.
+Coolt va? Du slipper hålla reda på snedstrecken, Path gör det åt dig.
 
 ## Termer
 

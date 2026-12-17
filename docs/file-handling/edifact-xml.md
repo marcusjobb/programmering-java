@@ -114,7 +114,7 @@ Här följer några exempel:
 
 Dessa exempel visar hur du kan representera olika fakturor och kvitton med Edifact och XML. Du kan sedan använda lämpliga Java-bibliotek för att bearbeta dessa filer som beskrivet tidigare.
 
-Hoppas detta inspirerar dig att utforska vidare och skapa ännu mer med Edifact och XML. Kom ihåg, att skapa är roligt! Att lära sig mer är roligt! Programmering är roligt!
+Coolt va? Byt ut Batmobilen mot något du själv hade skickat faktura på.
 
 ## Maven POM.xml
 
@@ -287,6 +287,8 @@ public class Main {
 ## Slutsats
 
 Att kombinera Edifact med XML är en kraftfull teknik som kan underlätta datautbyte mellan olika system. Genom att förstå hur dessa teknologier kan användas tillsammans, har du ökat din förmåga att arbeta med komplex datahantering.
+
+Ser koden lång ut? Ta en klass i taget, det är samma sak som upprepas med olika namn.
 
 ## Obligatorisk dad joke:
 

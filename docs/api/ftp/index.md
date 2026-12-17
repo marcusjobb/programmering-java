@@ -69,10 +69,10 @@ Med dessa kommandon har Anna anslutit till sin server och laddat upp alla sina H
 
 ## Slutsats
 
-FTP har länge varit en grundsten inom nätverkskommunikation, särskilt för webbadministratörer. Medan det finns begränsningar, särskilt i fråga om säkerhet, erbjuder det också många fördelar och möjligheter. För den som vill utforska vidare rekommenderas att läsa mer om SFTP och andra säkra överföringsmetoder.
+Vad har vi lärt oss? FTP är gammalt och pålitligt, men pratar lite för högt. Vill du hålla något hemligt, titta på SFTP.
 
 ## Obligatorisk dad joke:
 
 Varför gillade datorn att gå till stranden? För att den ville surfa på nätet! 🌊🖥️
 
-Hoppas att detta avsnitt lyste upp ditt lärande och gav en tydlig insikt i FTP:s magiska värld. Kom ihåg, varje rad kod du skriver är ett steg närmare att bli en expert! Ha kul och fortsätt utforska! 🚀💻🌟
+Ses på nästa sida!

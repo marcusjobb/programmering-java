@@ -240,6 +240,8 @@ för oss. Datum och tid är svåra att testa mot, därför måste vi se till att
 testerna är lika anpassningsbar som det vi testar. Detta är en av anledningarna till att vi använder
 oss av `Calendar.getInstance().get(Calendar.YEAR)` istället för att hårdkoda året.
 
+Blev ett test rött? Bra! Då gjorde det sitt jobb. Läs vad det säger innan du ändrar något.
+
 ## Summan av kardemumman
 
 Grattis! Du har nu utforskat TDD-övningar i Java, där du har testat en enkel Java-klass för att

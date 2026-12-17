@@ -106,4 +106,4 @@ Här finns en lista på termer som används i artikeln:
 
 ## Slutsats
 
-Grattis! Du har nu navigerat genom Star Wars universum och utforskat Java Map och HashMap. Du har lärt dig fördelar och begränsningar med dessa kraftfulla verktyg och hur du kan använda dem i dina egna äventyr. Så ge dig ut på fler resor genom programmeringsgalaxen och låt din kreativitet strömma fritt.
+Vad har vi lärt oss? Map säger vad man kan göra, HashMap gör det. Och Han Solo hittar sin Bacta utan att rota i alla lådor.

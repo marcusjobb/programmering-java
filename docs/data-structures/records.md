@@ -131,6 +131,8 @@ Person[name=Bruce Wayne, alias=Batman, workplace=Wayne Enterprises, Inc.]
 
 `Record` i Java är en revolutionerande funktion som förenklar skapandet av datahållarklasser. Med sin enkelhet, läsbarhet och oföränderlighet är det ett kraftfullt verktyg i Java-programmerarens verktygslåda. Glöm inte att dyka djupare in i detta ämne för att utforska alla dess nyanser!
 
+Tänk på att en record inte går att ändra efteråt. Vill du byta Bruces alias får du skapa en ny Bruce, och det brukar Alfred ha åsikter om.
+
 ## Obligatorisk dad joke:
 
 Varför älskar Java-klasser objekt? För att de skapades för varandra!

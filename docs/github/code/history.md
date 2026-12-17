@@ -133,6 +133,8 @@ Detta steg pushar ändringarna till repot.
 
 Detta steg skriver ut en glad hälsning i loggen.
 
+Och här ser du varför det lönar sig att skriva vettiga commit-meddelanden. Allt syns. Allt!
+
 ## Exempel på resultat
 
 | Date       | Author | Email             | Message                                                                 | Commit Hash |

@@ -7,6 +7,8 @@ nav_order: 40
 ---
 # FTP-Filhantering i Java
 
+Har du någonsin dragit filer till en server för hand, om och om igen? Då låter vi Java göra det åt dig.
+
 För att kunna arbeta med FTP behöver du lägga till ett externt bibliotek till ditt projekt. I det här exemplet använder vi Apache Commons Net, som är ett vanligt bibliotek för att arbeta med FTP i Java. Du kan lägga till biblioteket i Maven-projektet genom att lägga till följande i `pom.xml`:
 
 ```xml
@@ -131,7 +133,7 @@ public class Main {
 
 ## Slutsats
 
-I det här inlägget har vi tittat på hur du kan hantera filer med FTP i Java. Du kan läsa mer om Apache Commons Net på [Apache Commons Net](https://commons.apache.org/proper/commons-net/).
+Vad har vi lärt oss? Anslut, logga in, gör jobbet och glöm inte att koppla ner efter dig. Mer om biblioteket finns på [Apache Commons Net](https://commons.apache.org/proper/commons-net/).
 
 ## Obligatorisk dad-joke
 

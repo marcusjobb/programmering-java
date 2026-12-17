@@ -41,6 +41,8 @@ int Fibonacci(int n) {
 }
 ```
 
+Snurrar det i huvudet? Bra, då är du på rätt plats. Ta papper och penna och rita anropen, det hjälper mer än att stirra.
+
 ## Steg-för-steg genom funktionen
 
 För att förstå hur rekursionsfunktionen beräknar Fibonacci-talet, låt oss titta på ett exempel med n = 6:

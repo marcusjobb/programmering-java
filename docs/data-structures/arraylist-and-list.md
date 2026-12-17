@@ -273,8 +273,8 @@ Nu har vi använt `ArrayList` och `List` för att utföra CRUDL-operationer med 
 
 ## Slutsats
 
-Grattis! Du har nu avslutat din resa genom ArrayList och List i Java-programmeringens universum. Du har förstått kraften hos dessa datatyper, deras fördelar och begränsningar samt hur du kan använda dem för att skapa magiska applikationer.
+Vad har vi lärt oss? Listan växer och krymper som du vill, men indexen flyttar på sig när du stoppar in eller tar bort något. Glöm inte det, annars hittar du Sidious på fel plats.
 
-Låt inte din resa sluta här - fortsätt att utforska Java och dess rika bibliotek för att bli en ännu bättre programmerare. Må kraften vara med dig på din fortsatta resa genom programmeringens galax!
+Låt inte din resa sluta här, byt ut Jedierna mot något du själv gillar och kör igen.
 
 May the code be with you! <3

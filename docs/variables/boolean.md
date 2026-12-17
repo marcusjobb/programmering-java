@@ -143,6 +143,8 @@ Booleans är en hörnsten i programmeringens magiska värld och ger oss förmåg
 
 Så låt oss omfamna Booleans som våra trogna vänner i kodens värld och låsa upp dörren till ändlösa möjligheter inom programmeringens rike. Var inte rädd för att experimentera och utforska, för ju mer du lär dig om Booleans, desto mer kreativ och självsäker kommer du att bli som programmerare!
 
+Glöm inte att ett bra booleskt namn går att läsa som en fråga: `isHungry`? Alltid.
+
 ## Obligatorisk dad joke:
 
 Varför älskar programmerare att använda Booleans? För de är alltid ärliga - antingen är de sanna eller så är de falska! ;)

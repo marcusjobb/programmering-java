@@ -6,6 +6,8 @@ nav_order: 20
 ---
 # Kladdkaka
 
+Har du någonsin bakat utan recept och gissat mängderna? Precis. Variabler är receptets ingredienslista.
+
 Vi ska göra en kladdkaka, vi gör detta genom att skapa variabler för varje ingrediens, sedan skapar vi en variabel för hela kladdkakan.
 
 ## Kod

@@ -146,6 +146,8 @@ Här är en lista över några vanliga termer som används i artikeln:
 
 Databaser är en hörnsten inom programmering och datahantering. Genom att kunna skapa, hantera och ta bort databaser kan vi effektivt hantera data för olika applikationer och webbplatser. Vi har även lärt oss vikten av att vara försiktig vid att ändra namnet på en databas för att undvika potentiella problem. Om du vill bli en framgångsrik programmerare är det viktigt att förstå databaser och deras roll inom mjukvaruutveckling.
 
+Tänk på att "ta bort databas" menar precis det. Läs namnet två gånger innan du trycker Enter.
+
 ## Obligatorisk dad joke:
 
 Varför var databasens förhållande med användaren så dåligt?

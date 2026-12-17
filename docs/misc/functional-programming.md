@@ -101,6 +101,8 @@ Som vi kan se ger funktionell programmering oss möjligheten att skriva snyggare
 
 Funktionell programmering öppnar upp en värld av möjligheter för oss att skapa eleganta och effektiva program i Java. Genom att lära oss de funktionella koncepten kan vi ta vår kod till nya höjder och göra våra programmeringsäventyr ännu roligare och mer givande. Så fortsätt utforska funktionell programmering och låt den ta din kod till nya nivåer av snygghet och effektivitet!
 
+La du märke till att vi talar om *vad* vi vill ha i stället för *hur* loopen ska snurra? Det är hela finten.
+
 ## Obligatorisk dad joke:
 
 Varför älskar programmerare funktionell programmering?

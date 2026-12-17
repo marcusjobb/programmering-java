@@ -6,6 +6,8 @@ nav_order: 30
 ---
 # Ternary if
 
+En hel `if` med `else` för att välja mellan två ord? Det går att skriva kortare.
+
 Ternary if, även känd som conditional operator, är en kompakt syntax i programmeringsspråket Java som tillåter oss att uttrycka en enkel if-sats på en rad. Det ger oss möjlighet att utvärdera ett villkor och välja en av två uttryck beroende på om villkoret är sant eller falskt. Syntaxen för ternary if består av tre delar: villkor, frågetecken och uttryck för sant och falskt. Det är ett kraftfullt verktyg som kan göra koden mer koncis och läsbar.
 
 ## Exempel
@@ -45,6 +47,8 @@ condition ? expression if true : expression if false
 Där "villkor" är det uttryck som utvärderas, "?" är frågetecknet som markerar början på ternary if, "uttryck om sant" är det värde eller uttryck som tilldelas om villkoret är sant, och "uttryck om falskt" är det värde eller uttryck som tilldelas om villkoret är falskt.
 
 Det är viktigt att notera att ternary if bara är lämplig för enkla villkor och enkla uttryck. Om du behöver hantera mer komplexa villkor eller flera uttryck kan det vara bättre att använda en vanlig if-sats.
+
+Coolt va? Men tänk på att kort inte alltid är snällt. Måste du läsa raden tre gånger, skriv en vanlig `if` i stället.
 
 ## Mer läsning
 

@@ -9,3 +9,5 @@ has_children: true
 # Verktyg
 
 Här samlas verktyg som hör till Java-utveckling. Avsnittet är under uppbyggnad, och innehållet kommer att fyllas på i takt med undervisningen.
+
+En bra verktygslåda byggs en skruvmejsel i taget.

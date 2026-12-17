@@ -6,7 +6,7 @@ nav_order: 10
 ---
 # Microservices
 
-Välkomna till detta spännande avsnitt där vi kommer att dyka djupare in i vad Microservices är och varför de har blivit en så viktig arkitektonisk stil inom mjukvaruutveckling. Om du någonsin har undrat över hur man kan bygga effektiva och skalbara mjukvarusystem, då har du kommit till rätt plats! Låt oss börja med att utforska några grundläggande frågor om Microservices och varför vi bör överväga att använda dem i vår programmeringsresa.
+Har du någon gång ändrat en rad kod och fått något helt annat att gå sönder? Då förstår du varför folk delar upp sina system i mindre bitar. Vad är egentligen Microservices, och när är det värt besväret?
 
 ## TL;DR - Låt oss summera det!
 
@@ -50,7 +50,7 @@ Genom att använda dessa separata tjänster blir vår e-handelsapplikation smidi
 
 ## Sammanfattning
 
-Microservices är som en magisk skattkarta för att bygga mjukvarusystem. Genom att använda denna arkitektoniska stil kan vi skapa modulära, underhållbara och anpassningsbara applikationer. Genom att vara medvetna om både fördelarna och utmaningarna med Microservices, kan vi gå in i vårt programmeringsäventyr med självförtroende och tro på våra egna superhjältefärdigheter!
+Vad har vi lärt oss? Små tjänster är lätta att byta ut, men någon måste hålla koll på hur de pratar med varandra. Börja inte med tjugo stycken :-)
 
 ## Obligatorisk dad joke:
 

@@ -9,6 +9,8 @@ has_children: true
 
 Välkommen till det spännande äventyret där vi ska utforska filhantering i Java! I den avlägsna galaxen Star Wars, där kraften flödar och äventyr väntar, kommer vi att lära oss hur man skapar och hanterar filer som riktiga jedimästare!
 
+Har du aldrig sparat något till en fil förut? Ingen fara, vi börjar med en enda liten klass och bygger vidare på den.
+
 ## Skapa en klass
 
 Först och främst behöver vi en klass för våra modiga hjältar i denna filhanteringssaga. Låt oss skapa en mäktig klass kallad "Person" som kommer att representera våra karaktärer.
@@ -470,6 +472,6 @@ vrat filhanteringsuniversum i Star Wars, låt oss sammanfatta några av de terme
 
 ## Summan av kardemumman
 
-Grattis! Nu har du blivit en äkta mästare i filhantering i Star Wars-stil. Du kan nu spara och läsa data i olika format och utföra m
+Grattis! Nu har du blivit en äkta mästare i filhantering i Star Wars-stil. Vad har vi lärt oss? Samma hjälte går att spara på många sätt: text, Json eller binärt. Må kraften vara med dig, och glöm inte att stänga filen efter dig.
 
 äktiga filhanteringsoperationer med hjälp av Java. Må kraften vara med dig i dina framtida äventyr i programmeringens galax!

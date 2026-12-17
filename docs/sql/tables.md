@@ -165,6 +165,8 @@ Skillnaderna i hantering av tabeller mellan SQL Server, SQLite och MySQL är huv
 
 Fortsätt utforska dessa databassystem och använd deras unika egenskaper för att passa dina specifika behov och projekt. Ha kul med databashantering och fortsätt skapa fantastiska applikationer med hjälp av tabeller och databasdrivna funktioner!
 
+Glöm inte att primärnyckeln är radens personnummer. Två likadana går inte för sig.
+
 ## Obligatorisk Dad Joke:
 
 Varför förlorade SQL-databasen sitt jobb?

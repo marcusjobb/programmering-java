@@ -7,6 +7,8 @@ nav_order: 50
 
 # MySQL i Java
 
+Nu kopplar vi ihop Java med en riktig databas. Blir det fel på första försöket så är du i gott sällskap, det brukar vara lösenordet :-)
+
 **Verktyg:** Java 21, Maven, JDBC med MySQL Connector/J, MySQL (t.ex. via Docker)
 
 Nu ansluter vi till MySQL från Java med **JDBC** (Java Database Connectivity) — Javas standardgränssnitt för databaser. Principen är densamma oavsett databas: vi skickar SQL och läser svaret. Skillnaden mot SQLite är att vi ansluter via nätverket med en URL, användare och lösenord.

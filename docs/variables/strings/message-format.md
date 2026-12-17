@@ -119,6 +119,8 @@ Valet mellan MessageFormat och String.format beror på de specifika behoven och 
 
 Med MessageFormat i Java kan vi skapa textsträngar som är magiska och levande med hjälp av dynamiska variabler. Genom att använda formatmallar och platshållare kan vi trolla med våra meddelanden och ge dem en personlig touch. Så kära vänner, låt oss förtrolla våra användare med meddelanden som sprider glädje och engagerar dem i våra fantastiska Java-applikationer!
 
+Verkar `{0}` och `{1}` kryptiskt? Det är bara platsreservationer, värdena sätter sig i nummerordning.
+
 ## Obligatorisk dad joke:
 
 Varför älskar Java-utvecklare att använda MessageFormat?<br> För att de vet att

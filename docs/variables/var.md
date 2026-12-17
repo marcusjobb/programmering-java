@@ -85,6 +85,8 @@ Javas variant av var är inte som javascriptens variant, där var är en global 
 
 Variabler är en nyckelkomponent i Java-programmering. Med introduktionen av "var" i Java 10 har vi fått möjlighet att använda typinferens för att deklarera variabler på ett mer kompakt och flexibelt sätt. Genom att använda "var" på ett klokt sätt kan du skriva effektivare och mer läsbar kod. Kom ihåg att använda det med måtta och tänka på läsbarheten hos din kod. Nu är det dags att utforska Java-världen ytterligare och fortsätta att skapa fantastiska program!
 
+Glöm inte att `var` inte betyder "vad som helst". Java bestämmer typen direkt, och sen står den fast.
+
 ## Obligatorisk dad joke
 
 Varför delar Java-programmerare ofta sina koder?

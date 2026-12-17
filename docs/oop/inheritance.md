@@ -110,6 +110,8 @@ hero.Defend();
 
 I detta kodexempel har vi en överordnad klass `Character` som innehåller gemensamma egenskaper för både fiender och hjältar. Genom att ärva från `Character` kan vi definiera specialiserad funktionalitet för fiender och hjältar i deras respektive nedärvande klasser `Enemy` och `Hero`. Vi kan sedan skapa instanser av dessa klasser och använda deras unika funktioner, som `Attack()` för fiender och `Defend()` för hjältar.
 
+La du märke till hur lite kod barnklasserna behövde? Det mesta får de hemifrån.
+
 ## Avslutning
 
 Arv är en viktig princip inom objektorienterad programmering som möjliggör återanvändning av kod och skapar hierarkier av klasser. Genom att använda arv kan vi strukturera och organisera vår kod på ett modulärt sätt, vilket förbättrar underhållbarheten och läsbarheten.

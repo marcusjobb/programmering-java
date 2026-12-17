@@ -147,6 +147,8 @@ Detta steg pushar ändringarna till repot.
 
 Detta steg skriver ut en text i loggen för att visa att actionen har körts.
 
+Tänk på att antal rader inte säger hur bra någon är. Titta på Joker i tabellen :-)
+
 ## Exempel på resultat
 
 | Contributor | Email                   | Commits | Added | Deleted | Last Commit |

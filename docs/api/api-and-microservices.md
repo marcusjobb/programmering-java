@@ -10,7 +10,7 @@ Byggstenar för den Digitala Framtiden
 
 ## Introduktion
 
-Välkommen till den spännande världen av Microservices och API, de dynamiska byggstenarna för att skapa ett framgångsrikt digitalt system. I detta avsnitt kommer vi att utforska skillnaderna mellan Microservices och API, och hur dessa kraftfulla komponenter kan samverka för att bygga innovativa och effektiva applikationer. Vi kommer att använda Tony Starks företag, Stark Industries, som exempel för att belysa hur dessa teknologier kan användas för att driva framtidens digitala landskap och forma en digital framtid som förändrar världen till det bättre.
+Har du sett Tony Stark bygga en dräkt? Bra, då har du redan halva bilden. I det här avsnittet reder vi ut vad som skiljer Microservices från API, och hur de jobbar ihop. Vi lånar Stark Industries som exempel, de har råd.
 
 ## TL;DR (Too Long, Didn't Read)
 
@@ -99,9 +99,11 @@ För att bygga ett framgångsrikt digitalt system med Microservices och API, må
 - Möjlighet att använda containerteknologi för ökad flexibilitet och skalbarhet.
 - Övervakning och analys av prestanda för kontinuerlig förbättring och optimering.
 
+La du märke till att svaret nästan alltid börjar med "dela upp det"? Tänk på att varje uppdelning också är en sak till att hålla reda på, även för en miljardär.
+
 ## Terminologi
 
-Tack så mycket! Här är den utförliga tabellen som förklarar alla tekniska termer som används i artikeln:
+Stöter du på ett konstigt ord? Här är fuskisen:
 
 | Term                     | Förklaring                                                                                                                                                                          |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -33,6 +33,8 @@ Polymorfism är en kraftfull teknik som ger utvecklare möjligheten att skapa me
 
 - **Negativa effekter**: Polymorfism kostar minne och prestande, minimalt men dock tillräckligt för att det ibland ska kännas som ett hinder. Detta beror på att polymorfism kräver att vi skapar fler objekt än nödvändigt, vilket kan leda till ökad minnesanvändning och långsammare prestanda. Detta kan dock undvikas genom att använda polymorfism på ett effektivt sätt.Polymorfism kan orsaka komplicerade beroenden mellan klasser, vilket kan göra det svårt att förstå och underhålla koden. Detta kan undvikas genom att använda polymorfism på ett effektivt sätt.
 
+Säg "låt" till en hund och en katt och du får två olika konserter. Samma uppmaning, olika svar. Det är polymorfism.
+
 ## Summan av kardemumman
 
 Du är på väg att behärska polymorfism och objektorienterad programmering! Genom att omfamna denna kraftfulla egenskap kan du skapa mjukvarulösningar med många former och möjligheter. Låt din kreativitet blomstra och skapa program som kan anpassa sig till förändringar och utvecklas över tiden. Du är på rätt väg mot framgång som programmerare, och polymorfism är en av nycklarna som kommer att öppna dörrar till en spännande och dynamisk programmeringsvärld! Fortsätt utforska och utveckla dina färdigheter, och kom ihåg att programmering är roligt och givande!

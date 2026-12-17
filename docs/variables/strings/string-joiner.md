@@ -103,6 +103,8 @@ Dear diary, today saw jag Exar Kuns ghost :-O
 
 Med `StringJoiner` kan du enkelt sammanfoga flera strängar med ett delimiter och skapa en kommaseparerad lista, vilket är användbart när du hanterar listor av värden! ;)
 
+Coolt va? Inget mer pill för att bli av med det sista kommatecknet.
+
 ## Slutsats
 
 Så där har ni det, mäster kodare!

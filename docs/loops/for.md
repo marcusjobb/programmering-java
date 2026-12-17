@@ -40,6 +40,8 @@ I exemplet ovan initieras räknaren (variabeln) `i` till 1. Sedan kontrolleras v
 5
 ```
 
+La du märke till att allt om räknaren står på en enda rad? Start, stopp och steg. Smidigt när du vet hur många varv det blir.
+
 ## Fördelar
 
 For-loopar har flera fördelar jämfört med andra typer av loopar:

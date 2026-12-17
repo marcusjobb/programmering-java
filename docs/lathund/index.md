@@ -8,6 +8,8 @@ has_children: true
 ---
 # Lathund
 
+Glömt hur man skriver en `for`-loop? Ingen fara, det gör alla. Det är därför de här sidorna finns.
+
 Snabbreferenser för det du behöver när du skriver kod. Sidorna är ordnade efter bokens kapitel, så den som följer boken hittar rätt direkt. Vill du förstå något grundligt, gå till kapitlet som sidan länkar till.
 
 ## Datatyper

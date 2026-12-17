@@ -6,6 +6,8 @@ nav_order: 20
 ---
 # Röd Grön Blå
 
+Rött, grönt, blått. Låter som en diskokula, är ett arbetssätt.
+
 Red-Green-Blue (RGB) är en förkortning som används inom Testdriven Utveckling (TDD) för att beskriva den arbetsprocess som används vid implementeringen av tester och kod. RGB-metoden hjälper till att styra utvecklingscykeln och säkerställa att koden fungerar som förväntat innan nya funktioner eller förbättringar införs. Låt oss förklara varje steg, och sedan ge ett kodexempel för att förtydliga processen.
 
 1. **Red**: I detta första steg skriver vi testet som beskriver den funktionalitet vi vill ha i vårt program. Testet kommer initialt att misslyckas eftersom den nödvändiga funktionaliteten inte är implementerad ännu. Röd symboliserar det misslyckade testet, och det är det första steget i RGB-metoden.

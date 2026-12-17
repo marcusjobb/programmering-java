@@ -291,6 +291,8 @@ Pluginsystem kan vara användbara i en mängd olika scenarier och applikationer.
 
 Dessa är bara några exempel, och det finns många andra områden där pluginsystem kan vara användbara.
 
+Coolt va? Ditt program kan lära sig nya trick utan att du öppnar det och skriver om.
+
 ## Obligatorisk dad joke:
 
 Varför hade Superman och Batman så svårt att arbeta tillsammans? För att de hade "super" olika metoder! 😄

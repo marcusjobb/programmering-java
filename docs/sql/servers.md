@@ -45,6 +45,8 @@ MySQL är en populär och kraftfull öppen källkodsrelationsdatabas som använd
 
 Skillnaderna mellan SQL Server, SQLite och MySQL beror på deras användningsområden och prestandakrav. SQL Server är lämplig för storskaliga företagsapplikationer, medan SQLite passar bra för mobila appar och mindre projekt. MySQL är ett populärt val för webbapplikationer och e-handelsplatser på grund av dess skalbarhet och användarstöd. Oavsett vilken databas du väljer, är det viktigt att förstå deras egenskaper och funktionalitet för att skapa effektiva och pålitliga databaslösningar.
 
+Vilken ska du välja? Lär du dig så börjar du med den som krånglar minst att få igång. Frågorna du skriver har du nytta av i alla tre.
+
 ## Obligatorisk Dad Joke:
 
 Varför var databasen så arg på servern?

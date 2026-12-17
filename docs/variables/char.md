@@ -105,6 +105,8 @@ Här är en lista över termer som används i artikeln:
 
 Char-datatypen i Java är en kraftfull resurs för programmerare som behöver hantera enskilda tecken. Genom att förstå char:s skillnader från String och dess förmåga att representera både numeriska och teckenbaserade värden, kan vi öppna dörren till en värld av kreativitet inom programmering. Så gå vidare och omfamna char, och låt din kreativitet blomstra i Java-programmeringens underbara värld!
 
+Glöm inte fnuttarna: `'a'` är en char, `"a"` är en String. En liten skillnad som kompilatorn tar väldigt personligt.
+
 ## Obligatorisk dad joke:
 
 Varför älskar Java-utvecklare att arbeta med char?

@@ -64,6 +64,8 @@ Nu har tabellen fyllts på med kommandon för varje kategori inom SQL. På detta
 
 SQL är en ovärderlig kunskap inom programmering och databashantering. Genom att förstå skillnaderna mellan SQL Server, SQLite och MySQL, samt de olika kommandon och deras användningsområden, kan du ta din databashantering till nya höjder. Fortsätt utforska och öva dina SQL-färdigheter för att bli en framstående databasexpert!
 
+Verkar SQL lurigt? Börja med `SELECT`, allt annat bygger vidare på den. Du är närmare än du tror.
+
 ## Obligatorisk dad joke:
 
 Varför gillar databaser att jobba så mycket?

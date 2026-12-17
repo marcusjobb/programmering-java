@@ -7,6 +7,8 @@ nav_order: 10
 ---
 # SFTP-Filhantering i Java
 
+Samma sak som FTP, fast nu låser vi dörren efter oss.
+
 SFTP står för Secure File Transfer Protocol och är ett säkert sätt att överföra filer över ett nätverk. För att kunna arbeta med SFTP i Java kan vi använda biblioteket JSch. Lägg till det i ditt Maven-projekt genom att lägga till följande i `pom.xml`:
 
 ```xml
@@ -79,7 +81,7 @@ session.disconnect();
 
 ## Slutsats
 
-I detta avsnitt har vi utforskat hur man hanterar filer med SFTP i Java för att säkert överföra filer över nätverk. Du kan läsa mer om JSch på [JSch's officiella webbplats](http://www.jcraft.com/jsch/).
+Inte så farligt, eller hur? Glöm inte att stänga både kanalen och sessionen. Mer om biblioteket finns på [JSch's officiella webbplats](http://www.jcraft.com/jsch/).
 
 ## Obligatorisk dad joke:
 

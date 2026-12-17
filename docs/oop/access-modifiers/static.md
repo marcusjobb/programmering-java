@@ -81,6 +81,8 @@ Grattis! Du har nu utforskat den spännande världen av `static` i Java-programm
 
 Fortsätt utforska Java och dess fantastiska funktioner! Med ditt engagemang och övning kan du bli en mästare på att skapa imponerande program och applikationer. Glöm aldrig att programmering är roligt och att lära sig mer är en spännande resa mot att bli en skicklig utvecklare!
 
+Lurigt? Tänk klassrum: varje elev har sitt eget namn, men det finns bara en klocka på väggen. Klockan är `static`.
+
 ## Obligatorisk Dad-joke
 
 Varför var den statiska metoden så dålig på att socialisera?

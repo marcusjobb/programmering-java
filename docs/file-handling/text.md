@@ -17,6 +17,8 @@ nav_order: 40
 
 Textfiler är en vanlig filtyp som används för att lagra textbaserad data. I Java kan vi använda olika klasser och metoder för att skapa, läsa, skriva över och radera textfiler. I Detta avsnitt kommer vi att utforska hur vi kan hantera textfiler i Java och vilka möjligheter det ger oss.
 
+Vi börjar lätt: en fil, en mening. Bond får vänta med sitt uppdrag tills filen finns.
+
 ## Skapa en textfil
 
 För att skapa en textfil i Java använder vi klasserna `FileWriter` och `BufferedWriter`. Följande kod visar hur man skapar en textfil och skriver innehållet till filen:
@@ -192,6 +194,8 @@ try {
     System.out.println("Ett fel inträffade vid sparande av textfilen.");
 }
 ```
+
+La du märke till skillnaden mellan att lägga till och att skriva över? Det är ett enda `true`. Glöm det och meddelandet är borta.
 
 ## Lista på termer i artikeln
 

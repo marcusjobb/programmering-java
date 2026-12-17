@@ -314,6 +314,8 @@ public class StringHelperTest {
 }
 ```
 
+Kör dina tester innan du tittar. Är allt grönt så behöver du knappt facit, snyggt jobbat!
+
 ## Facit
 
 Här är de implementerade metoderna för StringHelper-klassen:

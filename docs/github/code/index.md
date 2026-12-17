@@ -73,6 +73,8 @@ jobs:
       run: echo "Happy birthday to those celebrating today!"
 ```
 
+La du märke till att alla tre börjar på samma sätt: först *när*, sen *vad*? Kan du det kan du hitta på egna.
+
 ## Slutsats
 
 GitHub Actions är inte bara ett verktyg för att automatisera din utvecklingsprocess, utan också en plattform för att ha lite roligt och skapa kreativa lösningar. Dessa exempel är bara början – tänk utanför boxen och se vad du kan skapa!

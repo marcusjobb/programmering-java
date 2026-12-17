@@ -116,6 +116,8 @@ Give me a Martini, shaken, not stirred.
 
 Med StringBuilder i din verktygslåda har du makten att skapa magiska textsträngar på ett effektivt och enkelt sätt. Dess förmåga att spara minne och förbättra prestanda gör det till ett oumbärligt val för alla dina textbehandlingsbehov. Så om du vill trolla med text och skapa imponerande textsträngar, är det dags att omfamna StringBuilder och låta dina textbehandlingsskills lysa som aldrig förr!
 
+Klistrar du ihop text i en loop? Då är det här du vill vara.
+
 ## Obligatorisk text-smiley:
 
 Låt oss bygga en värld av häftiga textsträngar tillsammans! ;)

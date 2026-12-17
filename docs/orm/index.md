@@ -8,3 +8,5 @@ nav_order: 110
 # Entity Framework
 
 Det här avsnittet är under uppbyggnad. Innehållet kommer att fyllas på i takt med undervisningen.
+
+Databaser utan att skriva all SQL för hand? Vi återkommer.

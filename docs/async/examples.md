@@ -6,7 +6,7 @@ nav_order: 10
 ---
 # Exempel
 
-Välkommen till en spännande resa in i asynkron programmeringens värld tillsammans med Java! Här kommer vi att utforska ett coolt exempel där vi skapar en metod för asynkron sökning i filer, vilket möjliggör effektivt sökande efter specifik text i en mapp.
+Har du en mapp med tusen filer och letar efter en enda mening? Vi låter Java leta i flera samtidigt, medan du hämtar kaffe.
 
 ### Asynkrona metoder och deras fördelar
 
@@ -123,7 +123,7 @@ Genom att använda asynkrona metoder kan vi skapa mer responsiva och effektiva a
 
 ### Slutord: Fortsätt utforska och ha kul!
 
-Det är verkligen fantastiskt att kunna använda asynkron programmering för att förbättra responsiviteten och effektiviteten i våra applikationer. Som programmerare är det alltid viktigt att fortsätta utforska och lära sig nya saker. Så fortsätt koda med glädje och upptäck de många möjligheterna med asynkron programmering!
+Verkar det lurigt? Lugnt, det gör det för de flesta första gången. Kör koden, ändra en sak och kör igen.
 
 ### Obligatorisk Dad-joke: Lite humor för vägen!
 

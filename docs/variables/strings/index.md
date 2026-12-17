@@ -7,6 +7,8 @@ has_children: true
 ---
 # Stränghantering
 
+Ditt namn, ett lösenord, ett kärleksbrev: allt är strängar.
+
 Det finns mycket roligt man kan göra med strängar och vi ska nu titta på några av dem. Strängar är trots allt ett av de vanligaste datatyperna i programmering. Delvis för att de gör data mer överskådligt för oss programmerare och delvis för att det är rätt kul :P
 
 Att arbeta med strängar är mer än att bara skriva

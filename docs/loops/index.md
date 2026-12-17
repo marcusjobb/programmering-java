@@ -7,6 +7,8 @@ has_children: true
 ---
 # Loopar
 
+Skriv "Jag ska inte kopiera kod" hundra gånger. Skojar bara, det är ju precis det vi har loopar till.
+
 Loopar är en viktig del av programmering. De används för att upprepa en viss uppsättning instruktioner eller handlingar ett visst antal gånger eller tills ett specifikt villkor uppfylls. Loopar gör det möjligt att automatisera och effektivisera repetitiva uppgifter i koden.
 I Detta avsnitt kommer vi att utforska olika typer av loopar som används inom programmering och fokusera på deras användning i språket Java. Vi kommer att lära oss hur man skapar loopar, vilka villkor som kan användas för att kontrollera loopens beteende och vilka försiktighetsåtgärder man bör ta för att undvika oändliga loopar.
 

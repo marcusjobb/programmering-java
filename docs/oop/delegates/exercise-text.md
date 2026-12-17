@@ -69,6 +69,8 @@ Tack för att du använde Text Manipulation-appen!
 
 Om du vill göra övningen mer avancerad, kan du lägga till fler textmanipulationsfunktioner och låta användaren kombinera flera manipulationssteg i en sekvens!
 
+Stopp en sekund! Har du testat själv? Din lösning får se annorlunda ut än min, bara den gör jobbet.
+
 ## Lösningsförslag
 
 <summary><details><code>Här är lösningen</code></details></summary>

@@ -18,6 +18,8 @@ Kvalitetssäkring i Java är en integrerad process för att säkerställa att ko
 och effektiv. Genom att tillämpa kvalitetssäkringsmetoder kan du förbättra dina
 programmeringsprojekt, minimera buggar och leverera pålitliga applikationer till användarna.
 
+Har du någonsin fixat en bugg och skapat två nya? Oh noes! Lugnt, det är precis det tester är till för.
+
 ## Viktig regel
 
 En **testare** är en programmerares bästa vän!

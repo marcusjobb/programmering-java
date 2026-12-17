@@ -89,6 +89,8 @@ Här finns en lista på termer som används i artikeln:
 
 Grattis! Du har nu upptäckt det fascinerande världen av long och dess alias inom Java-programmering. Du har lärt dig hur long hanterar stora heltalsvärden och hur det kan användas för att representera tid och datum med precision. Genom att behärska long och dess alias kan du skriva mer robust och kraftfull kod. Fortsätt din resa som programmerare och låt din kreativitet blomstra i mötet med nya utmaningar. Lycka till!
 
+Glöm inte `L` på slutet av stora tal. Stort L, för ett litet l ser ut som en etta och då är det kört.
+
 ## Obligatorisk dad joke:
 
 Varför älskar programmerare att arbeta med long?

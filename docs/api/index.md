@@ -7,7 +7,7 @@ has_children: true
 ---
 # APIer
 
-Välkommen till denna spännande artikel där vi kommer att utforska Application Programming Interface (API), ett viktigt gränssnitt som underlättar kommunikationen med webbapplikationer.
+Hur vet din app vad det blir för väder i morgon? Den frågar någon annan. Det är API:er vi ska titta på.
 
 ## TL;DR
 
@@ -87,4 +87,4 @@ public class TmdbApiExample {
 
 ## Avslutning
 
-API:er är som magiska trollformler som gör det möjligt för våra applikationer att prata med varandra. Med dem kan vi bygga fantastiska saker och göra världen till en bättre plats genom kodningens konst.
+Vad har vi lärt oss? Du ställer en fråga, någon annans program svarar, och du slipper bygga allt själv. Hur coolt som helst!

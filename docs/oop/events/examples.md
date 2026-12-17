@@ -229,6 +229,8 @@ Hoppas detta hjälper dig att visualisera hur körningen av programmet ser ut oc
 
 Men alltså, helt ärligt, hur coolt är inte det!!!
 
+Glöm inte: kontot ropar bara "nu hände det något". Vem som lyssnar bryr det sig inte om.
+
 ## Termer
 
 Här är en lista på några termer som vi har använt i vår implementation:

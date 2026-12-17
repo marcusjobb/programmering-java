@@ -6,7 +6,7 @@ nav_order: 10
 ---
 # CSV
 
-Hej och välkomna till denna spännande resa in i CSV-filformatets värld! CSV, eller Comma Separated Values, är ett kraftfullt filformat som används för att lagra och hantera data i en tabell. Låt oss utforska dess fördelar, begränsningar och olika användningsområden inom programmering med hjälp av vår trogna vän Java!
+Har du någonsin öppnat ett kalkylblad och tänkt "kan mitt program också läsa det här?" Det kan det. CSV är bara text med kommatecken i, och vi ska använda Java för att skriva det.
 
 ### Vad är CSV och dess användning för datalagring?
 
@@ -173,9 +173,9 @@ class Person {
 
 ### Slutsats
 
-Vi har nu gjort en spännande resa in i CSV-världen och utforskat dess användning för datalagring. Vi har lärt oss om fördelarna och begränsningarna med CSV-filformatet samt sett hur det kan användas inom olika områden inom programmering. Med hjälp av Java-kodexemplen har vi även lärt oss hur vi kan läsa och skriva CSV-filer för att hantera data på ett effektivt sätt.
+Vad har vi lärt oss? En rad är en post och kommatecknet skiljer värdena åt. Inte värre än så.
 
-Genom att ha denna kunskap i vår verktygslåda kan vi nu bli riktiga mästare på att använda CSV-filer för att spara våra hjältars äventyr och segra i våra programmeringsuppdrag! Låt oss ta med oss detta kunnande och utforska CSV-filformatets möjligheter till fullo!
+Fast tänk på att en hjälte som heter "Kent, Clark" ställer till det. Vad händer med kolumnerna då? Lurigt, eller hur?
 
 ## Termer
 

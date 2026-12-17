@@ -86,6 +86,8 @@ Här finns en lista på termer som används i artikeln
 
 Double och double i Java ger dig möjlighet att välja mellan funktionalitet och prestanda när du hanterar flyttal. Genom att förstå deras egenskaper och användningsområden kan du ta kloka beslut i dina programmeringsprojekt. Utforska dubbelnatur av double och Double och låt din kreativitet blomstra i programmeringens underbara värld!
 
+Testa `0.1 + 0.2` och titta noga. Lurigt, eller hur?
+
 ## Obligatorisk dad joke:
 
 Varför programmerar inte programmerare på stranden?

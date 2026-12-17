@@ -141,6 +141,8 @@ Vad sägs om det, kära läsare? Vi har nu färdats genom den förtrollande vär
 
 Så ta med dig dina nyfunna kunskaper och sprid glädjen till andra programmerare! Dela med dig av dina egna förtrollande kodexempel och inspirera andra att utforska den magiska världen av Klasser och Objekt. Och glöm inte, sprid glädje och lekfullhet varje steg på din programmeringsresa!
 
+Tänk på pepparkaksformen: klassen är formen, objekten är kakorna. En form, hur många kakor du vill. Mumsig teori!
+
 ## Obligatorisk Glad Skämt
 
 Varför var Klassen och Objektet så glada på programmeringsfesten?<br>

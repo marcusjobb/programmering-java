@@ -182,6 +182,6 @@ DecimalFormat ger dig möjlighet att anpassa formatteringen av decimaltal på ol
 
 ## Slutsats
 
-Så kära vänner, om ni vill ta er Java-kod till nästa nivå och ge era tal och siffror en touch av elegans, låt mig säga att DecimalFormat är nyckeln till framgång! Genom att använda formatmönster och kreativitet kan vi skapa vackra och välskötta textrepresentationer av tal, som imponerar på både användare och kollegor.
+Vad har vi lärt oss? Talet är detsamma, det är bara klädseln vi byter. `DecimalFormat` är garderoben.
 
 Så se till att utforska detta charmiga verktyg och låt din kod blomstra som aldrig förr! DecimalFormat kommer att ge dina numeriska värden en unik stil och göra din Java-kod till något alldeles extra!

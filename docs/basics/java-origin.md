@@ -44,6 +44,8 @@ Trots alla dess fördelar har Java vissa begränsningar. Eftersom det är beroen
 
 Java används i en mängd olika tillämpningar. Det är särskilt vanligt inom webbutveckling för att bygga dynamiska webbplatser och webbapplikationer. Java används också inom apputveckling för både Android och iOS-plattformar. Dess pålitlighet och säkerhet gör det också till ett populärt val inom företagsapplikationer och finansiell teknik (fintech).
 
+Känns det som många ord på en gång? Du behöver inte kunna JVM utantill för att skriva ditt första program.
+
 ## Exempelkod - Java i en berättelse
 
 Låt oss titta på ett exempel där Java används för att skapa en enkel kalkylatorapplikation. Antag att vi vill skapa en kalkylator som kan utföra grundläggande matematiska operationer som addition, subtraktion, multiplikation och division.

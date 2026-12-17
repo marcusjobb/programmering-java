@@ -110,6 +110,8 @@ Exemplen ovan är inte alla datastrukturer som finns. Artikeln fokuserar på nå
 - Queue: En datastruktur som följer principen "first in, first out" (FIFO), vilket innebär att det första tillagda elementet är det första som tas bort. Köer används ofta för att hantera processer och trådar eller för att implementera buffertar i kommunikationssystem.
   Dessa är bara några exempel på datastrukturer som du kan lära dig mer om. Varje datastruktur har sina egna unika egenskaper och användningsområden, och det kan vara värdefullt att utforska dem för att utöka din kunskap om datastrukturer och deras tillämpningar.
 
+Lång lista, eller hur? Ingen fara. Kan du array, list och dictionary så klarar du dig långt, resten lär du känna när du behöver dem.
+
 ## Referenser
 
 - [Wikipedia](https://en.wikipedia.org/wiki/Data_structure)

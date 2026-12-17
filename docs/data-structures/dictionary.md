@@ -5,6 +5,8 @@ parent: Datastrukturer
 nav_order: 20
 ---
 # Dictionary (Hashmap)
+
+Tänk dig kontakterna i mobilen: du letar upp namnet, inte rad nummer 47. Det är hela idén med en Hashmap.
 Hashmap är en kraftfull datastruktur för snabb åtkomst. Det kallas även för Dictoinary i vissa språk.
 
 ## När du läst detta ska du kunna
@@ -95,6 +97,8 @@ public class Main {
 ```
 
 I det här exemplet använder vi `HashMap` från `java.util`-paketet för att implementera en Hashmap i Java. Vi visar hur vi kan lägga till värden med `put`, hämta värden med `get`, kontrollera om en nyckel finns med `containsKey`, ta bort värden med `remove` och iterera genom alla nycklar och värden med hjälp av en `for-each`-loop och `entrySet`-metoden.
+
+La du märke till att du aldrig behövde loopa för att hitta ett värde? Du frågar med nyckeln och får svaret direkt. Coolt va?
 
 ## Termer
 

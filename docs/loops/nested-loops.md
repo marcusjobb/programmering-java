@@ -61,6 +61,8 @@ Row: 3, Column: 2
 Row: 3, Column: 3
 ```
 
+Tänk på en klocka: minutvisaren går ett helt varv för varje steg timvisaren tar. Den inre loopen är minutvisaren.
+
 ## Fördelar
 
 Nästlade loopar är kraftfulla verktyg som hjälper oss att automatisera upprepningsuppgifter och bearbeta data i flera dimensioner. Genom att använda nästlade loopar kan vi skapa mer effektiv och strukturerad kod.

@@ -89,4 +89,4 @@ Count: 4
 
 ## Summan av kardemumman
 
-Grattis! Nu har du utforskat spännande möjligheter med while-loopar. Dessa kraftfulla verktyg gör det möjligt för oss att upprepa kodsekvenser och skapa dynamiska och effektiva program. Kom ihåg att vara försiktig med oändliga loopar och se till att uppdatera villkoret på rätt sätt. Fortsätt din programmeringsresa med nyfikenhet och kreativitet - världen av programmering är din att utforska och erövra!
+Inte så farligt va? Glöm inte att något inuti loopen måste ändra villkoret, annars sitter du där till jul.

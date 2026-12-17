@@ -11,6 +11,8 @@ nav_order: 50
 
 Denna övning handlar om att skriva en metod som inverterar ordningen på elementen i en array av strängar. Metoden ska returnera den resulterande inverterade arrayen.
 
+Tänk på det som en kortlek: ta det översta kortet i ena högen och lägg det i en ny.
+
 ## Kodmall
 
 ```java
@@ -52,6 +54,8 @@ public static String[] reverseArray(String[] words) {
 ```
 
 I denna implementation skapar vi en ny array `reversed` med samma längd som den ursprungliga arrayen `words`. Sedan använder vi en loop för att gå igenom `words` baklänges och fylla `reversed` med elementen i omvänd ordning.
+
+Stopp och belägg! Har du provat själv först? Facit springer ingenstans.
 
 ## Facit
 

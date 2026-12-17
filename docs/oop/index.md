@@ -131,6 +131,8 @@ public class Main {
 }
 ```
 
+Tänk på att arv betyder *är en*. En Batman är en hjälte. En Batmobil är inte en Batman, hur gärna den än vill.
+
 ## Summan av kardemumman
 
 Du har nu upptäckt det fantastiska konceptet arv inom objektorienterad programmering! Arv ger oss superkrafter i form av kodåteranvändning, modulär design och flexibilitet. Vi har utforskat hur arv kan användas för att skapa hierarkier av klasser i olika användningsområden som spelutveckling, grafiska användargränssnitt och databashantering.

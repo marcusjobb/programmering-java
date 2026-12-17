@@ -121,6 +121,8 @@ Här finns en lista på termer som används i artikeln
 | double | Datatyp för decimaltal i Java. |
 | char | Datatyp för enstaka tecken i Java. |
 
+Tänk dig en låda med en etikett på. Etiketten är namnet, sakerna i lådan är värdet. Skriv vettiga etiketter, ditt framtida jag tackar dig.
+
 ## Slutsats
 
 Grattis! Nu har du lärt dig om variabler i Java och hur de fungerar som behållare för data. Du kan deklarera och initiera variabler för att lagra olika typer av värden. Att förstå hur variabler fungerar är en viktig grundläggande kunskap inom programmering. Nu kan du använda denna kunskap för att skapa fantastiska program och ta din Java-programmering till nya höjder!

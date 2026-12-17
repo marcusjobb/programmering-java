@@ -152,13 +152,13 @@ Här finns en lista på termer som används i artikeln:
 
 Arrayer är en viktig datastruktur i Java som möjliggör lagring och hantering av samlingar av element av samma datatyp. Genom att använda index kan vi enkelt komma åt och manipulera enskilda element i arrayen. Det är dock viktigt att vara medveten om arrayens storleksbegränsning och fasthet i datatyp. Om du vill ha en dynamiskt storlek anpassningsbar samling, kan andra datastrukturer som `ArrayList` vara mer lämpliga att använda.
 
-För att fördjupa din förståelse av arrayer och utforska avancerade funktioner och tekniker, rekommenderas det att du fortsätter din läsning och experimenterar med kodexempel. Genom att använda arrayer och andra datastrukturer kommer du att kunna lösa olika problem och utveckla mer robusta applikationer i Java.
+Vill du att det ska fastna? Skriv koden själv, ändra storleken och se vad som händer. Oh noes, ett `ArrayIndexOutOfBoundsException`? Grattis, nu har du träffat en gammal bekant.
 
-Lycka till med din fortsatta inlärning och användning av arrayer i Java!
+Lycka till!
 
 ## TL;DR
 
-Arrayer är en grundläggande datastruktur i Java som möjliggör lagring av en samling av element av samma datatyp. Genom indexering kan vi komma åt och
+Vad har vi lärt oss? Många värden av samma sort under ett namn, numrerade från noll, och storleken bestämmer du när du skapar arrayen.
 
 ## Referenser
 

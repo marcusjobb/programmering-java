@@ -142,4 +142,4 @@ public static int sumArray(int[] array) {
 
 </details>
 
-Lycka till med övningarna!
+Lycka till med övningarna! Och blir det rött i konsolen: Oh noes! Lugnt, vi löser det. Läs felmeddelandet, det brukar peka rätt.

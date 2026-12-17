@@ -9,7 +9,7 @@ nav_order: 40
 
 ## Introduktion
 
-Nu ska vi lära oss hur vi kan skriva en metod för att hitta det största elementet i en array av heltal. Att hitta det största elementet är en vanlig uppgift inom programmering, och det kan vara användbart i olika scenarier där vi behöver identifiera det mest betydande värdet i en samling av data.
+Vem är störst i klassen? Du skulle gå längs raden och komma ihåg den längsta hittills. Precis så ska vi lära datorn att göra.
 
 ## Vad är en array och varför är det viktigt att hitta det största elementet?
 
@@ -42,6 +42,8 @@ int[] numbers = { 5, 8, 2, 11, 3 };
 int largest = findLargestElement(numbers);
 System.out.println(largest);
 ```
+
+La du märke till att vi börjar med första talet och inte med noll? Fundera på vad som händer annars, om alla tal är negativa. Lurigt!
 
 ## Begränsningar
 

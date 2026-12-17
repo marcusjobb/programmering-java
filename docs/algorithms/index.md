@@ -8,3 +8,5 @@ nav_order: 75
 # Algoritmer
 
 Det här avsnittet är under uppbyggnad. Innehållet kommer att fyllas på i takt med undervisningen.
+
+Ja, ordet låter farligare än det är. Ett recept är också en algoritm.

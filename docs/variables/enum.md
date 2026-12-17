@@ -308,6 +308,8 @@ JohnDoe has administratorPermissions.
 
 Som vi kan se ger enums oss möjligheten att enkelt jämföra olika värden och utföra olika operationer baserat på dessa värden, vilket gör vår kod mer flexibel och lättläst.
 
+Tänk trafikljus: rött, gult, grönt. Ingen ska kunna skicka in "lite lila".
+
 ## Slutsats
 
 Enums är en kraftfull funktion i Java som ger oss möjligheten att skapa tydliga

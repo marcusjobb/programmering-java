@@ -137,6 +137,6 @@ Härligt! Nu har vi fått veta var John Doe bor, och vi har använt klasskomposi
 
 ## Slutsats
 
-Klasskomposition är som att måla med färger på en tom duk - det ger dig friheten att skapa vad du än kan föreställa dig! Genom att kombinera mindre och specialiserade klasser kan du skapa kod som är lättare att förstå, underhålla och bygga vidare på. Låt inte några begränsningar eller utmaningar stoppa dig - med rätt planering och kreativitet kan du skapa magiska program som får dig att känna dig som en programmeringsrockstjärna!
+Vad har vi lärt oss? Bygg stora saker av små. En bil *har en* motor, den *är* inte en motor.
 
 För att fortsätta ditt äventyr i programmeringsvärlden rekommenderas att utforska fler OOP-koncept, designmönster och att koda med glädje! Ge dig själv en klapp på axeln, du är på rätt väg att bli en strålande programmerare! Happy coding! <3

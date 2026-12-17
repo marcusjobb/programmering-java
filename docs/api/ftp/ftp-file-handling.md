@@ -11,7 +11,7 @@ När du ansluter till en FTP-server, har du oftast behov av att utföra vissa gr
 
 Att interagera med en FTP-server innebär inte bara att hantera enskilda filer. Ibland måste du överföra flera filer samtidigt! För detta ändamål har FTP ett urval av kommandon specifikt avsedda för att hantera multipla filer. Funderar du över hur man hanterar flera filer med FTP?
 
-Låt oss dyka ner i FTP:s värld och upptäcka detta tillsammans!
+Vi testar, ett kommando i taget.
 
 ## När du läst detta ska du kunna
 
@@ -113,7 +113,7 @@ mget *.txt
 
 ## Slutsats
 
-Att kunna utföra dessa grundläggande operationer på en FTP-server ger dig kraften att hantera filer på avstånd. Även om det finns andra metoder och protokoll för filöverföring, förblir FTP ett pålitligt och ofta använt verktyg i nätverksvärlden.
+Nu kan du flytta filer utan att resa dig från stolen. Tänk på att vanlig FTP skickar allt i klartext, så skicka inga hemligheter den vägen.
 
 ## Obligatorisk dad joke:
 

@@ -126,7 +126,7 @@ Kom ihåg att säkerheten för en applikation bör vara ett ständigt pågående
 
 ## Slutsats
 
-XML är ett kraftfullt verktyg för att lagra och transportera data på ett sätt som både människor och maskiner kan förstå. Trots sina begränsningar förblir det ett populärt val inom programmering och systemintegration. Om du är intresserad av att fördjupa dig i XML, rekommenderar jag att du utforskar dess relation med andra teknologier såsom XSLT och XPath.
+Vad har vi lärt oss? XML är pratigt men tydligt, och både du och datorn kan läsa det. Glöm inte att XML som kommer utifrån är en främling: var artig, men lita inte på den. Vill du gräva vidare så titta på XSLT och XPath.
 
 ## Termer
 
