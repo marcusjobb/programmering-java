@@ -2,7 +2,7 @@
 title: Händelser i Java
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
-nav_order: 20
+nav_order: 150
 has_children: true
 ---
 # Händelser i Java

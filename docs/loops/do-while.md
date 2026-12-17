@@ -2,7 +2,7 @@
 title: Do While
 author: Marcus Ackre Medina
 parent: Loopar
-nav_order: 60
+nav_order: 40
 ---
 # Do While
 

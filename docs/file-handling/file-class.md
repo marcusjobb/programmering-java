@@ -2,7 +2,7 @@
 title: File-klassen
 author: Marcus Ackre Medina
 parent: Filhantering
-nav_order: 20
+nav_order: 70
 ---
 # File-klassen
 

@@ -3,7 +3,7 @@ title: Summera element i en array
 grand_parent: Datastrukturer
 author: Marcus Ackre Medina
 parent: Array övningar
-nav_order: 30
+nav_order: 20
 ---
 # Summera element i en array
 

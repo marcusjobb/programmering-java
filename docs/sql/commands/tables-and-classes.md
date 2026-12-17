@@ -2,7 +2,7 @@
 title: "Från tabell till klass"
 description: "Hur en tabell är uppbyggd, vad varje del motsvarar i Java, och var liknelsen mellan tabell och klass tar slut."
 parent: "SQL-kommandon"
-nav_order: 110
+nav_order: 130
 ---
 
 # Från tabell till klass

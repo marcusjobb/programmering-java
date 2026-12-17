@@ -2,7 +2,7 @@
 title: Record i Java
 author: Marcus Ackre Medina
 parent: Datastrukturer
-nav_order: 50
+nav_order: 170
 ---
 # Record i Java
 

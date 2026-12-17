@@ -2,7 +2,7 @@
 title: Tabeller
 author: Marcus Ackre Medina
 parent: SQL
-nav_order: 10
+nav_order: 80
 ---
 # Tabeller
 

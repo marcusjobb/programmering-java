@@ -2,7 +2,7 @@
 title: Double
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 70
+nav_order: 110
 ---
 # Double
 

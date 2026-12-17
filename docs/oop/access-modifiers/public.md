@@ -3,7 +3,7 @@ title: Public
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
 parent: Åtkomstmoderator
-nav_order: 30
+nav_order: 40
 ---
 # Public
 

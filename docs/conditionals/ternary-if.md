@@ -2,7 +2,7 @@
 title: Ternary if
 author: Marcus Ackre Medina
 parent: If
-nav_order: 30
+nav_order: 40
 ---
 # Ternary if
 

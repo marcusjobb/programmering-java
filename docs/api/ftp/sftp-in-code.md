@@ -3,7 +3,7 @@ title: SFTP-Filhantering i Java
 grand_parent: APIer
 author: Marcus Ackre Medina
 parent: FTP
-nav_order: 10
+nav_order: 30
 ---
 # SFTP-Filhantering i Java
 

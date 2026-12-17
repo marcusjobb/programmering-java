@@ -2,7 +2,7 @@
 title: Constraints
 author: Marcus Ackre Medina
 parent: SQL
-nav_order: 30
+nav_order: 90
 ---
 # Constraints
 

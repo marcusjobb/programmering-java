@@ -2,7 +2,7 @@
 title: Stränghantering
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 70
+nav_order: 190
 has_children: true
 ---
 # Stränghantering

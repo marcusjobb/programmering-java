@@ -2,7 +2,7 @@
 title: Arraylists och Listor
 author: Marcus Ackre Medina
 parent: Datastrukturer
-nav_order: 30
+nav_order: 70
 ---
 # Arraylists och Listor
 

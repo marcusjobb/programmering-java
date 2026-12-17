@@ -2,7 +2,7 @@
 title: Typer
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 10
+nav_order: 30
 ---
 # Typer
 

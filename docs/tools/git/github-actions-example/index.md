@@ -1,8 +1,8 @@
 ---
 title: GitHub Actions Exempel
 author: Marcus Ackre Medina
-parent: GitHub Actions
-nav_order: 20
+parent: Verktyg
+nav_order: 40
 has_children: true
 ---
 # GitHub Actions Exempel

@@ -2,7 +2,7 @@
 title: var
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 30
+nav_order: 50
 ---
 # var
 

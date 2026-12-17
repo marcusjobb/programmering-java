@@ -2,7 +2,7 @@
 title: Polymorfism
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
-nav_order: 10
+nav_order: 90
 has_children: true
 ---
 # Polymorfism

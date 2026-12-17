@@ -2,7 +2,7 @@
 title: Map
 author: Marcus Ackre Medina
 parent: Datastrukturer
-nav_order: 40
+nav_order: 100
 ---
 # Map
 

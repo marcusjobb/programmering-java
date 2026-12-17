@@ -2,7 +2,7 @@
 title: Skillnaderna mellan SQL Server, SQLite och MySQL
 author: Marcus Ackre Medina
 parent: SQL
-nav_order: 40
+nav_order: 30
 ---
 # Skillnaderna mellan SQL Server, SQLite och MySQL
 

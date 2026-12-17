@@ -2,7 +2,7 @@
 title: Arv
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
-nav_order: 40
+nav_order: 80
 ---
 # Arv
 

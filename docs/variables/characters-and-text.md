@@ -2,7 +2,7 @@
 title: Char
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 120
+nav_order: 130
 ---
 # Char
 

@@ -2,7 +2,7 @@
 title: Klasser och Objekt inom programmering med Java
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
-nav_order: 10
+nav_order: 20
 ---
 # Klasser och Objekt inom programmering med Java
 

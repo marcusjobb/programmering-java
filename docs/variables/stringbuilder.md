@@ -3,7 +3,7 @@ title: Stringbuilder
 grand_parent: Variabler
 author: Marcus Ackre Medina
 parent: Stränghantering
-nav_order: 50
+nav_order: 240
 ---
 # Stringbuilder
 

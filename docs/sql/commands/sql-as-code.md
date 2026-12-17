@@ -2,7 +2,7 @@
 title: "SQL som Java-kod"
 description: "Varje SQL-kommando bredvid samma sak skriven i Java: INSERT blir add, SELECT blir en for-loop, WHERE blir if."
 parent: "SQL-kommandon"
-nav_order: 111
+nav_order: 140
 ---
 
 # SQL som Java-kod

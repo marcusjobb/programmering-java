@@ -2,7 +2,7 @@
 title: Array övningar
 author: Marcus Ackre Medina
 parent: Datastrukturer
-nav_order: 10
+nav_order: 30
 has_children: true
 ---
 # Array övningar

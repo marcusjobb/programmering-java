@@ -2,7 +2,7 @@
 title: Textfiler
 author: Marcus Ackre Medina
 parent: Filhantering
-nav_order: 40
+nav_order: 10
 ---
 # Textfiler
 

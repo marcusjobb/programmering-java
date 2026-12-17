@@ -2,8 +2,8 @@
 title: Commit historik
 grand_parent: GitHub Actions
 author: Marcus Ackre Medina
-parent: GitHub Actions Exempel
-nav_order: 30
+parent: Verktyg
+nav_order: 20
 ---
 # Commit historik
 

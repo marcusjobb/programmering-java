@@ -2,7 +2,7 @@
 title: Dictionary (Hashmap)
 author: Marcus Ackre Medina
 parent: Datastrukturer
-nav_order: 20
+nav_order: 90
 ---
 # Dictionary (Hashmap)
 

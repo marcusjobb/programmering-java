@@ -2,7 +2,7 @@
 title: Yrken
 author: Marcus Ackre Medina
 parent: Ordlista
-nav_order: 50
+nav_order: 110
 ---
 # Yrken
 

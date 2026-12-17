@@ -2,7 +2,7 @@
 title: Arbetad tid
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 10
+nav_order: 330
 ---
 # Arbetad tid
 

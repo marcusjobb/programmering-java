@@ -3,7 +3,7 @@ title: FTP filhantering
 grand_parent: APIer
 author: Marcus Ackre Medina
 parent: FTP
-nav_order: 20
+nav_order: 10
 ---
 # FTP filhantering
 

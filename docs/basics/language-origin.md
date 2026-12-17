@@ -2,7 +2,7 @@
 title: Java - Ett Kraftfullt Programmeringsspråk.
 author: Marcus Ackre Medina
 parent: Grunder
-nav_order: 10
+nav_order: 30
 ---
 # Java - Ett Kraftfullt Programmeringsspråk.
 

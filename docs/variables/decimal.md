@@ -2,7 +2,7 @@
 title: Decimal
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 60
+nav_order: 120
 ---
 # Decimal
 

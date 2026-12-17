@@ -2,7 +2,7 @@
 title: Komposition över arv
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
-nav_order: 50
+nav_order: 110
 ---
 # Komposition över arv
 

@@ -3,7 +3,7 @@ title: Plugins
 grand_parent: Polymorfism
 author: Marcus Ackre Medina
 parent: Interfaces
-nav_order: 20
+nav_order: 10
 ---
 # Plugins
 

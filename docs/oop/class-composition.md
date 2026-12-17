@@ -2,7 +2,7 @@
 title: Klasskomposition
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
-nav_order: 20
+nav_order: 100
 ---
 # Klasskomposition
 

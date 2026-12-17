@@ -2,7 +2,7 @@
 title: Delegater
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
-nav_order: 30
+nav_order: 140
 has_children: true
 ---
 # Delegater

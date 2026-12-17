@@ -2,7 +2,7 @@
 title: Foreach-loop
 author: Marcus Ackre Medina
 parent: Loopar
-nav_order: 30
+nav_order: 50
 ---
 # Foreach-loop
 

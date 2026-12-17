@@ -2,7 +2,7 @@
 title: Enum
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 130
+nav_order: 160
 ---
 # Enum
 

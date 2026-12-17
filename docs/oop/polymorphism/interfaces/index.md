@@ -3,7 +3,7 @@ title: Interfaces
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
 parent: Polymorfism
-nav_order: 10
+nav_order: 30
 has_children: true
 ---
 # Interfaces

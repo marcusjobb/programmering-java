@@ -2,7 +2,7 @@
 title: Path-klassen
 author: Marcus Ackre Medina
 parent: Filhantering
-nav_order: 50
+nav_order: 110
 ---
 # Path-klassen
 

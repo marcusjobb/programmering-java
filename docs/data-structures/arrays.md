@@ -2,7 +2,7 @@
 title: Arrayer
 author: Marcus Ackre Medina
 parent: Datastrukturer
-nav_order: 10
+nav_order: 20
 ---
 # Arrayer
 

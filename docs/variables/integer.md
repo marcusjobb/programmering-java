@@ -2,7 +2,7 @@
 title: Integer
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 40
+nav_order: 70
 ---
 # Integer
 

@@ -2,7 +2,7 @@
 title: Byte och Short
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 110
+nav_order: 90
 ---
 # Byte och Short
 

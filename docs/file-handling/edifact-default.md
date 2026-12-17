@@ -2,7 +2,7 @@
 title: Edifact grundform
 author: Marcus Ackre Medina
 parent: Filhantering
-nav_order: 70
+nav_order: 140
 ---
 # Edifact grundform
 

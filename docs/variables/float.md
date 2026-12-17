@@ -2,7 +2,7 @@
 title: Float
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 90
+nav_order: 111
 ---
 # Float
 

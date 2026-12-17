@@ -3,7 +3,7 @@ title: ArrayCopy
 grand_parent: Datastrukturer
 author: Marcus Ackre Medina
 parent: Array övningar
-nav_order: 20
+nav_order: 10
 ---
 # ArrayCopy
 

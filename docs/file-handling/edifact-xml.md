@@ -2,7 +2,7 @@
 title: Edifact med XML
 author: Marcus Ackre Medina
 parent: Filhantering
-nav_order: 80
+nav_order: 150
 ---
 # Edifact med XML
 

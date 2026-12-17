@@ -2,7 +2,7 @@
 title: While
 author: Marcus Ackre Medina
 parent: Loopar
-nav_order: 50
+nav_order: 30
 ---
 # While
 

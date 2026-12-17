@@ -2,7 +2,7 @@
 title: Long
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 50
+nav_order: 80
 ---
 # Long
 

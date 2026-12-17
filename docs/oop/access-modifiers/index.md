@@ -2,7 +2,7 @@
 title: Åtkomstmoderator
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
-nav_order: 50
+nav_order: 120
 has_children: true
 ---
 # Åtkomstmoderator

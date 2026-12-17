@@ -2,7 +2,7 @@
 title: Float Double och Decimal
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 100
+nav_order: 112
 ---
 # Float Double och Decimal
 

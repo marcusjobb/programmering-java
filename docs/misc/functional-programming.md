@@ -2,7 +2,7 @@
 title: Funktionell Programmering i Java
 author: Marcus Ackre Medina
 parent: Övrigt
-nav_order: 10
+nav_order: 40
 ---
 # Funktionell Programmering i Java
 

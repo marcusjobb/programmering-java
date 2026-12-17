@@ -1,8 +1,8 @@
 ---
 title: Struct
 author: Marcus Ackre Medina
-parent: Datastrukturer
-nav_order: 60
+parent: Objektorienterad programmering (OOP)
+nav_order: 270
 ---
 # Struct
 

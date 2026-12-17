@@ -2,7 +2,7 @@
 title: Databaser
 author: Marcus Ackre Medina
 parent: SQL
-nav_order: 20
+nav_order: 70
 ---
 # Databaser
 

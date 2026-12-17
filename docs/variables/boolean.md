@@ -2,7 +2,7 @@
 title: Boolean
 author: Marcus Ackre Medina
 parent: Variabler
-nav_order: 20
+nav_order: 40
 ---
 # Boolean
 
