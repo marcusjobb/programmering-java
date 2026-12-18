@@ -1,5 +1,6 @@
 ---
 title: Dictionary (Hashmap)
+description: "En Hashmap är Javas uppslagstabell: du slår upp ett värde med en nyckel i stället för att leta igenom en lista."
 author: Marcus Ackre Medina
 parent: Datastrukturer
 nav_order: 90
@@ -7,7 +8,7 @@ nav_order: 90
 # Dictionary (Hashmap)
 
 Tänk dig kontakterna i mobilen: du letar upp namnet, inte rad nummer 47. Det är hela idén med en Hashmap.
-Hashmap är en kraftfull datastruktur för snabb åtkomst. Det kallas även för Dictoinary i vissa språk.
+Hashmap är en kraftfull datastruktur för snabb åtkomst. Det kallas även för Dictionary i vissa språk.
 
 ## När du läst detta ska du kunna
 
@@ -49,7 +50,7 @@ En Hashmap är användbar i många olika situationer, bland annat:
 
 1. Datauppslagning: Hashmap används ofta för att lagra och hämta data baserat på nycklar, vilket gör det idealiskt för implementeringen av associativa arrayer.
 
-2. Kollisionsdetektering: Hashmapens hashfunktion möjliggör detektering av kollisioner, vilket är användbart vid hantering av krockar mellan olika nycklar.
+2. Räknare: räkna hur många gånger varje ord förekommer i en text, eller hur många gånger varje kategori dyker upp (se nedan).
 
 3. Snabb sökning och filtrering: Hashmap möjliggör snabba sökningar och filtrering av data baserat på nycklar, vilket är särskilt viktigt i applikationer med stor datamängd.
 
@@ -96,9 +97,56 @@ public class Main {
 }
 ```
 
+### Utskrift
+
+```text
+Hemvärld för Superman: DC
+Batman finns i Hashmap.
+Hjälte: Spider-Man, Hemvärld: Marvel
+Hjälte: Batman, Hemvärld: DC
+```
+
+Ordningen på de två sista raderna är vad `HashMap` råkade ge vid just den här körningen. Lita inte på den.
+
 I det här exemplet använder vi `HashMap` från `java.util`-paketet för att implementera en Hashmap i Java. Vi visar hur vi kan lägga till värden med `put`, hämta värden med `get`, kontrollera om en nyckel finns med `containsKey`, ta bort värden med `remove` och iterera genom alla nycklar och värden med hjälp av en `for-each`-loop och `entrySet`-metoden.
 
 La du märke till att du aldrig behövde loopa för att hitta ett värde? Du frågar med nyckeln och får svaret direkt. Coolt va?
+
+## Fällor och vanliga mönster
+
+Tre saker som brukar överraska första gången. Vi använder en telefonbok:
+
+```java
+Map<String, String> phoneBook = new HashMap<>();
+phoneBook.put("Anna", "070-123 45 67");
+phoneBook.put("Björn", "073-987 65 43");
+
+System.out.println(phoneBook.get("David"));                         // null
+System.out.println(phoneBook.getOrDefault("David", "okänt nummer")); // okänt nummer
+System.out.println(phoneBook.put("Anna", "070-999 00 00"));          // 070-123 45 67
+System.out.println(phoneBook.get("Anna"));                           // 070-999 00 00
+```
+
+1. **`get` på en nyckel som saknas ger `null`**, inte ett fel. Glömmer du kolla får du en `NullPointerException` först när du använder värdet, långt från den plats där felet uppstod. Använd `containsKey` eller `getOrDefault`.
+2. **`put` skriver över.** Finns nyckeln redan ersätts värdet, och `put` returnerar det gamla värdet (eller `null` om nyckeln var ny). Det finns inget undantag att fånga, så en dubblett upptäcks inte av sig själv.
+3. **`remove` returnerar det som togs bort**, eller `null` om nyckeln inte fanns.
+
+Det vanligaste mönstret är en räknare. `merge` säger "lägg in 1, och om nyckeln redan finns: slå ihop gamla och nya värdet med `Integer::sum`":
+
+```java
+String text = "ja nej ja ja nej kanske";
+Map<String, Integer> counter = new HashMap<>();
+for (String ord : text.split(" ")) {
+    counter.merge(ord, 1, Integer::sum);
+}
+System.out.println(new TreeMap<>(counter));
+```
+
+```text
+{ja=3, kanske=1, nej=2}
+```
+
+Vi lägger resultatet i en `TreeMap` bara för utskriften. Ordningen i en `HashMap` är inte något du kan lita på, och vill du ha nycklarna sorterade använder du `TreeMap` från början.
 
 ## Termer
 

@@ -1,5 +1,6 @@
 ---
 title: FTP-Filhantering i Java
+description: "Ladda upp och ladda ner filer via FTP från Java-kod."
 grand_parent: APIer
 author: Marcus Ackre Medina
 parent: FTP

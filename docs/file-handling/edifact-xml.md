@@ -1,72 +1,28 @@
 ---
 title: Edifact med XML
+description: "Samma affärsmeddelanden som i Edifact grundform, men som XML: skriv, läs och summera fakturor och betalningar med javax.xml och DOM."
 author: Marcus Ackre Medina
 parent: Filhantering
 nav_order: 150
 ---
 # Edifact med XML
 
-Edifact och XML är två teknologier som används för att hantera datautbyte mellan olika system. Men hur kombinerar vi dessa två? Vad kan vi göra med dem, och varför skulle vi vilja använda dem tillsammans? Svaren på dessa frågor kommer att uppenbara sig genom att vi går igenom detta avsnitt. Edifact står för "Electronic Data Interchange for Administration, Commerce, and Transport." Det är ett internationellt system för att överföra data. XML används ofta tillsammans med Edifact för att presentera data i en läsbar och strukturerad form.
+Batman har köpt en Batmobil och vill ha en faktura. Den ska inte se ut som någon somnat på tangentbordet, den ska gå att läsa. Då kläs samma sorts affärsmeddelande i XML: taggar i stället för `+` och `'`. Grundformen finns i [Edifact grundform](edifact-default.md), och XML som format förklaras i [XML](xml.md).
 
 ## TL;DR
 
-I detta avsnitt kommer vi att utforska hur Edifact kan användas med XML, inklusive exempel på filer, en Maven POM.xml och ett kodexempel i Java. Detta ger en djupare förståelse för hur dessa teknologier kan användas tillsammans.
+Vi modellerar fakturor och betalningar som `record`-typer och översätter dem till och från XML med DOM-trädet i `javax.xml` och `org.w3c.dom`. Det följer med JDK:n, så ingen extra dependency behövs. Det ger filer som både människor och system kan läsa.
 
 ## När du läst detta ska du kunna
 
-- Förstå och förklara vad Edifact och XML är och deras relevans inom programmering.
-- Skapa och läsa Edifact-filer med XML-struktur.
-- Använda Maven för att hantera projekt som involverar Edifact och XML.
-- Implementera ett Java-kodexempel som använder Edifact med XML.
+- Beskriva en faktura och en betalning som XML.
+- Skriva en `record` till en XML-fil och läsa tillbaka den.
+- Läsa fält ur XML och kasta ett tydligt fel när något saknas.
+- Summera flera fakturor ur samma fil.
 
-## Vad är Edifact med XML?
+## Så ser det ut
 
-Edifact står för "Electronic Data Interchange for Administration, Commerce, and Transport." Det är ett internationellt system för att överföra data. XML används ofta tillsammans med Edifact för att presentera data i en läsbar och strukturerad form.
-
-## Exempel på Edifact-fil med XML
-
-Här är ett grundläggande exempel på en Edifact-fil i XML-format:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<EDIFACT>
-  <!-- Din Edifact-data här -->
-</EDIFACT>
-```
-
-Här följer några exempel:
-
-### Kvitto till Batman på inköp av en Batmobil
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<EDIFACT>
-  <INVOICE>
-    <CUSTOMER>Batman</CUSTOMER>
-    <ITEM>Batmobil</ITEM>
-    <QUANTITY>1</QUANTITY>
-    <PRICE>1000000</PRICE>
-    <TOTAL>1000000</TOTAL>
-  </INVOICE>
-</EDIFACT>
-```
-
-### Faktura till Lex Luthor med grön kryptonit
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<EDIFACT>
-  <INVOICE>
-    <CUSTOMER>Lex Luthor</CUSTOMER>
-    <ITEM>Green Kryptonit</ITEM>
-    <QUANTITY>1</QUANTITY>
-    <PRICE>5000</PRICE>
-    <TOTAL>5000</TOTAL>
-  </INVOICE>
-</EDIFACT>
-```
-
-### Räkning på kameralinser till Jimmy Olsen
+En faktura till Jimmy Olsen på tre kameralinser:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -81,7 +37,9 @@ Här följer några exempel:
 </EDIFACT>
 ```
 
-```XML
+Och en betalning till Peter Parker för bilder på Spindelmannen:
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <EDIFACT>
   <PAYMENT>
@@ -95,201 +53,214 @@ Här följer några exempel:
 </EDIFACT>
 ```
 
-#### Poster
+| Tag | Beskrivning |
+|-----|-------------|
+| `AMOUNT` | Beloppet som ska betalas |
+| `CURRENCY` | Valutan |
+| `CUSTOMER` | Namnet på kunden |
+| `DATE` | Datum för betalningen |
+| `DESCRIPTION` | Beskrivning av betalningen |
+| `ITEM` | Namnet på produkten |
+| `PAYEE` | Den som ska få pengarna |
+| `PAYER` | Den som betalar |
+| `PRICE` | Priset per produkt |
+| `QUANTITY` | Antal produkter |
+| `TOTAL` | Totala kostnaden |
 
-| Tag         | Beskrivning                         |
-| ----------- | ----------------------------------- |
-| AMOUNT      | Beloppet som ska betalas            |
-| CURRENCY    | Valutan som ska användas            |
-| CUSTOMER    | Namnet på kunden                    |
-| DATE        | Datum för betalningen               |
-| DESCRIPTION | Beskrivning av betalningen          |
-| ITEM        | Namnet på produkten                 |
-| PAYEE       | Namnet på den som ska betalas       |
-| PAYER       | Namnet på den som betalar           |
-| PRICE       | Priset på varje produkt             |
-| QUANTITY    | Antalet produkter som köpts         |
-| Tag         | Beskrivning                         |
-| TOTAL       | Totala kostnaden för alla produkter |
+## Modellen
 
-Dessa exempel visar hur du kan representera olika fakturor och kvitton med Edifact och XML. Du kan sedan använda lämpliga Java-bibliotek för att bearbeta dessa filer som beskrivet tidigare.
+Fakturans total behöver vi inte lagra, den räknas ut. Datumet är ett `LocalDate`, eftersom klockslag inte hör hemma på en betalning. Belopp är `BigDecimal`.
 
-Coolt va? Byt ut Batmobilen mot något du själv hade skickat faktura på.
+```java
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
-## Maven POM.xml
+public record Invoice(String customer, String item, int quantity, BigDecimal price) {
+    public BigDecimal total() {
+        return price.multiply(BigDecimal.valueOf(quantity));
+    }
+}
 
-För att hantera ditt projekt som involverar Edifact och XML kan du använda Maven. Här är en grundläggande POM.xml-struktur. Fyll i de nödvändiga beroendena för ditt specifika projekt:
+public record Payment(String payee, String payer, String description,
+                      BigDecimal amount, String currency, LocalDate date) { }
+```
+
+## Skriva XML
+
+DOM bygger trädet i minnet: ett `Document` skapar `Element` som vi hänger in under varandra. Det är mer ordrikt än i många andra språk, så vi gömmer det bakom en liten hjälpmetod `add`.
+
+```java
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import javax.xml.parsers.DocumentBuilderFactory;
+
+public class EdifactXml {
+
+    public static Document toXml(Invoice invoice) throws Exception {
+        Document doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument();
+        Element root = doc.createElement("EDIFACT");
+        doc.appendChild(root);
+
+        Element inv = add(doc, root, "INVOICE", null);
+        add(doc, inv, "CUSTOMER", invoice.customer());
+        add(doc, inv, "ITEM", invoice.item());
+        add(doc, inv, "QUANTITY", String.valueOf(invoice.quantity()));
+        add(doc, inv, "PRICE", invoice.price().toPlainString());
+        add(doc, inv, "TOTAL", invoice.total().toPlainString());
+        return doc;
+    }
+
+    public static Document toXml(Payment payment) throws Exception {
+        Document doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument();
+        Element root = doc.createElement("EDIFACT");
+        doc.appendChild(root);
+
+        Element pay = add(doc, root, "PAYMENT", null);
+        add(doc, pay, "PAYEE", payment.payee());
+        add(doc, pay, "PAYER", payment.payer());
+        add(doc, pay, "DESCRIPTION", payment.description());
+        add(doc, pay, "AMOUNT", payment.amount().toPlainString());
+        add(doc, pay, "CURRENCY", payment.currency());
+        add(doc, pay, "DATE", payment.date().toString());   // 2023-08-10
+        return doc;
+    }
+
+    private static Element add(Document doc, Element parent, String name, String value) {
+        Element child = doc.createElement(name);
+        if (value != null) {
+            child.setTextContent(value);
+        }
+        parent.appendChild(child);
+        return child;
+    }
+    // ... läs- och spara-metoderna kommer nedan
+}
+```
+
+Att skriva trädet till en fil görs med en `Transformer`. `INDENT` ger den läsbara, indragna formen:
+
+```java
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import java.nio.file.Path;
+
+public static void save(Document doc, Path path) throws Exception {
+    Transformer t = TransformerFactory.newInstance().newTransformer();
+    t.setOutputProperty(OutputKeys.INDENT, "yes");
+    t.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
+    t.transform(new DOMSource(doc), new StreamResult(path.toFile()));
+}
+```
+
+## Läsa XML
+
+Ett fält som saknas ska ge ett fel som säger vilket fält det var, inte en `NullPointerException` långt senare. `getElementsByTagName` returnerar en lista som kan vara tom, så vi kontrollerar den.
+
+```java
+import org.w3c.dom.NodeList;
+import java.time.LocalDate;
+
+public static Document load(Path path) throws Exception {
+    return DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(path.toFile());
+}
+
+public static Invoice invoiceFrom(Document doc) {
+    Element e = first(doc.getDocumentElement(), "INVOICE");
+    return new Invoice(
+            text(e, "CUSTOMER"), text(e, "ITEM"),
+            Integer.parseInt(text(e, "QUANTITY")),
+            new BigDecimal(text(e, "PRICE")));
+}
+
+public static Payment paymentFrom(Document doc) {
+    Element e = first(doc.getDocumentElement(), "PAYMENT");
+    return new Payment(
+            text(e, "PAYEE"), text(e, "PAYER"), text(e, "DESCRIPTION"),
+            new BigDecimal(text(e, "AMOUNT")), text(e, "CURRENCY"),
+            LocalDate.parse(text(e, "DATE")));
+}
+
+private static Element first(Element parent, String name) {
+    NodeList list = parent.getElementsByTagName(name);
+    if (list.getLength() == 0) {
+        throw new IllegalArgumentException("Hittar ingen " + name);
+    }
+    return (Element) list.item(0);
+}
+
+private static String text(Element parent, String name) {
+    NodeList list = parent.getElementsByTagName(name);
+    if (list.getLength() == 0) {
+        throw new IllegalArgumentException("Fältet " + name + " saknas");
+    }
+    return list.item(0).getTextContent();
+}
+```
+
+`LocalDate.parse` förstår ISO-formatet `2023-08-10` direkt, så vi behöver ingen formatmall.
+
+## Prova
+
+```java
+List<Invoice> invoices = List.of(
+        new Invoice("Batman", "Batmobil", 1, new BigDecimal("1000000")),
+        new Invoice("Lex Luthor", "Green Kryptonit", 1, new BigDecimal("5000")),
+        new Invoice("Jimmy Olsen", "CameraLenses", 3, new BigDecimal("300")));
+
+for (Invoice invoice : invoices) {
+    Path path = Path.of("faktura-" + invoice.customer().replace(' ', '-').toLowerCase() + ".xml");
+    EdifactXml.save(EdifactXml.toXml(invoice), path);
+    Invoice back = EdifactXml.invoiceFrom(EdifactXml.load(path));
+    System.out.println(path + ": total=" + back.total() + " lika=" + invoice.equals(back));
+}
+```
+
+Utskrift:
+
+```plaintext
+faktura-batman.xml: total=1000000 lika=true
+faktura-lex-luthor.xml: total=5000 lika=true
+faktura-jimmy-olsen.xml: total=900 lika=true
+```
+
+Och här är filen som Jimmy Olsens faktura blev:
 
 ```xml
-<project xmlns="http://maven.apache.org/POM/4.0.0">
-    <modelVersion>4.0.0</modelVersion>
-    <groupId>com.example</groupId>
-    <artifactId>edifactxml</artifactId>
-    <version>1.0-SNAPSHOT</version>
-    <dependencies>
-        <!-- Dina beroenden här -->
-        <dependency>
-            <groupId>org.apache.camel</groupId> // camel är ett populärt bibliotek för att hantera Edifact och XML
-            <artifactId>camel-core</artifactId>
-            <version>3.11.1</version>
-        </dependency>
-    </dependencies>
-</project>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<EDIFACT>
+    <INVOICE>
+        <CUSTOMER>Jimmy Olsen</CUSTOMER>
+        <ITEM>CameraLenses</ITEM>
+        <QUANTITY>3</QUANTITY>
+        <PRICE>300</PRICE>
+        <TOTAL>900</TOTAL>
+    </INVOICE>
+</EDIFACT>
 ```
 
-## Kodexempel i Java
-
-För att arbeta med Edifact och XML i Java behöver du använda specifika bibliotek. Tyvärr har vi inte en fullständig kod här, men du kan använda bibliotek som Smooks eller Apache Camel för att hantera Edifact-meddelanden i Java.
+Summera alla fakturor gör du genom att läsa tillbaka dem och lägga ihop `total()`:
 
 ```java
-import java.io.Serializable;
-
-public interface Transaction {
-    String getType();
-    double getTotalAmount();
+BigDecimal sum = BigDecimal.ZERO;
+for (Invoice i : invoices) {
+    sum = sum.add(EdifactXml.invoiceFrom(EdifactXml.toXml(i)).total());
 }
-
-public class Purchase implements Transaction {
-    private String buyer;
-    private String product;
-    private int quantity;
-    private double price;
-
-    public Purchase(String buyer, String product, int quantity, double price) {
-        this.buyer = buyer;
-        this.product = product;
-        this.quantity = quantity;
-        this.price = price;
-    }
-
-    // getters and setters
-
-    @Override
-    public String toString() {
-        return "PURCHASE: " + buyer + " bought " + quantity + " " + product + " for " + price;
-    }
-}
-
-public class Payment implements Transaction {
-    private String payee;
-    private String payer;
-    private double amount;
-
-    // Konstruktor, getters och setters
-
-    @Override
-    public String getType() {
-        return "PAYMENT";
-    }
-
-    @Override
-    public double getTotalAmount() {
-        return amount;
-    }
-}
-
-public class Receipt implements Transaction {
-    private String seller;
-    private String buyer;
-    private double total;
-
-    // Konstruktor, getters och setters
-
-    @Override
-    public String getType() {
-        return "RECEIPT";
-    }
-
-    @Override
-    public double getTotalAmount() {
-        return total;
-    }
-}
+System.out.println("Summa alla fakturor: " + sum);   // 1005900
 ```
 
-vi skapar även en factory för att kunna hantera dem
-```java
-public class TransactionFactory {
+En faktura utan `ITEM` ger `Fel: Fältet ITEM saknas`.
 
-    public static Transaction createTransaction(String type) {
-        switch (type) {
-            case "PURCHASE":
-                return new Purchase(/* parametrar */);
-            case "PAYMENT":
-                return new Payment(/* parametrar */);
-            case "INVOICE":
-                return new Invoice(/* parametrar */);
-            case "RECEIPT":
-                return new Receipt(/* parametrar */);
-            default:
-                throw new IllegalArgumentException("Invalid type: " + type);
-        }
-    }
-}
-```
+## Bibliotek
 
-och en serialiserare
-
-```java
-import java.io.*;
-
-public class SerializationUtil {
-
-    public static void serialize(Object obj, String fileName) throws IOException {
-        try (FileOutputStream fileOut = new FileOutputStream(fileName);
-             ObjectOutputStream out = new ObjectOutputStream(fileOut)) {
-            out.writeObject(obj);
-        }
-    }
-
-    public static Object deserialize(String fileName) throws IOException, ClassNotFoundException {
-        try (FileInputStream fileIn = new FileInputStream(fileName);
-             ObjectInputStream in = new ObjectInputStream(fileIn)) {
-            return in.readObject();
-        }
-    }
-}
-```
-
-och vi testar det i main
-
-```java
-public class Main {
-    public static void main(String[] args) {
-        // Skapa en Purchase
-        Purchase purchase = new Purchase("Batman", "Katt", 1, 100.0);
-
-        // Skapa en Payment
-        Payment payment = new Payment("Batman", "Cat Store", 100.0);
-
-        // Serialisera
-        try {
-            SerializationUtil.serialize(purchase, "purchase.ser");
-            SerializationUtil.serialize(payment, "payment.ser");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        // Deserialisera
-        try {
-            Purchase deserializedPurchase = (Purchase) SerializationUtil.deserialize("purchase.ser");
-            Payment deserializedPayment = (Payment) SerializationUtil.deserialize("payment.ser");
-
-            System.out.println(deserializedPurchase);
-            System.out.println(deserializedPayment);
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
-        }
-    }
-}
-```
+För riktiga Edifact-filer, med rubriksegment och alla regler, finns färdiga Java-bibliotek. Här tolkar vi bara vår egen förenklade XML, och det räcker gott för att se principen. Verifiera bibliotek själv mot dokumentationen innan du väljer ett.
 
 ## Slutsats
 
-Att kombinera Edifact med XML är en kraftfull teknik som kan underlätta datautbyte mellan olika system. Genom att förstå hur dessa teknologier kan användas tillsammans, har du ökat din förmåga att arbeta med komplex datahantering.
+Att kombinera Edifact och XML ger meddelanden som går att läsa. Ser koden lång ut? Ta en klass i taget, det är samma sak som upprepas med olika namn. Byt gärna Batmobilen mot något du själv hade skickat faktura på.
 
-Ser koden lång ut? Ta en klass i taget, det är samma sak som upprepas med olika namn.
-
-## Obligatorisk dad joke:
+## Obligatorisk dad joke
 
 Varför gillade programmeraren XML så mycket? För att han kunde märka upp allt han ville!

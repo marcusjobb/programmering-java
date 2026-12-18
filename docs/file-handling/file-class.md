@@ -1,5 +1,6 @@
 ---
 title: File-klassen
+description: "Skapa, skriv, läs och ta bort filer med File-klassen i java.io."
 author: Marcus Ackre Medina
 parent: Filhantering
 nav_order: 70

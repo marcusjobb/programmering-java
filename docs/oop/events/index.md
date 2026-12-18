@@ -1,5 +1,6 @@
 ---
 title: Händelser i Java
+description: "En händelse är en signal en klass skickar ut när något hänt. Andra delar av koden kan lyssna på den utan att klassen vet vem som lyssnar."
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
 nav_order: 150
@@ -97,6 +98,18 @@ I detta exempel definierar vi en händelsehanterare genom att skapa ett gränssn
 I `Main`-klassen skapar vi en instans av `EventSource`, en instans av `ExampleEventHandler` och registrerar händelsehanteraren hos händelsekällan. När vi sedan utlöser en händelse genom att anropa `triggerEvent`-metoden på händelsekällan, kommer `ExampleEventHandler` att reagera genom att skriva ut ett meddelande.
 
 Detta är bara ett grundläggande exempel på hur händelser kan användas i Java. I praktiken kan de vara mycket kraftfulla och användas för att skapa interaktion och dynamik i programmet.
+
+## Varför inte en publik lista?
+
+Du kan frestas att göra listan med lyssnare `public`, så att vem som helst kan skriva `source.handlers.add(...)`. Gör inte det. Då kan yttre kod också skriva `source.handlers.clear()` och radera alla andras lyssnare av misstag, eller gå igenom listan och anropa dem själv. Håll listan `private` och släpp bara ut en registreringsmetod (som `registerEventHandler` ovan). Det är samma skydd som `event`-nyckelordet ger i C#, där utifrån bara tillåts `+=` och `-=`.
+
+Eftersom `EventHandler` har exakt en metod går det också att registrera en lambda i stället för en egen klass:
+
+```java
+eventSource.registerEventHandler(event -> System.out.println("Lambda fick: " + event));
+```
+
+Ett fullständigt exempel med flera händelser finns i [Exempel](examples.md).
 
 ## Summering
 

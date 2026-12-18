@@ -1,5 +1,6 @@
 ---
 title: Tabeller
+description: "Tabeller i SQL Server, SQLite och MySQL: skillnader i hur de skapas och hanteras."
 author: Marcus Ackre Medina
 parent: SQL
 nav_order: 80

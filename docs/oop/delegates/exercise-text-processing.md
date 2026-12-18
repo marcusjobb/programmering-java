@@ -71,9 +71,8 @@ Om du vill göra övningen mer avancerad, kan du lägga till fler textmanipulati
 
 Stopp en sekund! Har du testat själv? Din lösning får se annorlunda ut än min, bara den gör jobbet.
 
-## Lösningsförslag
-
-<summary><details><code>Här är lösningen</code></details></summary>
+<details>
+<summary>Lösningsförslag</summary>
 
 ```java
 import java.util.Scanner;
@@ -156,3 +155,5 @@ public class TextManipulator {
     }
 }
 ```
+
+</details>

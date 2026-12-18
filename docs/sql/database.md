@@ -1,5 +1,6 @@
 ---
 title: Databaser
+description: "Skapa, byta namn på och ta bort databaser i SQL Server, SQLite och MySQL."
 author: Marcus Ackre Medina
 parent: SQL
 nav_order: 70

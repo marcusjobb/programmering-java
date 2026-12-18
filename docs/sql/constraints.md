@@ -1,5 +1,6 @@
 ---
 title: Constraints
+description: "Begränsningar i SQL: PRIMARY KEY, NOT NULL, UNIQUE, CHECK och FOREIGN KEY."
 author: Marcus Ackre Medina
 parent: SQL
 nav_order: 90

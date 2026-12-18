@@ -1,37 +1,59 @@
 ---
 title: Long
 author: Marcus Ackre Medina
+description: "long är ett 64-bitars heltal som tar vid där int tar slut: tidsstämplar, stora id-nummer och allt som kan passera 2,1 miljarder."
 parent: Variabler
 nav_order: 80
 ---
 # Long
 
-## Introduktion
-
-Välkommen till denna spännande artikel om datatypen "long" och dess alias inom programmering. I denna resa kommer vi att gräva djupare in i vad long är och varför det är ett viktigt koncept att förstå inom programmering. Genom att ställa frågor och utforska olika aspekter av long och dess alias kommer vi att avslöja hur dessa koncept kan utöka din förmåga som programmerare. Så låt oss hoppa in och ta reda på allt om long!
+En `int` rymmer drygt 2,1 miljarder. Det låter mycket tills du räknar millisekunder, byte i en stor fil eller jordens befolkning. Då behöver du `long`.
 
 ## TL;DR
 
-Long är en datatyp som används för att hantera stora heltal i programmering. Det har också aliaset "java.lang.Long," vilket gör det möjligt att använda det på olika sätt inom Java-programmering. Genom att bemästra long och dess alias kan du hantera stora datavärden och skapa mer effektiva och kraftfulla program!
+`long` är ett 64-bitars heltal, från ungefär -9,2 till 9,2 triljoner. Den tar dubbelt så mycket minne som `int`. Använd den när talen kan bli för stora för en `int`, inte för säkerhets skull. Skriv stora tal med `L` på slutet.
 
 ## När du läst detta ska du kunna
 
-- Förstå vad long är och när det är lämpligt att använda det.
-- Utforska aliaset "java.lang.Long" och dess betydelse inom Java-programmering.
-- Använda long och dess alias för att hantera stora datavärden på ett effektivt sätt.
-- Identifiera scenarier där long är oumbärligt för att lösa komplexa problem.
+- Förklara vad `long` är och när `int` inte räcker
+- Skilja på den primitiva `long` och wrapper-klassen `Long`
+- Skriva `long`-literaler med `L`
+- Undvika fällan där en uträkning blir `int` innan den blir `long`
 
-## Vad är Long?
+## Vad är long?
 
-Long är en datatyp som används för att representera heltal med större värden än vad som är möjligt med andra datatyper, såsom int. I Java är long en 64-bitars datatyp, vilket innebär att det kan hantera mycket stora heltalsvärden. Detta gör det till ett oumbärligt verktyg när du behöver hantera enorma datamängder eller utföra beräkningar som kräver en hög grad av noggrannhet.
+```java
+System.out.println(Long.MIN_VALUE + " " + Long.MAX_VALUE);
+```
 
-Long används vanligtvis när heltalsvärden kan vara för stora för en int att hantera, eller när det är nödvändigt att representera tid, datum eller tidpunkter som överstiger int:s kapacitet. Till exempel kan long användas för att representera ett årtal eller en timestamp i millisekunder.
+```text
+-9223372036854775808 9223372036854775807
+```
 
-## Aliaset "java.lang.Long"
+`long` är en primitiv 64-bitars datatyp, dubbelt så stor som `int`. Du skriver stora tal med understreck för läsbarhet, och med `L` på slutet. I Java är `L` **obligatoriskt** när talet inte ryms i en `int`:
 
-Inom Java är "java.lang.Long" ett alias för den inbyggda datatypen long. Aliaset gör det möjligt för oss att använda long på ett mer lättläst och uttrycksfullt sätt. Genom att inkludera "java.lang.Long" i våra program kan vi använda dess metoder och egenskaper för att manipulera och utforska long-värden på ett smidigare sätt.
+```java
+long big = 3_000_000_000L;   // utan L kompilerar det inte: "integer number too large"
+```
 
-Aliaset möjliggör också enkel interoperabilitet mellan olika delar av Java-programmet och dess bibliotek, vilket underlättar programmering och minskar risken för förväxling med andra datatyper.
+Skriv alltid **stort** `L`. Ett litet `l` ser ut som en etta, och då är det kört.
+
+## Klassen Long
+
+Bredvid den primitiva `long` finns klassen `java.lang.Long`. Det är inget alias, utan en så kallad wrapper-klass: ett objekt som håller ett `long`-värde. Du behöver den när du ska lägga tal i en `List<Long>` (generics tar inte primitiva typer), eller när värdet ska kunna vara `null`. Java gör om mellan de två åt dig, det kallas autoboxing:
+
+```java
+Long boxed = 42L;                          // autoboxing: long blir Long
+long plain = boxed;                        // och tillbaka igen
+long parsed = Long.parseLong("9000000000"); // text till long
+System.out.println(parsed + " " + boxed.equals(42L) + " " + Long.compare(1, 2));
+```
+
+```text
+9000000000 true -1
+```
+
+Klassen har också verktygsmetoder som `Long.parseLong`, `Long.compare`, `Long.MAX_VALUE` och `Long.MIN_VALUE`. Jämför `Long`-objekt med `.equals`, inte med `==`.
 
 ## Fördelar med Long
 
@@ -61,17 +83,44 @@ Long har olika användningsområden där dess kapacitet för att hantera stora h
 
 3. **Räkna Iterationer**: I vissa algoritmer kan long användas för att räkna iterationer i loopar där int:s kapacitet är begränsad.
 
-## Exempelkod - Long i en Berättelse
+## Exempel: ett projekts tidslinje
 
-Låt oss föreställa oss att vi bygger ett system för att spåra utvecklingsprojektens tidslinjer. För detta ändamål använder vi long för att spara tidsstämplar och hantera stora tidsspann:
+Tid är den klassiska användningen. Datorer räknar ofta tid som antal millisekunder sedan 1 januari 1970 (Unix-tid), och det talet passerade `int` för länge sedan. Vi bygger ett system som spårar ett projekts tidslinje:
 
 ```java
-// Exempel på att använda long för tidsstämplar
-long projectStartDate = 1679817600000L; // 1 januari 2023, i millisekunder
-long projectEndDate = 1722272000000L;   // 1 juli 2023, i millisekunder
+long projectStartDate = LocalDate.of(2023, 1, 1).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
+long projectEndDate = LocalDate.of(2023, 7, 1).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
 long projectDuration = projectEndDate - projectStartDate;
+
 System.out.println("Projektets totala längd: " + projectDuration + " millisekunder.");
+System.out.println(Duration.ofMillis(projectDuration).toDays());
 ```
+
+```text
+Projektets totala längd: 15638400000 millisekunder.
+181
+```
+
+Det gick åt 181 dagar. Siffrorna för 1 januari och 1 juli 2023 är 1672531200000 och 1688169600000. Går det andra hållet, från talet till ett datum, gör `Instant.ofEpochMilli(1672531200000L)` det åt dig och ger `2023-01-01T00:00:00Z`.
+
+## Fällan: int räknar först
+
+Det här är den klassiska long-buggen:
+
+```java
+int perDay = 2_000_000_000;
+long wrong = perDay * 3;         // multiplikationen sker i int, först därefter blir det en long
+long right = (long) perDay * 3;  // gör om en av dem till long först
+System.out.println("wrong: " + wrong + ", right: " + right);
+```
+
+```text
+wrong: 1705032704, right: 6000000000
+```
+
+Variabeln som tar emot svaret är en `long`, men uträkningen `perDay * 3` är mellan två `int` och blir en `int` som svämmar över tyst. Gör om en operand till `long` *innan* du räknar.
+
+Från `int` till `long` går det av sig självt. Åt andra hållet krävs en explicit cast, och om talet inte får plats får du ett helt annat tal: `(int) 3_000_000_000L` blir `-1294967296`. Även `long` kan svämma över: `Long.MAX_VALUE + 1` blir tyst `Long.MIN_VALUE`. Vill du ha ett fel i stället för ett konstigt tal använder du `Math.addExact(Long.MAX_VALUE, 1L)`, som kastar `ArithmeticException: long overflow`.
 
 ## Termer
 
@@ -79,15 +128,16 @@ Här finns en lista på termer som används i artikeln:
 
 | Term       | Förklaring                                                  |
 | ---------- | ------------------------------------------------------------ |
-| long       | En datatyp som används för att representera stora heltalsvärden i Java. |
-| java.lang.Long | Ett alias för long-datattypen som möjliggör enklare användning och interoperabilitet. |
-| Datatyp   | En typ av data som kan representera ett visst värde eller en viss typ av information. |
-| Alias      | Ett alternativt namn för en datatyp som gör det möjligt att använda den på olika sätt. |
-| Heltal    | En datatyp som används för att representera heltal utan decimaler. |
+| `long` | Primitiv 64-bitars heltalstyp. |
+| `Long` | Wrapper-klass som håller ett `long`-värde, behövs i `List<Long>` och när värdet kan vara `null`. |
+| `L` | Suffix som visar att en literal är en `long`. |
+| Unix-tid | Antal sekunder (eller millisekunder) sedan 1 januari 1970. |
+| Autoboxing | Java gör automatiskt om mellan `long` och `Long`. |
+| Cast | Explicit omvandling mellan typer, `(int) x`. |
 
 ## Slutsats
 
-Grattis! Du har nu upptäckt det fascinerande världen av long och dess alias inom Java-programmering. Du har lärt dig hur long hanterar stora heltalsvärden och hur det kan användas för att representera tid och datum med precision. Genom att behärska long och dess alias kan du skriva mer robust och kraftfull kod. Fortsätt din resa som programmerare och låt din kreativitet blomstra i mötet med nya utmaningar. Lycka till!
+Grattis! Du har nu upptäckt den fascinerande världen av `long` inom Java-programmering. Du har lärt dig hur long hanterar stora heltalsvärden och hur det kan användas för att representera tid och datum med precision. Genom att behärska `long`, `Long` och fällan med `int` som räknar först kan du skriva mer robust och kraftfull kod. Fortsätt din resa som programmerare och låt din kreativitet blomstra i mötet med nya utmaningar. Lycka till!
 
 Glöm inte `L` på slutet av stora tal. Stort L, för ett litet l ser ut som en etta och då är det kört.
 

@@ -1,5 +1,6 @@
 ---
 title: Exempel
+description: "Exempel på trådar och ExecutorService: sök i flera filer samtidigt."
 author: Marcus Ackre Medina
 parent: Asynkron
 nav_order: 10

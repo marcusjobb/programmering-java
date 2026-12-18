@@ -1,5 +1,6 @@
 ---
 title: GitHub Actions Exempel
+description: "Roliga och kreativa GitHub Actions-exempel som går bortom de vanliga flödena."
 author: Marcus Ackre Medina
 parent: Verktyg
 nav_order: 40

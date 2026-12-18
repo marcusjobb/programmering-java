@@ -1,6 +1,7 @@
 ---
 title: While
 author: Marcus Ackre Medina
+description: "while upprepar ett block så länge ett villkor är sant, och kontrollerar villkoret innan varje varv. Perfekt när du inte vet hur många varv det blir."
 parent: Loopar
 nav_order: 30
 ---
@@ -80,12 +81,95 @@ public class WhileExample {
 
 I detta exempel använder vi en while-loop för att skriva ut värdet på variabeln `count` tills `count` når värdet 5. För varje iteration ökar vi värdet på `count` med 1 och skriver ut värdet. Loopen kommer att fortsätta tills `count` når värdet 5.
 
-Output:
+```text
 Count: 0
 Count: 1
 Count: 2
 Count: 3
 Count: 4
+```
+
+Observera att 5 aldrig skrivs ut. Skillnaden mot [`for`](for.md): där ligger start, villkor och steg på samma rad. Med `while` ligger de på tre ställen, vilket gör `while` bättre när det inte är en räknare som styr.
+
+## När du inte vet hur många varv det blir
+
+Vi halverar en portion på 1000 tills den är mindre än 1 och räknar varven. Hur många det blir vet vi inte i förväg:
+
+```java
+int portion = 1000;
+int halvings = 0;
+while (portion >= 1) {
+    portion /= 2;
+    halvings++;
+}
+System.out.println("Det gick att halvera " + halvings + " gånger");
+```
+
+```text
+Det gick att halvera 10 gånger
+```
+
+(Heltalsdivision, så 1 / 2 blir 0 och loopen stannar. Läs om det under [Heltal](../variables/integers.md).)
+
+## Validera inmatning
+
+Det klassiska användningsområdet: fråga tills användaren svarar något vettigt.
+
+```java
+Scanner scanner = new Scanner(System.in);
+System.out.print("Hur många Jedi finns det? ");
+String input = scanner.nextLine();
+int jedi = -1;
+boolean valid = false;
+while (!valid) {
+    try {
+        jedi = Integer.parseInt(input);
+        valid = jedi >= 0;
+    } catch (NumberFormatException e) {
+        valid = false;
+    }
+    if (!valid) {
+        System.out.print("Det var inget heltal, försök igen: ");
+        input = scanner.nextLine();
+    }
+}
+System.out.println("Då så, " + jedi + " Jedi.");
+```
+
+Skriver användaren `abc`, sedan `-3` och till slut `7`, ser det ut så här:
+
+```text
+Hur många Jedi finns det? Det var inget heltal, försök igen: Det var inget heltal, försök igen: Då så, 7 Jedi.
+```
+
+(Svaren användaren skriver syns inte här, eftersom de skrivs i terminalen, och därför står frågorna på samma rad.) Java har ingen `TryParse`, så vi fångar `NumberFormatException` i stället, se [Try, catch och finally](../exceptions/try-catch-finally.md). Behöver du fråga minst en gång är [`do-while`](do-while.md) ofta enklare.
+
+## Körs aldrig alls
+
+Är villkoret falskt redan från början, hoppas blocket över helt:
+
+```java
+int never = 10;
+while (never < 5) {
+    System.out.println("Det här skrivs aldrig ut");
+}
+System.out.println("Loopen hoppades över helt");
+```
+
+```text
+Loopen hoppades över helt
+```
+
+Det är skillnaden mot `do-while`, som alltid kör blocket minst en gång.
+
+## Termer
+
+| Term | Förklaring |
+|---|---|
+| `while` | Loop som kontrollerar villkoret före varje varv. |
+| Villkor | Ett uttryck som blir sant eller falskt. |
+| Iteration | Ett varv i loopen. |
+| `NumberFormatException` | Undantaget `Integer.parseInt` kastar när texten inte är ett tal. |
 
 ## Summan av kardemumman
 

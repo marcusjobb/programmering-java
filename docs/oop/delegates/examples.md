@@ -84,9 +84,9 @@ public class Calculator {
         // Vi instansierar vår Calculator-klass
         Calculator calculator = new Calculator();
 
-        // Nu använder vi interface-mallen för att delegater
+        // Nu använder vi interface-mallen för våra delegater
         Calculation addDelegate = calculator::add; // <--- delegat till add
-        Calculation subtractDelegate = calculator::subtract; <--- delegat till subtract
+        Calculation subtractDelegate = calculator::subtract; // <--- delegat till subtract
 
         // Anropa metoderna med delegaterna som argument
         calculator.performCalculation(5, 3, addDelegate);
@@ -100,6 +100,29 @@ I det här exemplet skapar vi en gränssnitt med namnet Calculation som har en m
 Vi skapar två instanser av gränssnittet Calculation genom att använda metodreferenser (lambda-uttryck kan också användas för detta ändamål). Dessa instanser refererar till de respektive beräkningsmetoderna add och subtract i Calculator-klassen.
 
 Slutligen använder vi performCalculation-metoden för att utföra de beräkningar som vi har definierat genom delegaterna. Detta visar hur enkelt det är att byta mellan olika beräkningsmetoder genom att använda delegater!
+
+## Du behöver sällan skriva eget interface
+
+`Calculation` ovan är bara ett namn på "en metod som tar två `int` och returnerar inget". Det finns färdiga funktionella gränssnitt för det mesta, och `BiConsumer` passar här. Det går också att skicka ett lambdauttryck, och `andThen` kopplar ihop två metoder så att båda körs:
+
+```java
+calculator.performCalculation(5, 3,
+        (a, b) -> System.out.println("Produkten av " + a + " och " + b + " är " + (a * b)));
+
+BiConsumer<Integer, Integer> inbyggd = calculator::add;
+BiConsumer<Integer, Integer> bada = inbyggd.andThen(calculator::subtract);
+bada.accept(10, 4);
+```
+
+### Utskrift
+
+```
+Produkten av 5 och 3 är 15
+Summan av 10 och 4 är 14
+Skillnaden mellan 10 och 4 är 6
+```
+
+`BiConsumer` finns i `java.util.function`. Det är Javas motsvarighet till `Action<int, int>` i C#.
 
 ## Andra Användningsområden för Delegater
 

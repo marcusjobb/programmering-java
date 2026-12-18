@@ -1,5 +1,6 @@
 ---
 title: Mappar i Java
+description: "Hantera mappar i Java med File: kontrollera, skapa, lista och ta bort."
 author: Marcus Ackre Medina
 parent: Filhantering
 nav_order: 100

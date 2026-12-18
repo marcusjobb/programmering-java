@@ -1,5 +1,6 @@
 ---
 title: Json
+description: "Läs och skriv JSON i Java med Gson: objekt, listor, CRUD och fällan med getters som ger tom JSON."
 author: Marcus Ackre Medina
 parent: Filhantering
 nav_order: 30

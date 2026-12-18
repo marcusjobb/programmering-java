@@ -1,5 +1,6 @@
 ---
 title: CSV
+description: "Skriv CSV-filer i Java: komma-separerad text från en lista med objekt, plus fördelar och begränsningar."
 author: Marcus Ackre Medina
 parent: Filhantering
 nav_order: 20

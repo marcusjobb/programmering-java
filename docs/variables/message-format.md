@@ -1,7 +1,7 @@
 ---
 title: MessageFormat
-grand_parent: Variabler
 author: Marcus Ackre Medina
+description: "MessageFormat fyller numrerade platshållare som {0} och {1} i en mall. Samma värde kan användas flera gånger, och mallen kan bytas per språk."
 parent: Stränghantering
 nav_order: 220
 ---
@@ -18,20 +18,27 @@ magiska textsträngar med MessageFormat!
 Kolla in det här:
 
 ```java
+import java.text.MessageFormat;
+
 // Kan bytas ut mot valfri dryck, exempelvis Nocco, Monster eller Coca Cola
 String drink = "Redbull";
 String fridge = "fridge";
 String lyrics = "{0} cans of {1} on the {2}, {0} cans of {1}\nTake one down, pass it around, {3} cans of {1} on the {2}";
-String lastRow = "Take one down, pass it around, no more cans of {1} on the {2} :'(";
+String nextToLast = "{0} cans of {1} on the {2}, {0} cans of {1}\nTake one down, pass it around, {3} can of {1} on the {2}";
+String lastRow = "1 can of {0} on the {1}, 1 can of {0}\nTake one down, pass it around, no more cans of {0} on the {1} :''(";
 
-for(int cans = 24; cans > 0; cans--) {
+for (int cans = 24; cans > 0; cans--) {
     if (cans == 1) {
-        System.out.println(MessageFormat.format(lastRow, cans, drink, fridge));
+        System.out.println(MessageFormat.format(lastRow, drink, fridge));
+    } else if (cans == 2) {
+        System.out.println(MessageFormat.format(nextToLast, cans, drink, fridge, cans - 1));
     } else {
         System.out.println(MessageFormat.format(lyrics, cans, drink, fridge, cans - 1));
     }
 }
 ```
+
+Lägg märke till att `{0}` och `{1}` förekommer flera gånger i samma mall, men du skickar bara in värdet en gång. Vi har en egen mall för "1 can", eftersom engelskan vill ha singular där. Och i sista raden står `:''(` med två apostrofer, av en anledning som du får veta längre ned.
 
 ## Resultat
 
@@ -42,7 +49,8 @@ Take one down, pass it around, 23 cans of Redbull on the fridge
 Take one down, pass it around, 22 cans of Redbull on the fridge
 ...
 2 cans of Redbull on the fridge, 2 cans of Redbull
-Take one down, pass it around, 1 cans of Redbull on the fridge
+Take one down, pass it around, 1 can of Redbull on the fridge
+1 can of Redbull on the fridge, 1 can of Redbull
 Take one down, pass it around, no more cans of Redbull on the fridge :'(
 ```
 
@@ -54,10 +62,28 @@ fantastiskt för enklare formattering, men MessageFormat ger oss ännu mer kraft
 genom att hantera flera variabler och möjliggöra mer komplexa textmönster.
 
 Med MessageFormat kan vi skapa formatmallar med platshållare för variabler. I
-exemplet ovan har vi "{0}", "{1}" och "{2}" som representerar olika värden för
-dryck, antal burkar och kylskåp. Vi kan sedan fylla i dessa platshållare med
+exemplet ovan har vi "{0}", "{1}" och "{2}" som representerar antal burkar,
+dryck och kylskåp, i den ordning vi skickar in dem. Vi kan sedan fylla i dessa platshållare med
 riktiga värden vid körningstid, vilket ger oss dynamiska och engagerande
 textsträngar.
+
+## Två fällor: apostrofer och tusentalsavskiljare
+
+I en `MessageFormat`-mall betyder en enkel apostrof "citera", och texten inuti citattecknen tolkas inte. Därför försvinner apostrofen i `"it's {0}"`, och dessutom blir `{0}` kvar som text:
+
+```java
+System.out.println(MessageFormat.format("Kom ihop: it's {0}", 3));    // Kom ihop: its {0}
+System.out.println(MessageFormat.format("Kom ihop: it''s {0}", 3));   // Kom ihop: it's 3
+```
+
+Vill du ha en apostrof skriver du två. Den andra fällan är att tal formateras efter datorns språkinställning, med tusentalsavskiljare:
+
+```java
+System.out.println(MessageFormat.format("{0} burkar", 1234));     // 1,234 burkar (engelsk dator)
+System.out.println(MessageFormat.format("{0} burkar", "1234"));   // 1234 burkar
+```
+
+Vill du slippa det skickar du in talet som text, eller använder ett eget [talformat](decimal-format.md).
 
 ## Fördelar av MessageFormat
 

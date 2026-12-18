@@ -1,5 +1,6 @@
 ---
 title: GitHub Actions
+description: "GitHub Actions: automatisera bygge, test och leverans direkt i ditt repo."
 author: Marcus Ackre Medina
 parent: Git
 nav_order: 30
@@ -62,11 +63,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
-    - name: Set up JDK 11
-      uses: actions/setup-java@v2
+    - uses: actions/checkout@v4
+    - name: Set up JDK 21
+      uses: actions/setup-java@v4
       with:
-        java-version: '11'
+        distribution: temurin
+        java-version: '21'
     - name: Build with Maven
       run: mvn clean verify
 ```

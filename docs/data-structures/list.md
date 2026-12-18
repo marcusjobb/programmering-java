@@ -1,5 +1,6 @@
 ---
 title: Arraylists och Listor
+description: "ArrayList och List i Java: listor som växer och krymper, med CRUDL-exempel och de vanligaste fällorna."
 author: Marcus Ackre Medina
 parent: Datastrukturer
 nav_order: 70
@@ -295,6 +296,35 @@ static class Party {
 ```
 
 Frågar du efter ett index som inte finns får du `IndexOutOfBoundsException`, till exempel `Index 5 out of bounds for length 2`.
+
+## Fällor
+
+**`remove(1)` på en `List<Integer>`** tar bort elementet på *index* 1, inte talet 1. Vill du ta bort värdet måste du säga det:
+
+```java
+List<Integer> tal = new ArrayList<>(List.of(10, 20, 30, 1));
+tal.remove(1);                    // [10, 30, 1]   index 1 försvann
+tal.remove(Integer.valueOf(1));   // [10, 30]      värdet 1 försvann
+```
+
+**Ändra inte listan medan du loopar över den med for-each.** Det ger `ConcurrentModificationException`:
+
+```java
+List<Integer> tal2 = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
+for (int t : tal2) {
+    if (t % 2 == 0) tal2.remove(Integer.valueOf(t));   // kraschar
+}
+```
+
+Använd `removeIf` i stället. Den returnerar `true` om något togs bort:
+
+```java
+tal2 = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
+tal2.removeIf(t -> t % 2 == 0);
+System.out.println(tal2);   // [1, 3, 5]
+```
+
+`indexOf` returnerar `-1` om värdet saknas. Kolla det innan du använder svaret som index.
 
 ## Slutsats
 

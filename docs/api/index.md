@@ -1,5 +1,6 @@
 ---
 title: APIer
+description: "API:er i Java: hur ditt program pratar med andra tjänster över nätet."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 120

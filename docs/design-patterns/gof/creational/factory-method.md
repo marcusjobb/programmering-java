@@ -14,6 +14,21 @@ nav_order: 30
 ## Lösningen
 
 ```java
+interface Document {
+    void open();
+    void save();
+}
+
+class TextDocument implements Document {
+    public void open() { System.out.println("Öppnar text"); }
+    public void save() { System.out.println("Sparar text"); }
+}
+
+class PdfDocument implements Document {
+    public void open() { System.out.println("Öppnar pdf"); }
+    public void save() { System.out.println("Sparar pdf"); }
+}
+
 abstract class DocumentCreator {
     // Factory method: subklasser bestämmer VAD som skapas
     public abstract Document createDocument();

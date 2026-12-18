@@ -1,5 +1,6 @@
 ---
 title: SQL
+description: "SQL: språket för att prata med databaser, från tabeller till frågor och Java-kod."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 100

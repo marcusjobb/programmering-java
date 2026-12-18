@@ -1,6 +1,7 @@
 ---
 title: Do While
 author: Marcus Ackre Medina
+description: "do-while kör blocket först och kontrollerar villkoret efteråt, så koden körs alltid minst en gång. Perfekt för menyer och inmatning."
 parent: Loopar
 nav_order: 40
 ---
@@ -51,7 +52,54 @@ Medan villkoret i Do While-loopen är sant, körs koden inuti loopen. När villk
 
 I detta specifika exempel kommer loopen att köra 10 gånger och skriva ut värdena från 0 till 9.
 
-Tänk på en meny: du måste visa den en gång innan någon kan välja "avsluta". Precis där passar do-while.
+Är villkoret falskt redan från början körs blocket ändå en gång:
+
+```java
+int never = 10;
+do {
+    System.out.println("Körs en gång trots att 10 < 5 är falskt");
+} while (never < 5);
+```
+
+```text
+Körs en gång trots att 10 < 5 är falskt
+```
+
+## En meny
+
+Tänk på en meny: du måste visa den en gång innan någon kan välja "avsluta". Precis där passar `do-while`.
+
+```java
+Scanner scanner = new Scanner(System.in);
+int choice;
+do {
+    System.out.println("1 - Starta spelet");
+    System.out.println("2 - Avsluta");
+    System.out.print("Ditt val: ");
+    String line = scanner.nextLine();
+    choice = line.matches("\\d+") ? Integer.parseInt(line) : 0;
+} while (choice != 1 && choice != 2);
+System.out.println("Du valde: " + choice);
+```
+
+Skriver användaren `9`, sedan `x` och till slut `2`, visas menyn tre gånger och sedan `Du valde: 2`. Texter som inte består av siffror ger 0, som inte är ett giltigt val, så menyn visas igen. Variabeln `choice` deklareras före loopen, så vi kan använda den både i villkoret och efter loopen.
+
+## Två vanliga fällor
+
+**1. Semikolon efter `while`.** Till skillnad från en vanlig `while` måste en `do-while` avslutas med `;`. Glömmer du det får du `error: ';' expected`.
+
+```java
+do { x++; } while (x < 3)     // fel: saknar ;
+do { x++; } while (x < 3);    // rätt
+```
+
+**2. Variabler inne i blocket syns inte i villkoret.** En variabel som deklareras *inuti* `do { ... }` finns bara där, och villkoret ligger utanför blocket:
+
+```java
+do { int inside = 1; } while (inside < 3);   // error: cannot find symbol
+```
+
+Deklarera variabeln före loopen, som vi gjorde med `choice` ovan.
 
 ## Summan av kardemumman
 

@@ -1,5 +1,6 @@
 ---
 title: Funktionell Programmering i Java
+description: "Funktionell programmering i Java: lambdas, funktionella gränssnitt och streams."
 author: Marcus Ackre Medina
 parent: Övrigt
 nav_order: 40

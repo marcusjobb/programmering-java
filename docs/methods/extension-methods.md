@@ -1,0 +1,151 @@
+---
+title: Utöka typer du inte äger
+author: Marcus Ackre Medina
+description: "Java har inga extension-metoder som C#. Här ser du alternativen: hjälpklasser med statiska metoder, default- och statiska metoder i interface, och inpackning."
+parent: Metoder
+nav_order: 90
+---
+# Utöka typer du inte äger
+
+I C# kan du lägga till metoder på en befintlig typ med extension-metoder, så att `"anna@x.se".IsEmail()` ser ut som en metod på `string`. **Java har ingen sådan funktion.** Du kan inte lägga till en metod i `String`, och `String` är dessutom `final`, så du kan inte ens ärva från den. Det finns tre vanliga sätt att lösa samma problem.
+
+## När du läst detta ska du kunna
+
+- Skriva en hjälpklass med statiska metoder
+- Förklara vad en `default`-metod i ett interface är
+- Skriva en statisk metod i ett interface
+- Välja mellan hjälpklass, default-metod och inpackning
+
+## 1. Hjälpklass med statiska metoder
+
+Det vanligaste sättet. Samla metoderna i en klass som inte går att instansiera, och anropa dem med klassnamnet:
+
+```java
+final class StringUtils {
+
+    private StringUtils() {}   // ingen ska skapa objekt av den här
+
+    static boolean isEmail(String value) {
+        return value.contains("@") && value.contains(".");
+    }
+}
+
+System.out.println(StringUtils.isEmail("anna@example.se"));
+System.out.println(StringUtils.isEmail("anna"));
+```
+
+```text
+true
+false
+```
+
+Skillnaden mot C# är bara anropet: `StringUtils.isEmail(s)` i stället för `s.IsEmail()`. Det är mindre bekvämt att kedja, men tydligt: ingen undrar var metoden kommer ifrån. Se även [Statiska klasser och metoder](../oop/static-classes-and-methods.md).
+
+## 2. default- och statiska metoder i interface
+
+Äger du *interfacet* kan du lägga till metoder utan att bryta de klasser som redan implementerar det. En `default`-metod har en färdig kropp som alla implementationer ärver:
+
+```java
+interface Greeter {
+
+    String name();
+
+    default String greet() {          // färdig kropp, ärvs av alla
+        return "Hej, " + name() + "!";
+    }
+
+    static Greeter of(String name) {  // statisk metod: anropas på interfacet
+        return () -> name;
+    }
+}
+
+Greeter g = Greeter.of("Anna");
+System.out.println(g.greet());
+```
+
+```text
+Hej, Anna!
+```
+
+Det är så Java själv "utökade" gamla interface utan att bryta all befintlig kod. `Comparator` fick till exempel `thenComparing` och `reversed` som default-metoder, och `Function` fick `andThen`, se [Lambda](lambda.md):
+
+```java
+List<String> names = new ArrayList<>(List.of("Zoe", "Adam", "Maja"));
+names.sort(Comparator.comparing(String::length).thenComparing(Comparator.reverseOrder()));
+System.out.println(names);
+```
+
+```text
+[Zoe, Maja, Adam]
+```
+
+Det här liknar extension-metoder, men med en viktig skillnad: default-metoden måste ligga i interfacet av dess *författare*. Du kan inte lägga till en i `List` eller `Comparator` själv.
+
+## 3. Packa in typen
+
+Behöver du verkligen en metod "på" typen kan du packa in den i en egen klass som delegerar (dekorator):
+
+```java
+record Email(String value) {
+    boolean isValid() {
+        return value.contains("@") && value.contains(".");
+    }
+}
+
+System.out.println(new Email("anna@example.se").isValid());
+```
+
+```text
+true
+```
+
+Dessutom blir `Email` en egen typ, så kompilatorn hindrar dig från att skicka en vanlig textsträng där en adress krävs.
+
+## Vilket när?
+
+| Situation | Välj |
+|-----------|------|
+| Fristående hjälpmetod på typer du inte äger | Hjälpklass med `static` |
+| Gemensamt beteende för alla som implementerar *ditt* interface | `default`-metod |
+| Värdet har egna regler och borde vara en egen typ | Inpackning (record) |
+
+C# har även extension-properties och extension-indexerare. De saknar motsvarighet i Java, så de har ingen egen sida här.
+
+## TL;DR
+
+Java kan inte lägga till metoder i en befintlig klass. Använd en hjälpklass med statiska metoder, `default`/`static`-metoder i dina egna interface, eller packa in typen i en egen.
+
+## Övning
+
+🟢 Skriv en hjälpklass `NumberUtils` med en statisk `isEven(int)` och en privat konstruktor. Anropa den med 4 och 7.
+
+<details>
+<summary>Lösningsförslag</summary>
+
+```java
+public class NumberDemo {
+    public static void main(String[] args) {
+        System.out.println(NumberUtils.isEven(4));
+        System.out.println(NumberUtils.isEven(7));
+    }
+}
+
+final class NumberUtils {
+    private NumberUtils() {}
+
+    static boolean isEven(int n) {
+        return n % 2 == 0;
+    }
+}
+```
+
+```text
+true
+false
+```
+
+</details>
+
+## Nästa steg
+
+[Testa dig själv](test-yourself.md)

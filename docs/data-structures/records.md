@@ -1,5 +1,6 @@
 ---
 title: Record i Java
+description: "Record i Java: en kort klass för oföränderlig data, med equals, hashCode och toString på köpet."
 author: Marcus Ackre Medina
 parent: Datastrukturer
 nav_order: 170
@@ -34,7 +35,7 @@ Har du någonsin önskat att Java kunde ha en funktion där man snabbt kunde ska
 
 ## Begränsningar
 
-- **Begränsad funktionalitet:** Eftersom det är en datahållarklass, kan du inte lägga till ytterligare funktionalitet. Detta kan vara begränsande i vissa scenarier.
+- **Begränsad struktur:** En record kan inte ärva från en annan klass och kan inte ha egna instansfält utöver komponenterna. Metoder, statiska medlemmar och `implements` går bra (se nedan).
 - **Oföränderlighet:** Kan ses som en nackdel om du behöver förändra ditt objekt efter att det har skapats.
 
 ## Användningsområden
@@ -116,6 +117,37 @@ Batman
 Wayne Enterprises, Inc.
 Person[name=Bruce Wayne, alias=Batman, workplace=Wayne Enterprises, Inc.]
 ```
+
+## Likhet, validering och metoder
+
+En record jämförs på innehåll, inte på identitet. `==` jämför fortfarande referenser, medan `equals` jämför komponenterna:
+
+```java
+record Point(int x, int y) {}
+
+System.out.println(new Point(1, 2).equals(new Point(1, 2)));   // true
+System.out.println(new Point(1, 2) == new Point(1, 2));        // false
+```
+
+Vill du validera data skriver du en **kompakt konstruktor**, utan parameterlista. Du kan också lägga till egna metoder. Eftersom en record är oföränderlig "ändrar" du den genom att skapa en ny:
+
+```java
+record Order(int id, String customer, double total) {
+    Order {
+        if (total < 0) throw new IllegalArgumentException("Beloppet får inte vara negativt");
+    }
+
+    double withVat() { return total * 1.25; }
+    Order withTotal(double nytt) { return new Order(id, customer, nytt); }
+}
+
+Order o = new Order(1, "Anna", 800);
+System.out.println(o.withVat());         // 1000.0
+System.out.println(o.withTotal(900));    // Order[id=1, customer=Anna, total=900.0]
+new Order(2, "Bo", -5);                  // IllegalArgumentException
+```
+
+C# har en inbyggd `with`-sats för det sista. I Java skriver du metoden själv.
 
 ## Termer
 

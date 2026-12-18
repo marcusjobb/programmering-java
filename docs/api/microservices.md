@@ -1,5 +1,6 @@
 ---
 title: Microservices och API
+description: "Vad microservices är, vad de löser och när de är värda besväret."
 author: Marcus Ackre Medina
 parent: APIer
 nav_order: 70
@@ -126,6 +127,22 @@ För att bygga ett framgångsrikt digitalt system med Microservices och API, må
 - Övervakning och analys av prestanda för kontinuerlig förbättring och optimering.
 
 La du märke till att svaret nästan alltid börjar med "dela upp det"? Tänk på att varje uppdelning också är en sak till att hålla reda på, även för en miljardär.
+
+## Monolit eller microservices?
+
+Allt du byggt hittills i den här boken är en **monolit**: en enda applikation med all logik i samma kodbas, samma process och samma deploy. Det fungerar bra länge. Microservices är motsatsen, flera små tjänster som var och en äger sitt ansvar och sin egen data, och som pratar med varandra via API:er.
+
+| | Monolit | Microservices |
+|---|---|---|
+| Deploy | En enhet, allt eller inget | Varje tjänst separat |
+| Skalning | Skala hela applikationen | Skala bara den tjänst som behöver det |
+| Teamstorlek | Fungerar bra för ett team | Passar flera team som äger olika tjänster |
+| Komplexitet | Enkel att förstå och köra lokalt | Nätverksanrop, fler rörliga delar, svårare felsökning |
+| Databas | En delad databas | Varje tjänst äger sin egen data |
+
+Det låter mer skalbart, men priset betalas direkt: ett nätverksanrop kan misslyckas på sätt ett vanligt metodanrop aldrig gör (tidsgräns, tjänst som ligger nere), det är svårare att testa hela flödet lokalt, och att hålla flera databaser konsekventa är ett eget problem (se [Transaktioner](../sql/transactions.md) för det du normalt får gratis i en delad databas).
+
+Tumregeln de flesta erfarna utvecklare landar på: **börja med en monolit.** Dela upp den först när du faktiskt känner smärtan, till exempel när olika delar behöver skalas olika mycket eller flera team krockar i samma kodbas. Två tjänster som måste prata med varandra hela tiden är oftast en tjänst som råkat gå isär.
 
 ## Terminologi
 

@@ -1,5 +1,6 @@
 ---
 title: Static
+description: "static betyder att något tillhör själva klassen och inte ett enskilt objekt. Du behöver inget objekt för att använda det."
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
 parent: Åtkomstmoderator
@@ -7,13 +8,13 @@ nav_order: 130
 ---
 # Static
 
-Ordet Statisk betyder "oföränderlig" eller "oföränderlig". I Java är `static` en åtkomstmodifikator som används för att definiera gemensamma egenskaper och metoder som delas av alla instanser av en klass. Genom att använda `static` kan vi dela data mellan olika klasser utan att behöva skapa flera instanser av en klass. Detta sparar minnesutrymme och gör våra program mer effektiva.
+I Java är `static` en modifierare (men ingen åtkomstmodifierare, den styr inte vem som får se medlemmen) som gör att en variabel eller metod tillhör själva klassen i stället för ett enskilt objekt. Det betyder inte att värdet är oföränderligt: det är `final` som gör något oföränderligt. Genom att använda `static` kan vi dela data mellan olika klasser utan att behöva skapa flera instanser av en klass. Detta sparar minnesutrymme och gör våra program mer effektiva.
 
-Välkommen till denna övning om Java's `static` - en kraftfull åtkomstmodifikator som ger oss möjligheten att göra klassmedlemmar tillhörande själva klassen istället för instanser av klassen. I den här övningen kommer vi att utforska vad `static` innebär och hur det kan användas för att dela data mellan olika klasser utan att behöva skapa flera instanser av en klass. Låt oss dyka in och upptäcka kraften bakom detta mäktiga verktyg i Java-programmering!
+Välkommen till denna övning om Java's `static` - en kraftfull modifierare som ger oss möjligheten att göra klassmedlemmar tillhörande själva klassen istället för instanser av klassen. I den här övningen kommer vi att utforska vad `static` innebär och hur det kan användas för att dela data mellan olika klasser utan att behöva skapa flera instanser av en klass. Låt oss dyka in och upptäcka kraften bakom detta mäktiga verktyg i Java-programmering!
 
 ## TL;DR
 
-I denna övning har vi utforskat `static` i Java, en åtkomstmodifikator som låter oss skapa gemensamma klassmedlemmar som delas av alla instanser av klassen. Genom att använda `static` kan vi dela data mellan olika klasser utan att behöva skapa flera instanser av samma klass. Det ger oss större flexibilitet och möjligheter att strukturera våra program på ett effektivt sätt!
+I denna övning har vi utforskat `static` i Java, en modifierare som låter oss skapa gemensamma klassmedlemmar som delas av alla instanser av klassen. Genom att använda `static` kan vi dela data mellan olika klasser utan att behöva skapa flera instanser av samma klass. Det ger oss större flexibilitet och möjligheter att strukturera våra program på ett effektivt sätt!
 
 ## När du läst detta ska du kunna
 
@@ -23,7 +24,7 @@ I denna övning har vi utforskat `static` i Java, en åtkomstmodifikator som lå
 
 ## Vad är `static`?
 
-I Java är `static` en åtkomstmodifikator som används för att definiera gemensamma egenskaper och metoder som delas av alla instanser av en klass. När vi deklarerar en medlem som `static`, tillhör den själva klassen och inte något specifikt objekt som skapas från klassen. Detta innebär att vi kan nå de statiska medlemmarna direkt genom klassnamnet, utan att behöva skapa en instans av klassen först.
+I Java är `static` en modifierare som används för att definiera gemensamma egenskaper och metoder som delas av alla instanser av en klass. När vi deklarerar en medlem som `static`, tillhör den själva klassen och inte något specifikt objekt som skapas från klassen. Detta innebär att vi kan nå de statiska medlemmarna direkt genom klassnamnet, utan att behöva skapa en instans av klassen först.
 
 ## Fördelar
 
@@ -49,31 +50,80 @@ Låt oss utforska ett exempel på hur vi kan använda `static` i Java:
 
 ```java
 public class UserSettings {
-    public static String UserName;
-    public static int Password;
-    public static boolean DarkMode = true;
+    public static String userName;
+    public static boolean darkMode = true;
 }
 ```
 
-I detta exempel har vi en klass som heter `UserSettings`, och vi har definierat tre statiska egenskaper: `UserName`, `Password` och `DarkMode`. Dessa statiska egenskaper är tillgängliga för alla klasser i samma projekt. Men om en annan klass i ett annat projekt länkar till detta projekt kommer de inte att kunna använda `UserSettings`-klassen.
+I detta exempel har vi en klass som heter `UserSettings`, och vi har definierat två statiska fält: `userName` och `darkMode`. Eftersom de är `public` kan alla klasser nå dem via klassnamnet.
 
 För att använda `UserSettings`-klassen kan vi tilldela värden till de statiska egenskaperna innan vi använder dem:
 
 ```java
-UserSettings.UserName = "JohnDoe";
-UserSettings.Password = 123456;
-UserSettings.DarkMode = true;
+UserSettings.userName = "JohnDoe";
+UserSettings.darkMode = true;
 ```
 
 Och sedan kan vi använda dessa värden i andra delar av koden:
 
 ```java
-System.out.println("Användarnamn: " + UserSettings.UserName);
-System.out.println("Lösenord: " + UserSettings.Password);
-System.out.println("Mörkt läge: " + UserSettings.DarkMode);
+System.out.println("Användarnamn: " + UserSettings.userName);
+System.out.println("Mörkt läge: " + UserSettings.darkMode);
 ```
 
 Genom att använda `static` i detta exempel kan vi dela användarinställningar mellan olika delar av programmet utan att behöva skapa flera instanser av `UserSettings`-klassen.
+
+Statiska fält som ändras (som `userName` ovan) är globalt tillstånd. Det är bekvämt i ett litet exempel och en källa till svåra buggar i ett stort program. Lägg aldrig lösenord eller annan känslig data i statiska fält.
+
+## Statiska metoder och hjälpklasser
+
+Statiska metoder anropas via klassnamnet. De passar för tillståndslösa hjälpfunktioner, där resultatet bara beror på argumenten. En hjälpklass brukar vara `final` med en privat konstruktor, så ingen råkar skapa ett objekt av den:
+
+```java
+final class Matte {
+    private Matte() { }   // ingen ska skapa ett Matte-objekt
+
+    public static double square(double number) { return number * number; }
+    public static double absoluteValue(double number) { return number < 0 ? -number : number; }
+}
+
+System.out.println(Matte.square(5));            // 25.0
+System.out.println(Matte.absoluteValue(-7.3));  // 7.3
+```
+
+Java har ingen `static class` som i C#. En hel klass blir inte statisk av ett nyckelord. Konstruktionen ovan ger samma resultat. I standardbiblioteket ser du mönstret i `Math`, `Arrays`, `Collections` och `Files`.
+
+## Statiskt fält mot instansfält
+
+Ett instansfält finns en gång per objekt, ett statiskt fält finns en gång per klass:
+
+```java
+class Counter {
+    private int count = 0;                  // ett tal per objekt
+    private static int created = 0;         // ett tal för hela klassen
+    public static final int MAX = 100;      // konstant: static + final
+
+    public Counter() { created++; }
+
+    public void increase() { count++; }
+    public int value() { return count; }
+    public static int created() { return created; }
+}
+
+Counter r = new Counter();
+Counter s = new Counter();
+r.increase();
+r.increase();
+System.out.println(r.value());          // 2
+System.out.println(s.value());          // 0
+System.out.println(Counter.created());  // 2
+```
+
+Två objekt, två `count`, men bara ett `created`. En statisk metod kan inte läsa `count`, eftersom den inte vet vilket objekts `count` den skulle läsa.
+
+## När är statisk ett bra val?
+
+Passar: tillståndslösa hjälpmetoder, konstanter (`static final`) och fabriksmetoder som skapar objekt. Undvik: metoder som beror på tillstånd som hör hemma i ett objekt, och statiska fält som ändras. Statiska metoder är också svåra att byta ut i tester.
 
 ## Slutsats
 

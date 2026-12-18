@@ -1,5 +1,6 @@
 ---
 title: Arrayer
+description: "Arrayer i Java: en rad med värden av samma typ och en storlek som bestäms en gång."
 author: Marcus Ackre Medina
 parent: Datastrukturer
 nav_order: 20
@@ -132,6 +133,33 @@ System.out.println(numbers[0]); // Output: 10
 System.out.println(numbers[2]); // Output: 30
 System.out.println(numbers[4]); // Output: 50
 ```
+
+## Tomma arrayer och kopiering
+
+Skapar du en array med `new` och en storlek är alla platser fyllda med standardvärdet för typen: `0` för `int`, `false` för `boolean` och `null` för objekt som `String`.
+
+```java
+int[] tomma = new int[3];         // [0, 0, 0]
+String[] namn = new String[2];    // null, null
+```
+
+En array är ett objekt. Tilldelar du den till en ny variabel får du ingen kopia, utan två namn på samma array:
+
+```java
+int[] a = {1, 2, 3};
+int[] b = a;
+b[0] = 99;
+System.out.println(a[0]);   // 99, a ändrades också
+
+int[] c = a.clone();        // en riktig kopia
+c[0] = 1;
+System.out.println(a[0] + " " + c[0]);   // 99 1
+
+int[] d = Arrays.copyOf(a, 2);                    // [99, 2]
+int[] e = Arrays.copyOfRange(a, 1, 3);            // [2, 3]
+```
+
+Skriver du utanför arrayen, till exempel `a[3] = 1`, får du `ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3`.
 
 ## Termer
 

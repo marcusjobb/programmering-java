@@ -112,7 +112,7 @@ void costFor_knownGift_usesItsRule(GiftType type, int weight, int expected) {
 
 Här är `calculator()` en hjälpmetod i testklassen som skapar en `WrappingCalculator` med de fyra reglerna: `new WrappingCalculator(List.of(new DollRule(), new TrainRule(), new BookRule(), new RocketRule()))`. `@ParameterizedTest` hör till JUnit 5 och gör om texten `"DOLL"` till enumvärdet åt dig.
 
-Mönstret har ett namn: Strategy. Ett beteende som varierar läggs bakom ett interface, och den som använder det väljer implementation.
+Mönstret har ett namn: [Strategy](../gof/behavioral/strategy.md). Ett beteende som varierar läggs bakom ett interface, och den som använder det väljer implementation.
 
 ## LSP: kontraktet är mer än signaturen
 

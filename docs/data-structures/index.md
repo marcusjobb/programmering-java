@@ -1,5 +1,6 @@
 ---
 title: Datastrukturer
+description: "Arrayer, listor, mängder, kartor, stackar och köer i Java: vilken datastruktur som passar när."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 70

@@ -1,5 +1,6 @@
 ---
 title: Path-klassen
+description: "Bygg sökvägar som fungerar på alla operativsystem med Path och Files."
 author: Marcus Ackre Medina
 parent: Filhantering
 nav_order: 110

@@ -1,11 +1,11 @@
 ---
-title: Decimalformat
-grand_parent: Variabler
+title: DecimalFormat
 author: Marcus Ackre Medina
+description: "Med DecimalFormat och mönster som #,##0.00 bestämmer du själv hur ett tal ska se ut: antal decimaler, tusentalsavskiljare och text."
 parent: Stränghantering
 nav_order: 230
 ---
-# Decimalformat
+# DecimalFormat
 
 ## Introduktion
 
@@ -26,10 +26,12 @@ Innan vi börjar leka med decimaltal, är det viktigt att du förstår de olika 
 Innan vi dyker in i det roliga måste vi förstå vad DecimalFormat handlar om. I Java, när vi behöver visa tal i specifika format med antal decimaler, tusentalsavgränsare eller valutor, är DecimalFormat vårt hemliga vapen! 🗡️ Det tillåter oss att formatera numeriska värden på ett sätt som gör att de ser ut precis som vi vill ha dem, vilket ger våra applikationer en professionell och polerad touch.
 
 ```java
-float price = 55.75;
+double price = 55.75;
 double quantity = 3.14159265359;
-Decimal distance = 55.75;
+double distance = 55.75;
 ```
+
+Tre tal som alla vill se lite snyggare ut än Java skriver dem som standard.
 
 ## TL;DR
 
@@ -62,7 +64,7 @@ public class CharmingFormatting {
 }
 ```
 
-Resultatet blir:
+Resultatet blir (på en dator med svenska inställningar):
 
 ```text
 Produktpris: 55,75 kr
@@ -70,23 +72,42 @@ Produktpris: 55,75 kr
 
 Coolt, eller hur? :)
 
-## Större exempel
+## Decimaltecken och språkinställning
 
-Vi ska ta en kontrollrunda in i Millenium Falcon och kolla vad Han Solo i lagret. Han har en massa varor som han vill sälja, och han behöver hjälp med att formatera sina priser. Tänk på att det är viktigt att fixa fram krediter till Jabba innan han kommer och hälsar på, så vi måste se till att priserna är korrekta!
+`DecimalFormat` använder datorns språkinställning för decimaltecken och tusentalsavskiljare. Samma kod ger `55,75` på en svensk dator och `55.75` på en engelsk. Vill du att resultatet ska vara detsamma överallt anger du språket själv:
 
 ```java
 import java.text.DecimalFormat;
-import java.util.HashMap;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+
+double price = 1234.5;
+DecimalFormat swedish = new DecimalFormat("#,##0.00", DecimalFormatSymbols.getInstance(Locale.of("sv", "SE")));
+DecimalFormat english = new DecimalFormat("#,##0.00", DecimalFormatSymbols.getInstance(Locale.US));
+
+System.out.println(swedish.format(price));   // 1 234,50  (tusentalsavskiljaren är ett hårt mellanslag)
+System.out.println(english.format(price));   // 1,234.50
+```
+
+Utskrifterna längre ned i sidan är gjorda med svenska inställningar, utom tabellen med funktioner som visar engelska.
+
+## Större exempel
+
+Vi ska ta en kontrollrunda in i Millenium Falcon och kolla vad Han Solo i lagret. Han har en massa varor som han vill sälja, och han behöver hjälp med att formatera sina priser. Tänk på att det är viktigt att fixa fram krediter till Jabba innan han kommer och hälsar på, så vi måste se till att priserna är korrekta! Lasten ligger i en `LinkedHashMap`, för en vanlig `HashMap` lovar ingen ordning alls, och en rapport där varorna hoppar runt mellan körningarna är inte vad Jabba vill se.
+
+```java
+import java.text.DecimalFormat;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class HanSoloCargo {
 
     public static void main(String[] args) {
 
-        float javaDebt = 55000.0f;
+        double jabbaDebt = 55000.0;
 
-        // Han Solos last och priser i krediter
-        Map<String, Double> cargo = new HashMap<>();
+        // Han Solos last och priser i krediter (LinkedHashMap behåller ordningen vi la in dem i)
+        Map<String, Double> cargo = new LinkedHashMap<>();
         cargo.put("Spice", 5000.0);
         cargo.put("Stöldgods (juveler)", 10000.0);
         cargo.put("Arkeologiska artefakter", 15000.0);
@@ -117,10 +138,10 @@ public class HanSoloCargo {
         String formattedTotalValue = formatter.format(totalValue);
         System.out.println("Totalt värde av lasten: " + formattedTotalValue + " krediter");
         System.out.println("-----------------------------");
-        String formattedJavaDebt = formatter.format(javaDebt);
-        System.out.println("Skuld till Java: " + formattedJavaDebt + " krediter");
+        String formattedJabbaDebt = formatter.format(jabbaDebt);
+        System.out.println("Skuld till Jabba: " + formattedJabbaDebt + " krediter");
         System.out.println("-----------------------------");
-        String formattedProfit = formatter.format(totalValue - javaDebt);
+        String formattedProfit = formatter.format(totalValue - jabbaDebt);
         System.out.println("Vinst: " + formattedProfit + " krediter");
         System.out.println("-----------------------------");
 
@@ -142,7 +163,7 @@ Vapen: 30 000,00 krediter
 -----------------------------
 Totalt värde av lasten: 105 000,00 krediter
 -----------------------------
-Skuld till Java: 55 000,00 krediter
+Skuld till Jabba: 55 000,00 krediter
 -----------------------------
 Vinst: 50 000,00 krediter
 -----------------------------
@@ -154,8 +175,8 @@ Med DecimalFormat kan vi använda olika formatmönster för att uppnå exakt den
 
 Till exempel:
 
-- "###,###,##0.00" kommer att ge oss två decimaler och tusentalsavgränsare, som vi såg i exemplet ovan.
-- "###,###" ger oss heltal med tusentalsavgränsare, utan några decimaler.
+- "#,##0.00" kommer att ge oss två decimaler och tusentalsavgränsare, som vi såg i exemplet ovan.
+- "#,###" ger oss heltal med tusentalsavgränsare, utan några decimaler.
 - "#0.##" kommer att ge oss upp till två decimaler, men om det inte finns några decimaler kommer de inte att visas.
 
 ## Enkelhet med Kreativitet!

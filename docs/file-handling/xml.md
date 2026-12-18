@@ -1,5 +1,6 @@
 ---
 title: XML
+description: "Vad XML är, hur du läser och skriver det i Java med DOM, och hur du skyddar dig mot XML-attacker."
 author: Marcus Ackre Medina
 parent: Filhantering
 nav_order: 40
@@ -80,7 +81,7 @@ Tänk dig att du vill lagra information om ditt favoritbibliotek och de böcker 
     </book>
     <book id="152143">
         <title>Shadows Call</title>
-        <author>Ra's al Ghul</författare>
+        <author>Ra's al Ghul</author>
     </book>
     <book id="152158">
         <title>Riddlarens Riddles</title>
@@ -92,6 +93,106 @@ Tänk dig att du vill lagra information om ditt favoritbibliotek och de böcker 
     </book>
 </library>
 ```
+
+## Läsa XML i Java
+
+Java har en XML-läsare inbyggd (`javax.xml` och `org.w3c.dom`). Den läser hela filen till ett träd, ett `Document`, som du sedan går igenom. Låt oss läsa den här filen:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<people>
+    <person><name>Clark Kent</name><alias>Superman</alias><age>32</age></person>
+    <person><name>Bruce Wayne</name><alias>Batman</alias><age>35</age></person>
+</people>
+```
+
+```java
+DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+Document doc = builder.parse(new File("people.xml"));
+
+NodeList people = doc.getElementsByTagName("person");
+for (int i = 0; i < people.getLength(); i++) {
+    Element person = (Element) people.item(i);
+    String name = person.getElementsByTagName("name").item(0).getTextContent();
+    String alias = person.getElementsByTagName("alias").item(0).getTextContent();
+    String age = person.getElementsByTagName("age").item(0).getTextContent();
+    System.out.println(name + " " + alias + " " + age);
+}
+```
+
+Utskrift:
+
+```plaintext
+Clark Kent Superman 32
+Bruce Wayne Batman 35
+```
+
+Saknas en tagg ger `item(0)` `null`, och då kraschar `getTextContent()`. Kontrollera `getLength()` först om fälten är valfria.
+
+## Skriva XML i Java
+
+Samma träd, men åt andra hållet: bygg elementen, hänga ihop dem och låt en `Transformer` skriva filen.
+
+```java
+record Person(int id, String name, String alias, int age) {}
+
+List<Person> list = List.of(
+        new Person(1, "Clark Kent", "Superman", 35),
+        new Person(2, "Bruce Wayne", "Batman", 40),
+        new Person(3, "Barry Allen", "Flash", 25));
+
+Document out = builder.newDocument();
+Element root = out.createElement("people");
+out.appendChild(root);
+
+for (Person p : list) {
+    Element person = out.createElement("person");
+    person.setAttribute("id", String.valueOf(p.id()));
+    root.appendChild(person);
+    add(out, person, "name", p.name());
+    add(out, person, "alias", p.alias());
+    add(out, person, "age", String.valueOf(p.age()));
+}
+
+Transformer t = TransformerFactory.newInstance().newTransformer();
+t.setOutputProperty(OutputKeys.INDENT, "yes");
+t.transform(new DOMSource(out), new StreamResult(new File("people-out.xml")));
+```
+
+med hjälpmetoden
+
+```java
+static void add(Document doc, Element parent, String name, String text) {
+    Element e = doc.createElement(name);
+    e.setTextContent(text);
+    parent.appendChild(e);
+}
+```
+
+Filen blir:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<people>
+    <person id="1">
+        <name>Clark Kent</name>
+        <alias>Superman</alias>
+        <age>35</age>
+    </person>
+    <person id="2">
+        <name>Bruce Wayne</name>
+        <alias>Batman</alias>
+        <age>40</age>
+    </person>
+    <person id="3">
+        <name>Barry Allen</name>
+        <alias>Flash</alias>
+        <age>25</age>
+    </person>
+</people>
+```
+
+Importerna (`javax.xml.parsers.*`, `javax.xml.transform.*`, `org.w3c.dom.*`) och en `main` runt det gör exemplet körbart. Det är kört med JDK 21.
 
 ## XML-attack
 
@@ -124,11 +225,28 @@ För att skydda mot dessa och andra XML-baserade attacker, bör utvecklare:
 
 Kom ihåg att säkerheten för en applikation bör vara ett ständigt pågående arbete. Att vara medveten om sårbarheter och angreppsmetoder hjälper utvecklare att bygga mer robusta och säkra system. Och det är inte bara roligt att lära sig och skapa, utan också att skydda det du har skapat!
 
+
+Så här ser det ut i praktiken. Jag provade en XML-fil med en extern entitet som pekar på en lokal fil, `secret.txt`, med JDK 21 och standardinställningarna:
+
+```java
+// Standard: filens innehåll följer med in i dokumentet
+Document d = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+        .parse(new ByteArrayInputStream(evil.getBytes()));
+System.out.println("Standard: " + d.getDocumentElement().getTextContent());   // Standard: HEMLIGT
+```
+
+Filens innehåll läcker alltså. Stäng av DOCTYPE helt innan du läser XML som kommer utifrån:
+
+```java
+DocumentBuilderFactory safe = DocumentBuilderFactory.newInstance();
+safe.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+safe.newDocumentBuilder().parse(new ByteArrayInputStream(evil.getBytes()));
+// SAXParseException: DOCTYPE is disallowed when the feature "http://apache.org/xml/features/disallow-doctype-decl" set to true.
+```
+
 ## Slutsats
 
 Vad har vi lärt oss? XML är pratigt men tydligt, och både du och datorn kan läsa det. Glöm inte att XML som kommer utifrån är en främling: var artig, men lita inte på den. Vill du gräva vidare så titta på XSLT och XPath.
-
-## Termer
 
 ## Termer
 

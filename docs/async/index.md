@@ -1,5 +1,6 @@
 ---
 title: Asynkron
+description: "Trådar och samtidighet i Java: att göra flera saker på en gång."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 140

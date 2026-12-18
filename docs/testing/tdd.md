@@ -1,6 +1,7 @@
 ---
 title: TDD
 author: Marcus Ackre Medina
+description: "TDD vänder på ordningen: skriv testet innan du skriver koden. Det låter bakvänt, men det tvingar dig att tänka igenom vad metoden ska göra innan du skriver den."
 parent: Testa din kod
 nav_order: 10
 ---
@@ -102,6 +103,107 @@ Det känns bakvänt att testa något som inte finns, eller hur? Efter några var
 ## Slutsats
 
 Testdriven Utveckling (TDD) är en kraftfull metod för att säkerställa att våra program fungerar korrekt och är robusta. Genom att skriva testerna först får vi en tydlig bild av hur vår kod ska fungera och vilket beteende som förväntas. Detta hjälper oss att skriva enkel och lättläslig kod som är lätt att underhålla och utveckla vidare. Nä alltså helt ärligt. Du kommer att skriva mindre kod när du vet att du enbart ska skapa kod som uppfyller specifika kriterier. Detta är en av de största fördelarna med TDD.
+
+## Röd, grön, refaktorera
+
+```mermaid
+graph LR
+    A[Röd: skriv test] --> B[Grön: implementera]
+    B --> C[Refaktorera]
+    C --> A
+```
+
+**Röd**: skriv ett test som misslyckas. Det ska misslyckas, du har ju inte implementerat något än.
+
+**Grön**: skriv minsta möjliga kod som får testet att passera. Inga gissningar om framtida krav.
+
+**Refaktorera**: förbättra strukturen utan att ändra beteendet. Testerna skyddar dig.
+
+Nästa sida, [Röd Grön Blå](red-green-blue.md), tar samma varv med en blå fas där du städar.
+
+## Fler tester: bygg upp täckning
+
+Ett test räcker inte. Här är fler fall för `add`, och `@ParameterizedTest` låter dig köra samma test med olika indata utan att kopiera testkoden:
+
+```java
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class CalculatorTest {
+    @Test
+    void add_twoNegativeNumbers_returnsCorrectSum() {
+        assertEquals(-5, new Calculator().add(-2, -3));
+    }
+
+    @Test
+    void add_zeroAndPositive_returnsSameNumber() {
+        assertEquals(7, new Calculator().add(0, 7));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"2, 3, 5", "-1, 1, 0", "0, 0, 0"})
+    void add_differentCombinations(int a, int b, int expected) {
+        assertEquals(expected, new Calculator().add(a, b));
+    }
+}
+```
+
+## Struktur för ett test: Arrange, Act, Assert
+
+```java
+@Test
+void nameForTest() {
+    // Arrange: förbered allt som behövs
+    var sut = new MyClass();
+    int input = 5;
+
+    // Act: kör det som testas
+    int result = sut.myMethod(input);
+
+    // Assert: kontrollera att resultatet är korrekt
+    assertEquals(10, result);
+}
+```
+
+## Testnamn
+
+Namnge testerna så att de beskriver beteendet:
+
+```
+add_twoPositiveNumbers_returnsCorrectSum
+divide_byZero_throwsArithmeticException
+findById_unknownId_returnsEmpty
+```
+
+Mönstret är `metod_scenario_förväntatResultat`. Du ser vilket scenario som bröt utan att öppna koden. (`@DisplayName("...")` i JUnit 5 ger dig riktiga meningar i testrapporten om du hellre vill ha det.)
+
+## Varför TDD?
+
+- **Tvingar fram design**: är koden svår att testa är den troligen svår att använda också.
+- **Dokumentation som alltid stämmer**: testerna beskriver vad koden faktiskt gör, inte vad du trodde att den skulle göra.
+- **Regressionsskydd**: lägger du till ny funktionalitet ser du direkt om du bröt något gammalt.
+- **Refaktorering utan rädsla**: gröna tester betyder trygg förändring.
+
+## Komma igång med JUnit i Maven
+
+Lägg `junit-jupiter` med `<scope>test</scope>` i `pom.xml`, lägg testerna i `src/test/java` och kör:
+
+```bash
+mvn test
+```
+
+Hur pom-filen ser ut i sin helhet står i [TDD med Maven](index.md#tdd-med-maven).
+
+Ett rött test först känns bakvänt. Det är meningen: nu vet du att testet faktiskt kan säga nej.
+
+## Övningar
+
+1. 🟢 Implementera `isPrime(int n)` med TDD. Skriv testerna först för `1` (inte primtal), `2` (primtal), `4` (inte primtal) och `17` (primtal).
+2. 🟡 Bygg en miniräknare med TDD som stöder addition, subtraktion, multiplikation och division, inklusive division med noll.
+3. 🟡 Skriv tester för en metod som tar en `List<Integer>` och returnerar den med alla dubletter borttagna. Implementera sedan metoden.
 
 ## Vidare
 

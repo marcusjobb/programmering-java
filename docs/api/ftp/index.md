@@ -1,5 +1,6 @@
 ---
 title: FTP
+description: "Vad FTP är, hur protokollet fungerar och varför det fortfarande används."
 author: Marcus Ackre Medina
 parent: APIer
 nav_order: 100

@@ -59,7 +59,7 @@ Stopp och belägg! Har du provat själv först? Facit springer ingenstans.
 
 ## Facit
 
-<details><summary>Klicka här för att se facit</summary>
+<details><summary>Lösningsförslag</summary>
 
 ```java
 public static String[] reverseArray(String[] words) {

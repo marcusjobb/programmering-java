@@ -1,5 +1,6 @@
 ---
 title: SFTP-Filhantering i Java
+description: "SFTP från Java: samma sak som FTP, fast krypterat."
 grand_parent: APIer
 author: Marcus Ackre Medina
 parent: FTP

@@ -1,5 +1,6 @@
 ---
 title: Skillnaderna mellan SQL Server, SQLite och MySQL
+description: "Jämförelse av SQL Server, SQLite och MySQL: egenskaper och användningsområden."
 author: Marcus Ackre Medina
 parent: SQL
 nav_order: 30

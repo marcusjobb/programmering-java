@@ -1,5 +1,6 @@
 ---
 title: FTP filhantering
+description: "Grundläggande FTP-operationer: lista, skapa, läsa, radera och kopiera filer."
 grand_parent: APIer
 author: Marcus Ackre Medina
 parent: FTP

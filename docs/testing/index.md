@@ -1,6 +1,7 @@
 ---
 title: Testa din kod
 author: Marcus Ackre Medina
+description: "Kod som aldrig testas är kod du hoppas fungerar. Kod som testas är kod du vet fungerar. Enhetstester, TDD, testdubbletter, kodgranskning och tester i CI med JUnit."
 parent: Java
 nav_order: 115
 has_children: true
@@ -62,6 +63,7 @@ statisk kodanalys.
 - [Testa kod som pratar med internet](testing-http-clients.md): API-anrop utan internet.
 - [Karaktärstester](characterization-tests.md): skyddsnät runt kod som saknar tester.
 - [Testramverk och mock-bibliotek](test-frameworks.md): JUnit 5, TestNG, JUnit 4, AssertJ, Hamcrest och Mockito.
+- [Kodgranskning](code-review.md): hur du förbereder och genomför en pull request-granskning som faktiskt hittar problem.
 - [Integrationstester](integration-tests.md) och [mot en databas med SQLite i minnet](testing-with-sqlite.md).
 - [Testpyramiden](test-pyramid.md): hur många av vilken sorts test?
 - [Testtäckning](code-coverage.md) och [flaky tests](flaky-tests.md): vad siffran säger, och varför tester blinkar.

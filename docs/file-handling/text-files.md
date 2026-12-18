@@ -1,5 +1,6 @@
 ---
 title: Textfiler
+description: "Skapa, läsa, lägga till i, skriva över och radera textfiler i Java, med både FileWriter/Scanner och den korta vägen via Files."
 author: Marcus Ackre Medina
 parent: Filhantering
 nav_order: 10
@@ -162,11 +163,11 @@ try {
 
 ## Läs in en textfil från en URL
 
-För att läsa innehållet i en textfil från en URL, använder vi `URL` och `Scanner`. Här är ett exempel på hur man gör det:
+För att läsa innehållet i en textfil från en URL, använder vi `URL` (som vi får via `URI.create(...).toURL()`, eftersom konstruktorn `new URL(...)` är föråldrad) och `Scanner`. Här är ett exempel på hur man gör det:
 
 ```java
 try {
-    URL url = new URL("https://minwebbsida/text.txt");
+    URL url = URI.create("https://minwebbsida.se/text.txt").toURL();
     Scanner scanner = new Scanner(url.openStream());
     while (scanner.hasNextLine()) {
         String contents = scanner.nextLine();
@@ -180,13 +181,11 @@ try {
 
 ## Spara en textfil från en URL
 
-Om vi vill spara en textfil från en URL, använder vi `URL
-
-`, `InputStream` och `Files`. Här är hur vi kan göra det:
+Om vi vill spara en textfil från en URL, använder vi `URL`, `InputStream` och `Files`. Här är hur vi kan göra det:
 
 ```java
 try {
-    URL url = new URL("https://minwebbsida/text.txt");
+    URL url = URI.create("https://minwebbsida.se/text.txt").toURL();
     InputStream inputStream = url.openStream();
     Files.copy(inputStream, Paths.get("text.txt"), StandardCopyOption.REPLACE_EXISTING);
     System.out.println("Textfilen har sparats.");
@@ -196,6 +195,27 @@ try {
 ```
 
 La du märke till skillnaden mellan att lägga till och att skriva över? Det är ett enda `true`. Glöm det och meddelandet är borta.
+
+## Den korta vägen: Files
+
+Klasserna ovan fungerar fortfarande, men sedan Java 11 finns en kortare väg i `java.nio.file.Files`. Den motsvarar `File.WriteAllText` och `File.ReadAllText` i andra språk, och du slipper stänga något själv:
+
+```java
+Path file = Path.of("Message.txt");
+Files.writeString(file, "God morgon Mr Bond! Jag har ett meddelande till dig.");
+System.out.println(Files.readString(file));
+
+List<String> names = List.of("Picard", "Janeway", "Kirk", "Sisko", "Archer");
+Files.write(Path.of("names.txt"), names);                      // en rad per element
+List<String> back = Files.readAllLines(Path.of("names.txt"));  // [Picard, Janeway, Kirk, Sisko, Archer]
+
+// lägg till sist i stället för att skriva över
+Files.writeString(file, System.lineSeparator() + "Uppdraget är enkelt.", StandardOpenOption.APPEND);
+
+Files.deleteIfExists(file);   // true om filen fanns
+```
+
+Saknas filen kastar `Files.readString` ett `NoSuchFileException` (en `IOException`), som du fångar på samma sätt som `FileNotFoundException` ovan. Exemplet är kört med JDK 21.
 
 ## Lista på termer i artikeln
 

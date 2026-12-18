@@ -1,5 +1,6 @@
 ---
 title: Filhantering
+description: "Filhantering i Java: mappar och sökvägar, textfiler, CSV, JSON, XML, binära filer, komprimering och Edifact."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 90
@@ -10,6 +11,18 @@ has_children: true
 Välkommen till det spännande äventyret där vi ska utforska filhantering i Java! I den avlägsna galaxen Star Wars, där kraften flödar och äventyr väntar, kommer vi att lära oss hur man skapar och hanterar filer som riktiga jedimästare!
 
 Har du aldrig sparat något till en fil förut? Ingen fara, vi börjar med en enda liten klass och bygger vidare på den.
+
+## Sidor i kapitlet
+
+Allt på den här sidan finns också som egna, fördjupade sidor:
+
+- [File-klassen](file-class.md): skapa, skriva, läsa och ta bort filer
+- [Path-klassen](path-class.md): bygga sökvägar som fungerar överallt
+- [Katalogoperationer](directory-class.md) och [Mappar](folders.md): lista, skapa och ta bort mappar
+- [Filinformation](file-info.md): storlek, datum och annan metadata
+- [Textfiler](text-files.md), [Binära filer](binary.md), [CSV](csv.md), [JSON](json.md), [XML](xml.md)
+- [Komprimering](compression.md) och [ICS-filer](ics.md)
+- [Edifact grundform](edifact-default.md) och [Edifact med XML](edifact-xml.md): affärsmeddelanden som text och som XML
 
 ## Skapa en klass
 

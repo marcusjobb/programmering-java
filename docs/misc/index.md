@@ -1,5 +1,6 @@
 ---
 title: Övrigt
+description: "Övrigt i Java: ämnen som inte passar något annat kapitel."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 980
