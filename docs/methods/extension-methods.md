@@ -1,13 +1,13 @@
 ---
 title: Utöka typer du inte äger
 author: Marcus Ackre Medina
-description: "Java har inga extension-metoder som C#. Här ser du alternativen: hjälpklasser med statiska metoder, default- och statiska metoder i interface, och inpackning."
+description: "Java har inga extension-metoder som C#. Här ser du alternativen: hjälpklasser med statiska metoder, default- och statiska metoder i interface, inpackning och Lombok."
 parent: Metoder
 nav_order: 90
 ---
 # Utöka typer du inte äger
 
-I C# kan du lägga till metoder på en befintlig typ med extension-metoder, så att `"anna@x.se".IsEmail()` ser ut som en metod på `string`. **Java har ingen sådan funktion.** Du kan inte lägga till en metod i `String`, och `String` är dessutom `final`, så du kan inte ens ärva från den. Det finns tre vanliga sätt att lösa samma problem.
+I C# kan du lägga till metoder på en befintlig typ med extension-metoder, så att `"anna@x.se".IsEmail()` ser ut som en metod på `string`. **Java har ingen sådan funktion.** Du kan inte lägga till en metod i `String`, och `String` är dessutom `final`, så du kan inte ens ärva från den. Det finns tre vanliga sätt att lösa samma problem, och ett fjärde för dig som använder Lombok.
 
 ## När du läst detta ska du kunna
 
@@ -101,6 +101,45 @@ true
 
 Dessutom blir `Email` en egen typ, så kompilatorn hindrar dig från att skicka en vanlig textsträng där en adress krävs.
 
+## 4. Lombok `@ExtensionMethod` (experimentellt)
+
+Vill du ha *exakt* C#-känslan finns det en genväg: biblioteket Lombok har anteckningen `@ExtensionMethod`. Du skriver en vanlig hjälpklass med statiska metoder, och Lombok låter kompilatorn skriva om `text.isEmail()` till `StringExtensions.isEmail(text)`.
+
+```java
+public class StringExtensions {
+    public static boolean isEmail(String text) {
+        return text != null && text.contains("@") && text.contains(".");
+    }
+}
+```
+
+```java
+import lombok.experimental.ExtensionMethod;
+
+@ExtensionMethod(StringExtensions.class)
+public class Program {
+    public static void main(String[] args) {
+        System.out.println("anna@example.se".isEmail());
+        System.out.println("hej".isEmail());
+    }
+}
+```
+
+```text
+true
+false
+```
+
+Det är samma idé som i C#: den första parametern blir "this". Skillnaden är var det gäller. I C# räcker det med ett `using`, och metoden finns överallt. Här gäller den bara i den klass som har anteckningen.
+
+Tänk på tre saker innan du använder den:
+
+- **Den är märkt experimentell** och Lombok skriver själva att den ligger på "hold". Den ska inte tas bort, men den kommer inte att bli en fast del av biblioteket.
+- **Verktygen hänger inte alltid med.** Lombok skriver att den påverkar Eclipse en del och att autokomplettering inte fungerar i NetBeans. Kolla att din IDE och ditt bygge klarar det innan du bygger kod på den. Jag har bara provkört kompilering med Maven och JDK 21.
+- **Alla som läser koden måste känna till trucket.** `text.isEmail()` finns inte i `String`, och det syns inte i klassen om man inte ser anteckningen. På ett jobb med många utvecklare brukar en vanlig hjälpklass vara det som alla förstår direkt.
+
+Det finns fler bibliotek som gör liknande saker (till exempel Manifold). Dem har jag inte kontrollerat här.
+
 ## Vilket när?
 
 | Situation | Välj |
@@ -108,12 +147,13 @@ Dessutom blir `Email` en egen typ, så kompilatorn hindrar dig från att skicka 
 | Fristående hjälpmetod på typer du inte äger | Hjälpklass med `static` |
 | Gemensamt beteende för alla som implementerar *ditt* interface | `default`-metod |
 | Värdet har egna regler och borde vara en egen typ | Inpackning (record) |
+| Du vill ha C#-känslan och teamet accepterar Lombok | `@ExtensionMethod` (experimentell) |
 
 C# har även extension-properties och extension-indexerare. De saknar motsvarighet i Java, så de har ingen egen sida här.
 
 ## TL;DR
 
-Java kan inte lägga till metoder i en befintlig klass. Använd en hjälpklass med statiska metoder, `default`/`static`-metoder i dina egna interface, eller packa in typen i en egen.
+Java kan inte lägga till metoder i en befintlig klass. Använd en hjälpklass med statiska metoder, `default`/`static`-metoder i dina egna interface, eller packa in typen i en egen. Vill du ha C#-känslan finns Lombok `@ExtensionMethod`, men den är experimentell.
 
 ## Övning
 
