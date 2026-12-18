@@ -128,7 +128,7 @@ COMMIT;                 -- ja, spara
 -- ROLLBACK;            -- nej, ångra allt sedan BEGIN
 ```
 
-Inuti en transaktion kan du titta på resultatet innan något sparas på riktigt.
+Inuti en transaktion kan du titta på resultatet innan något sparas på riktigt. Mer om det i [Transaktioner](../transactions.md).
 
 ## UPDATE med en subquery
 

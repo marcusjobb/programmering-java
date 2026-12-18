@@ -1,5 +1,6 @@
 ---
 title: Rekursiva loopar
+description: "Rekursion låter en metod anropa sig själv för att lösa ett problem i mindre bitar, som när vi räknar ut Fibonacci-tal."
 author: Marcus Ackre Medina
 parent: Loopar
 nav_order: 70

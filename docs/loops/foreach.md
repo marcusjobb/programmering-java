@@ -1,5 +1,6 @@
 ---
 title: Foreach-loop
+description: "Foreach-loopen går igenom en samling element utan att du behöver räkna index."
 author: Marcus Ackre Medina
 parent: Loopar
 nav_order: 50

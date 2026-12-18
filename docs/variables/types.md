@@ -1,5 +1,6 @@
 ---
 title: Typer
+description: "Java har primitiva typer som lagrar värden direkt och referenstyper som pekar på objekt i minnet."
 author: Marcus Ackre Medina
 parent: Variabler
 nav_order: 30

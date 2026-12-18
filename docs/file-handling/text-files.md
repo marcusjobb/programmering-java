@@ -196,6 +196,37 @@ try {
 
 La du märke till skillnaden mellan att lägga till och att skriva över? Det är ett enda `true`. Glöm det och meddelandet är borta.
 
+## Läsa rad för rad med BufferedReader
+
+`Scanner` är bekväm, men `BufferedReader` är det klassiska sättet att läsa en fil rad för rad, och du ser det överallt i äldre kod. `readLine()` ger `null` när filen är slut. Med `try`-med-resurser stängs filen åt dig, även om något går fel:
+
+```java
+import java.io.*;
+
+public class ReadLine {
+    public static void main(String[] args) {
+        try (BufferedReader br = new BufferedReader(new FileReader("filnamn.txt"))) {
+            String row = br.readLine();
+            while (row != null) {
+                System.out.println(row);
+                row = br.readLine();
+            }
+        } catch (IOException e) {
+            System.out.println("Fel! Filen finns inte eller kan inte läsas.");
+        }
+    }
+}
+```
+
+Med en fil som innehåller raderna `Första raden` och `Andra raden` skrivs det ut:
+
+```text
+Första raden
+Andra raden
+```
+
+Glöm aldrig att filen måste stängas. Det är därför vi använder `try (...)` här i stället för att anropa `close()` för hand: stängningen sker även när ett undantag kastas mitt i läsningen.
+
 ## Den korta vägen: Files
 
 Klasserna ovan fungerar fortfarande, men sedan Java 11 finns en kortare väg i `java.nio.file.Files`. Den motsvarar `File.WriteAllText` och `File.ReadAllText` i andra språk, och du slipper stänga något själv:

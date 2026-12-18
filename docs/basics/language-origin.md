@@ -1,5 +1,6 @@
 ---
 title: Java - Ett Kraftfullt Programmeringsspråk.
+description: "Java kan låta gammalt och mögligt, men språket används fortfarande överallt, och här ser du varför."
 author: Marcus Ackre Medina
 parent: Grunder
 nav_order: 30

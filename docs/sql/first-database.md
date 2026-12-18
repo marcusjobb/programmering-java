@@ -14,7 +14,7 @@ Vår allra första databas: en fil, en tabell, några rader och de första fråg
 Vi ska skapa en databas för hjältar.
 
 Vi börjar enkelt...
-men först behöver du installera [DB Browser for SQLite](https://sqlitebrowser.org/).
+men först behöver du installera [DB Browser for SQLite](sqlite-browser.md).
 
 
 ## 1. Skapa databasen

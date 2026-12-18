@@ -99,6 +99,36 @@ public class SuperHeroAsync {
 
 Denna kod gör ett asynkront HTTP GET-anrop till "https://www.example.com" med hjälp av din egen magiska superkraft `getAsync`. Resultatet skrivs ut på konsolen när det är klart. Nu är du redo att använda dina asynkrona superkrafter för att göra applikationen snabbare och smidigare!
 
+Notera att `result.get()` i `main` väntar tills svaret är klart. Det är okej i ett litet exempel, men i riktig kod vill du kedja vidare med `thenApply` och `thenAccept` i stället för att blockera. Se [Threading och ExecutorService](threading.md) för mer om `CompletableFuture`.
+
+## Det moderna sättet: HttpClient
+
+Sedan Java 11 finns `java.net.http.HttpClient`, som är asynkron från början och slipper `URLConnection`:
+
+```java
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.util.concurrent.CompletableFuture;
+
+public class AsyncHttp {
+    public static void main(String[] args) {
+        HttpClient client = HttpClient.newHttpClient();
+        HttpRequest request = HttpRequest.newBuilder(URI.create("https://www.example.com")).build();
+
+        CompletableFuture<String> text = client
+                .sendAsync(request, HttpResponse.BodyHandlers.ofString())
+                .thenApply(HttpResponse::body);
+
+        System.out.println("Anropet är skickat, main kan göra annat under tiden...");
+        System.out.println(text.join().trim());
+    }
+}
+```
+
+`sendAsync` returnerar direkt med en `CompletableFuture`, och `thenApply` beskriver vad som ska hända när svaret kommer. `join()` väntar in resultatet i slutet. Det är samma tanke som `await` i andra språk: starta jobbet, gör något annat, hämta svaret när du behöver det. Exemplet är kört med JDK 21, mot en lokal webbserver.
+
 ## Slutsats
 
 Vad har vi lärt oss? Låt inte huvudtråden stå och vänta på spårvagnen. Och glöm inte: fler trådar betyder också fler ställen där det kan bli tokigt.

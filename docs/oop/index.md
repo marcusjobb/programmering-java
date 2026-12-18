@@ -1,5 +1,6 @@
 ---
 title: Objektorienterad programmering (OOP)
+description: "Kod organiserad som objekt med data och beteende, i stället för lösa variabler och metoder som råkar hänga ihop."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 80
@@ -7,136 +8,49 @@ has_children: true
 ---
 # Objektorienterad programmering (OOP)
 
-Skapa hierarkier av klasser!
+Ett program utan struktur är en hög lösa variabler och metoder som *råkar* höra ihop, bara därför att de ligger nära varandra i filen. Objektorienterad programmering ger dig ett annat sätt att organisera det: bunta ihop data och de metoder som hör till den datan i en enda enhet, en klass, och låt klassen själv bestämma vad som får hända med sitt innehåll.
 
-I det här avsnittet kommer vi att utforska en av de mest fantastiska koncepten inom objektorienterad programmering (OOP) - arv! Med arv kan vi bygga hierarkier av klasser och låta klasser ärva egenskaper och beteenden från sina överordnade klasser. Vi kommer att utforska fördelar, begränsningar och olika användningsområden av arv, och för att göra det extra roligt, kommer vi att använda exempel med en berättelse om hjältar och skurkar!
+Det löser ett konkret problem, inte ett abstrakt ett. [Klasser och objekt](classes.md) bygger ett `BankAccount` steg för steg för att visa exakt varför: utan struktur blandas kontonas data ihop så snart du har fler än ett par konton. Med en klass äger varje konto sin egen data och vet själv hur den får ändras.
 
-## När du har läst detta kommer du att kunna
+## Grunderna: bygg din första klass
 
-- Förstå och förklara vad arv är och dess betydelse inom programmering.
-- Diskutera fördelar och begränsningar med arv och känna dig självsäker i hur du använder det.
-- Identifiera olika användningsområden där arv kan användas för att skapa fantastiska program.
-- Bli inspirerad att skapa dina egna hierarkier av klasser och ta ditt programmerande till nya höjder!
+- [Klasskomposition](class-composition.md): en klass byggd av andra klassers objekt, innan vi går in på arv
+- [Struct](struct.md): Java har ingen, men här ser du vad som gäller i stället
+- [Konstruktorer](constructors.md) och [Konstruktoröverlagring](constructor-overloading.md): hur ett objekt startar i ett giltigt tillstånd
+- [Properties och getters/setters](properties.md): kontrollerade fönster in till ett objekts data
+- [Klasser och objekt](classes.md): allt ovan satt ihop i ett komplett exempel
+- [Åtkomstmoderator](access-modifiers/index.md): `public`, `protected`, package-private och `private`
 
-## Låt oss börja med en berättelse!
+## Skydda och visa data
 
-Välkommen till den spännande världen av hjältar och skurkar! I vår berättelse finns det en mängd olika karaktärer, från modiga hjältar till ondskefulla skurkar. Vi ska använda arv för att skapa hierarkier av klasser och ge liv åt dessa karaktärer i vårt Java-program!
+- [Inkapsling](encapsulation.md): varför data är privat och beteende är publikt
+- [toString, equals och hashCode](to-string.md): hur ett objekt beskriver sig själv som text och jämförs med andra
 
-## Fördelar med arv - Superkrafter för din kod!
+## Bygga vidare på klasser
 
-Arv ger oss fantastiska fördelar som kan förvandla vår kod till superhjältar:
+- [Arv](inheritance.md): återanvänd kod genom en basklass, utan att kopiera den (med en berättelse om hjältar och skurkar)
+- [Komposition över arv](composition-over-inheritance.md): när "har en" är ett bättre val än "är en"
+- [Polymorfism](polymorphism/index.md), [Interfaces](polymorphism/interfaces/index.md), [Abstrakta klasser](polymorphism/abstract-classes/index.md): olika objekt, samma gränssnitt
+- [Delegater](delegates/index.md) och [Händelser](events/index.md): metoder som data, via funktionella gränssnitt och lambdor
+- [Sealed](sealed.md) och [Slutna hierarkier](closed-hierarchies.md): stänga en klasshierarki medvetet
+- [Static](static-classes-and-methods.md): när något tillhör typen, inte ett objekt
 
-- **Kodåteranvändning**: Med arv kan vi återanvända kod från överordnade klasser i de nedärvande klasserna. På det sättet slipper vi skriva samma kod om och om igen, och vår kod blir kortare och lättare att förstå.
+## Data, värden och när du väljer vad
 
-- **Modulär design**: Arv gör att vi kan organisera vår kod i små, självständiga moduler. Varje klass representerar en specifik karaktär eller entitet, vilket gör koden mer lättläslig och enklare att underhålla.
+- [Record i Java](../data-structures/records.md): värdelikhet och oföränderlighet, gratis
+- [Class, record eller enum: vilken?](records-structs-classes.md): beslutstabellen som samlar dem
+- [POJO och DTO](poco-dto.md): enkla dataklasser i praktiken
+- [Union-typer](union-types.md): sealed interfaces och records som ger samma sak som en union
 
-- **Kodens struktur**: Genom att använda arv skapar vi en tydlig struktur i vår kod. Överordnade klasser innehåller generell funktionalitet, medan nedärvande klasser lägger till unika egenskaper och beteenden. Det blir som att bygga en legobyggnad med olika delar som passar perfekt tillsammans!
+## Under huven
 
-- **Utbytbarhet**: Arv gör att vi kan behandla objekt av en nedärvande klass som objekt av en överordnad klass. Det ger oss flexibilitet och gör det enkelt att byta ut objekt utan att förstöra vår kodstruktur.
+- [Garbage Collector](garbage-collector.md): hur JVM:en faktiskt frigör minne
+- [Finalizer, AutoCloseable och Cleaner](destructor.md): Java har ingen destruktor, så här städar du resurser
+- [Annotations och Reflection](attributes-reflection.md): mekaniken bakom `@Override`, JUnit och ramverken
+- [OOP, en kort historik](history.md): Simula, Smalltalk, C++, Java, vägen hit
 
-Så glöm inte, med arv får din kod superkrafter!
+## Testa dig själv
 
-## Begränsningar - Utmaningar att övervinna!
+- [Testa dig själv](test-yourself.md): kontrollera att det satt sig innan du går vidare
 
-Som alla superhjältar har arv sina begränsningar och utmaningar som vi måste bemästra:
-
-- **Brist på flexibilitet**: Om hierarkin av klasser inte är ordentligt planerad kan det vara svårt att lägga till ny funktionalitet utan att påverka befintlig kod. Men oroa dig inte, med övning och erfarenhet blir du en mästare på att skapa smidiga och flexibla hierarkier av klasser!
-
-- **Kodkomplexitet**: Om hierarkin blir för djup och komplex kan det göra vår kod svår att förstå. Men du är en fena på att organisera och förenkla din kod, så detta kommer inte vara ett problem för dig!
-
-## Användningsområden - Skapa magi i dina program!
-
-Arv kan användas i en rad olika scenarier för att göra dina program ännu mer fantastiska:
-
-- **Spelutveckling**: I spelvärlden kan arv användas för att skapa hierarkier av spelkaraktärer och fiender. Hjältar kan ärva egenskaper från en överordnad "Karaktär" klass, medan skurkar specialiserar sina superkrafter!
-
-- **Grafiska användargränssnitt**: I användargränssnittsramverk används arv för att skapa hierarkier av användarkomponenter. En överordnad "Komponent" klass kan innehålla grundläggande beteenden, medan nedärvande klasser som "Knapp" och "Textfält" specialiserar funktionalitet för olika gränssnittselement.
-
-- **Databashantering**: Inom databashanterare kan arv användas för att skapa hierarkier av databasobjekt. En överordnad "Databasentitet" klass kan innehålla gemensamma egenskaper och beteenden, medan nedärvande klasser specialiserar sig för olika tabeller eller entiteter.
-
-Så, med arv kan du skapa magiska världar i dina program!
-
-## Exempelkod - Superhjältar och skurkar i Java!
-
-Nu är det dags att ge liv åt våra hjältar och skurkar i Java-kod! Låt oss skapa en överordnad "Karaktär" klass som innehåller deras gemensamma egenskaper:
-
-```java
-public class Character {
-    private String name;
-    private int health;
-
-    public Character(String name, int health) {
-        this.name = name;
-        this.health = health;
-    }
-
-    public void attack(Character opponent) {
-        // Implementera attacklogik här
-    }
-
-    public void defend() {
-        // Implementera försvarlogik här
-    }
-}
-```
-
-Nu kan vi skapa nedärvande klasser för våra hjältar och skurkar:
-
-```java
-public class Hero extends Character {
-    private int heroLevel;
-
-    public Hero(String name, int health, int heroLevel) {
-        super(name, health);
-        this.heroLevel = heroLevel;
-    }
-
-    public void useSuperpower() {
-        // Implementera
-
- superpowerLogic here
-    }
-}
-
-public class Villain extends Character {
-    private int villainLevel;
-
-    public Villain(String name, int health, int villainLevel) {
-        super(name, health);
-        this.villainLevel = villainLevel;
-    }
-
-    public void användOndskefullPlan() {
-        // Implementera ondskefull plan-logik här
-    }
-}
-```
-
-Som du ser har vi skapat klasserna `Hero` och `Villain`, och båda ärver egenskaper och beteenden från den överordnade klassen `Character`. Hjältarna har en extra egenskap `heroLevel` och en unik metod `useSuperpower`, medan skurkarna har en extra egenskap `villainLevel` och en unik metod `användOndskefullPlan`.
-
-Nu kan vi skapa våra hjältar och skurkar och låta dem utföra sina fantastiska bedrifter:
-
-```java
-public class Main {
-    public static void main(String[] args) {
-        Hero hero = new Hero("Superman", 100, 5);
-        Villain villain = new Villain("Joker", 80, 7);
-
-        hero.attack(villain); // Hjälten attackerar skurken!
-        villain.defend(); // Skurken försvarar sig!
-
-        hero.useSuperpower(); // Hjälten använder sin superkraft!
-        villain.användOndskefullPlan(); // Skurken smider sin ondskefulla plan!
-    }
-}
-```
-
-Tänk på att arv betyder *är en*. En Batman är en hjälte. En Batmobil är inte en Batman, hur gärna den än vill.
-
-## Summan av kardemumman
-
-Du har nu upptäckt det fantastiska konceptet arv inom objektorienterad programmering! Arv ger oss superkrafter i form av kodåteranvändning, modulär design och flexibilitet. Vi har utforskat hur arv kan användas för att skapa hierarkier av klasser i olika användningsområden som spelutveckling, grafiska användargränssnitt och databashantering.
-
-Du har också sett hur vi kan skapa hierarkier av klasser genom exempelkoden med hjältar och skurkar i Java.
-
-Nu är det din tur att bli en mästare på arv och använda det för att skapa fantastiska program! Ge dig själv en high five och kom ihåg, det finns inga gränser för vad du kan åstadkomma med arv i din kod! Fortsätt utforska, lära och skapa magi! Lycka till på ditt programmeringsäventyr!
+Vi börjar lätt med en klass. Resten bygger vi ovanpå, en sak i taget.

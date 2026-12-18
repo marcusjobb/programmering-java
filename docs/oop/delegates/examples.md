@@ -1,5 +1,6 @@
 ---
 title: Exempel
+description: "Ett komplett exempel på delegater i Java: en räknare som får veta vad den ska räkna först när den körs."
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
 parent: Delegater
@@ -123,6 +124,19 @@ Skillnaden mellan 10 och 4 är 6
 ```
 
 `BiConsumer` finns i `java.util.function`. Det är Javas motsvarighet till `Action<int, int>` i C#.
+
+## Testa dig själv
+
+1. Vad händer om du skickar en metod med signaturen `int addInt(int a, int b)` som metodreferens till en `Calculation`? Och om du i stället skriver lambdan `(a, b) -> a + b`?
+2. Vad skriver `bada.accept(10, 4)` ut om du skriver `calculator::subtract` först och `andThen(calculator::add)` efteråt?
+
+<details>
+<summary>Lösningsförslag</summary>
+
+1. Metodreferensen går bra: Java kastar bort returvärdet när gränssnittets metod är `void`. Lambdan `(a, b) -> a + b` går däremot inte (`lambda body is not compatible with a void functional interface`), eftersom `a + b` inte är en sats. I C# kompilerar ingen av dem, delegaten kräver rätt returtyp.
+2. Skillnaden först, summan sedan: `Skillnaden mellan 10 och 4 är 6` och därefter `Summan av 10 och 4 är 14`. Ordningen är den som metoderna kopplades ihop i.
+
+</details>
 
 ## Andra Användningsområden för Delegater
 

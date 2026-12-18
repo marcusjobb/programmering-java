@@ -1,5 +1,6 @@
 ---
 title: Plugins
+description: "Ett pluginsystem låter dig lägga till nya funktioner i en applikation utan att bygga om den. Här bygger du ett med interfaces och ServiceLoader."
 grand_parent: Polymorfism
 author: Marcus Ackre Medina
 parent: Interfaces
@@ -239,7 +240,7 @@ Observera att sökvägen till skrivbordet anpassas baserat på användarens oper
 Om allt går som planerat, kommer en textfil med namnet "java_was_here.txt" att skapas på användarens skrivbord och innehålla texten "Java was here". Om det uppstår något fel, kommer ett felmeddelande att skrivas ut.
 ### Steg 3: Ladda och Köra Plugins
 
-Det sista steget är att ladda och köra våra plugins i vår applikation. Vi kan dynamiskt ladda klasserna och skapa instanser av dem med hjälp av Java Reflection API.
+Det sista steget är att ladda och köra våra plugins i vår applikation. Här lägger vi till dem för hand med `new`. Hur du hittar dem dynamiskt vid körning visas i nästa nivå, Level 3.
 
 ```java
 import java.util.ArrayList;
@@ -273,9 +274,95 @@ public class Application {
 }
 ```
 
-I det här exemplet har vi skapat en `Application`-klass som innehåller en lista av `Plugin`-instanser. Vi använder `loadPlugins()`-metoden för att ladda alla plugins vi vill använda. Sedan kör vi våra plugins med `runPlugins()`-metoden och ser File Explorer, Chrome
+I det här exemplet har vi skapat en `Application`-klass som innehåller en lista av `Plugin`-instanser. Vi använder `loadPlugins()`-metoden för att ladda alla plugins vi vill använda. Sedan kör vi våra plugins med `runPlugins()`-metoden och ser File Explorer, Chrome och Text File Generator arbeta tillsammans i vår applikation!
 
-och Text File Generator arbeta tillsammans i vår applikation!
+## Level 3: Plugins som hittas vid körning med ServiceLoader
+
+I exemplet ovan lägger `loadPlugins()` till varje plugin för hand med `new`. Vill du lägga till ett plugin måste du ändra och bygga om programmet, och då är det inte ett riktigt pluginsystem. Java har en inbyggd mekanism för det riktiga: `java.util.ServiceLoader`. Den letar upp alla klasser som *anmält sig* som implementationer av ett interface, utan att programmet känner till dem i förväg. (Det är C#-bokens `Assembly.LoadFile` plus reflection, fast färdigt.)
+
+Vi behöver tre delar: ett interface som delas av alla, programmet och själva pluginen.
+
+**1. Interfacet** (i ett eget projekt eller en egen jar):
+
+```java
+package pluginapi;
+
+public interface Plugin {
+    String name();
+    void execute();
+}
+```
+
+**2. Programmet** laddar alla plugins som finns på klassökvägen:
+
+```java
+package pluginapp;
+
+import java.util.ServiceLoader;
+import pluginapi.Plugin;
+
+public class Main {
+    public static void main(String[] args) {
+        // ServiceLoader letar upp alla implementationer som anmälts i META-INF/services
+        for (Plugin plugin : ServiceLoader.load(Plugin.class)) {
+            System.out.println(plugin.name());
+            plugin.execute();
+        }
+    }
+}
+```
+
+**3. Ett plugin** är en klass som implementerar interfacet, i en egen jar:
+
+```java
+package pl;
+
+import pluginapi.Plugin;
+
+public class HelloPlugin implements Plugin {
+    @Override public String name() { return "Hälsning"; }
+    @Override public void execute() { System.out.println("Hej från ett plugin!"); }
+}
+```
+
+För att `ServiceLoader` ska hitta den måste pluginens jar innehålla en textfil `META-INF/services/pluginapi.Plugin` med en rad: klassens fullständiga namn.
+
+```text
+pl.HelloPlugin
+```
+
+Bygg delarna och packa pluginen i en jar (källfilerna ligger i `src/pluginapi/`, `src/pluginapp/` och `src/pl/`):
+
+```text
+javac -d api_out src/pluginapi/Plugin.java
+javac -cp api_out -d app_out src/pluginapp/Main.java
+javac -cp api_out -d hello_out src/pl/HelloPlugin.java
+mkdir -p hello_out/META-INF/services
+echo "pl.HelloPlugin" > hello_out/META-INF/services/pluginapi.Plugin
+jar cf hello.jar -C hello_out .
+```
+
+Kör sedan programmet först utan några plugins på klassökvägen, sedan med jar-filen:
+
+```text
+$ java -cp api_out:app_out pluginapp.Main
+
+$ java -cp api_out:app_out:hello.jar pluginapp.Main
+Hälsning
+Hej från ett plugin!
+```
+
+Första körningen skriver ingenting, för ingen plugin hittades. Andra körningen hittar `HelloPlugin` bara för att jar-filen finns med. Lägg till en jar till, till exempel med en `ByePlugin` på samma sätt, så skriver programmet ut båda, utan att en rad i `Main` ändrats:
+
+```text
+$ java -cp api_out:app_out:hello.jar:bye.jar pluginapp.Main
+Hälsning
+Hej från ett plugin!
+Avsked
+Vi ses på nästa plugin!
+```
+
+(På Windows skiljer du klassökvägens delar med `;` i stället för `:`.) Det är det här som gör att programmet kan lära sig nya trick utan att du öppnar det och skriver om. (Använder du Javas modulsystem anmäler du pluginen med `provides ... with ...` i `module-info.java` i stället för en fil i `META-INF/services`, ej kontrollerat här.)
 
 ## Användningsområden för Pluginsystem
 

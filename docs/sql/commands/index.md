@@ -50,7 +50,7 @@ Och när du vill knyta ihop SQL med Java:
 | 🔑 | **DCL**, Data Control Language | *Vem får göra vad?* | `GRANT`, `REVOKE` |
 | 🛟 | **TCL**, Transaction Control Language | *Spara eller ångra?* | `BEGIN`, `COMMIT`, `ROLLBACK` |
 
-Sidorna här handlar om **DQL** och **DML**, alltså det du som utvecklare skriver mest.
+Sidorna här handlar om **DQL** och **DML**, alltså det du som utvecklare skriver mest. Om TCL kan du läsa mer i [Transaktioner](../transactions.md).
 
 ## I vilken ordning kör databasen frågan?
 

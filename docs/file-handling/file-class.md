@@ -45,12 +45,13 @@ Vi har förberett en tabell som visar några av de vanligaste metoderna och dera
 | `FileReader`          | Öppnar en befintlig textfil för läsning.                                                    |
 | `FileWriter`          | Öppnar en fil för skrivning.                                                                |
 | `Files.readAllBytes`  | Läser innehållet i en binär fil som en byte-array.                                          |
-| `Files.readAllLines`  | Läser innehållet i en textfil och returnerar det som en array av strängar.                  |
-| `Files.readAllText`   | Läser innehållet i en textfil och returnerar det som en sträng.                             |
-| `Files.lines`         | Läser innehållet i en textfil och returnerar det som en uppräkningsbar sekvens av strängar. |
-| `Files.writeAllBytes` | Skriver en byte-array till en fil.                                                          |
-| `Files.writeAllLines` | Skriver en array av strängar till en textfil, en sträng per rad.                            |
-| `Files.writeAllText`  | Skriver en sträng till en textfil.                                                          |
+| `Files.readAllLines`  | Läser innehållet i en textfil och returnerar det som en `List<String>`.                     |
+| `Files.readString`    | Läser innehållet i en textfil och returnerar det som en sträng.                             |
+| `Files.lines`         | Läser innehållet i en textfil rad för rad som en `Stream<String>`.                          |
+| `Files.write`         | Skriver en byte-array, eller en lista av rader, till en fil.                                |
+| `Files.copy`          | Kopierar en fil till en ny plats.                                                           |
+| `Files.writeString`   | Skriver en sträng till en textfil (med `StandardOpenOption.APPEND` lägger den till sist).   |
+| `Files.move`          | Flyttar eller döper om en fil.                                                              |
 
 Med dessa metoder kan du utföra en mängd olika filrelaterade operationer för att hantera dina Java-program.
 
@@ -140,6 +141,37 @@ public class FileExample {
 ```
 
 I detta exempel använder vi metoden `Files.delete` för att ta bort filen "C:\\Temp\\example.txt" från filsystemet. Om allt går som det ska, skriver vi ut ett meddelande som bekräftar att filen har tagits bort.
+
+### Exempel 4: Kopiera, flytta och lägga till
+
+Det här är de tre saker du gör mest efter att filen finns. Alla tre ligger i `Files`, och de kastar `IOException` när något går fel:
+
+```java
+import java.io.IOException;
+import java.nio.file.*;
+
+public class Fc {
+    public static void main(String[] args) throws IOException {
+        Path a = Path.of("a.txt");
+        Files.writeString(a, "Hej");
+        Files.writeString(a, " igen", StandardOpenOption.APPEND);   // lägg till sist
+        Files.copy(a, Path.of("b.txt"), StandardCopyOption.REPLACE_EXISTING);
+        Files.move(Path.of("b.txt"), Path.of("c.txt"), StandardCopyOption.REPLACE_EXISTING);
+
+        System.out.println(Files.readString(Path.of("c.txt")));
+        System.out.println(Files.exists(Path.of("b.txt")));
+    }
+}
+```
+
+Utskrift:
+
+```text
+Hej igen
+false
+```
+
+`b.txt` finns inte längre, eftersom `move` flyttade den till `c.txt`. Utan `REPLACE_EXISTING` kastar både `copy` och `move` ett `FileAlreadyExistsException` om målet redan finns. Samma gäller `Files.createFile` i exemplen ovan: skapar du en fil som redan finns blir det undantag, så ta bort filen först eller kontrollera med `Files.exists`.
 
 ## Termer
 

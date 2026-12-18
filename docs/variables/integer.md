@@ -1,5 +1,6 @@
 ---
 title: Integer
+description: "Heltal är grunden för räkning i programmering, och här lär du dig int och dess gränser."
 author: Marcus Ackre Medina
 parent: Variabler
 nav_order: 70

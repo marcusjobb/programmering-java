@@ -1,5 +1,6 @@
 ---
 title: Protected
+description: "Protected gör en medlem tillgänglig för klassen den är deklarerad i, för dess underklasser och för klasser i samma paket."
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
 parent: Åtkomstmoderator
@@ -76,6 +77,40 @@ public class Dog extends Animal {
 ```
 
 I det här exemplet kan både klassen "Cat" och "Dog" använda egenskapen "sound" från den överordnade klassen "Animal" tack vare "protected".
+
+## Utskrift och två fällor
+
+```java
+Cat cat = new Cat();
+cat.makeSound();
+// cat.sound;   // kompilerar inte utanför paketet och utanför subklasserna: sound är protected
+```
+
+```text
+Animal sound: Meow
+```
+
+**Protected släpper också in hela paketet.** I Java ser inte bara subklasser en `protected` medlem utan även alla andra klasser i samma paket. Ligger `Animal` och en helt orelaterad klass i samma paket kan den klassen läsa `sound` direkt. Vill du ha något som *bara* subklasser ser finns ingen sådan nivå i Java. I C# finns `private protected` för det.
+
+**I ett annat paket når en underklass bara medlemmen via sin egen typ.** Ligger `Person` i paketet `pa` och `Student extends Person` i paketet `pb`, kan `Student` läsa `name` hos sig själv men inte hos vilken `Person` som helst:
+
+```java
+package pb;
+
+import pa.Person;
+
+public class Student extends Person {
+    public void printInfo() { System.out.println("Student Info: " + name); }    // går bra: det är min egen name
+
+    public boolean same(Person other) { return name.equals(other.name); }     // kompileringsfel
+}
+```
+
+```text
+error: name has protected access in Person
+```
+
+Studenten får alltså titta på sin egen hemlighet, men inte på vilken `Person` som helst. Ta emot en `Student` som parameter i stället, så fungerar det.
 
 ## Slutsats
 

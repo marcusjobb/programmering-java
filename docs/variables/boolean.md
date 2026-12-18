@@ -1,5 +1,6 @@
 ---
 title: Boolean
+description: "En boolean har bara två värden, true och false, och det är på dem varje if-sats och varje loop fattar sina beslut."
 author: Marcus Ackre Medina
 parent: Variabler
 nav_order: 40

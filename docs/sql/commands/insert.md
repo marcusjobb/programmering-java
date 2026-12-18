@@ -134,7 +134,7 @@ VALUES ('Fia', 'baker', 0, 1);
 | Ett `id` som redan finns | `UNIQUE constraint failed` | Låt databasen sätta `id` |
 | Glömma en `NOT NULL`-kolumn | `NOT NULL constraint failed` | Ange ett värde, eller ge kolumnen ett `DEFAULT` |
 | `VALUES ("Fia", ...)` | Dubbla citattecken betyder kolumnnamn i SQL | `'Fia'` med enkla citattecken |
-| Bygga SQL genom att klistra ihop text från användaren | SQL injection | Parametrar, i Java med `PreparedStatement` |
+| Bygga SQL genom att klistra ihop text från användaren | SQL injection | Parametrar, i Java med `PreparedStatement`, se [SQL injection](../sql-injection.md) |
 
 ## Sammanfattning
 

@@ -129,6 +129,61 @@ System.out.println("Base64 av gzip: " + kodadGz.length() + " tecken");   // 104 
 
 Base64 är inte kryptering. Alla kan avkoda det. Det gör bara att datan klarar resan som text, och den blir cirka en tredjedel större.
 
+## Hela kedjan: objekt, Base64 och GZip
+
+Vi kan sätta ihop allt: skriv ett objekt som bytes, gör bytes till text med Base64, komprimera med GZip och spara på fil. Sedan tillbaka i omvänd ordning. Klassen måste vara `Serializable` för att `ObjectOutputStream` ska få skriva den:
+
+```java
+import java.io.*;
+import java.nio.file.*;
+import java.util.Base64;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
+
+public class Chain {
+    record Person(String name, int age) implements Serializable {}
+
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
+        Person p = new Person("Chewbacca", 53);   // Rrrrr-ghghghghgh!
+
+        // 1. objekt -> bytes
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        try (ObjectOutputStream oos = new ObjectOutputStream(baos)) {
+            oos.writeObject(p);
+        }
+        byte[] bytes = baos.toByteArray();
+
+        // 2. bytes -> Base64 -> GZip -> fil
+        byte[] base64 = Base64.getEncoder().encode(bytes);
+        try (GZIPOutputStream gz = new GZIPOutputStream(new FileOutputStream("person.gzis"))) {
+            gz.write(base64);
+        }
+
+        // 3. tillbaka: fil -> GZip -> Base64 -> bytes -> objekt
+        byte[] read;
+        try (GZIPInputStream gz = new GZIPInputStream(new FileInputStream("person.gzis"))) {
+            read = gz.readAllBytes();
+        }
+        byte[] decoded = Base64.getDecoder().decode(read);
+        try (ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(decoded))) {
+            Person p2 = (Person) ois.readObject();
+            System.out.println(p2);
+            System.out.println("objekt: " + bytes.length + " bytes, Base64: " + base64.length
+                    + ", fil: " + Files.size(Path.of("person.gzis")));
+        }
+    }
+}
+```
+
+Utskrift:
+
+```text
+Person[name=Chewbacca, age=53]
+objekt: 83 bytes, Base64: 112, fil: 118
+```
+
+Lägg märke till siffrorna: för så här lite data blev filen *större* efter GZip (118 mot 112 tecken). Komprimering har ett fast tillägg för rubriker och lönar sig först när det finns något att komprimera. Och läs `ObjectInputStream`-varningen på sidan [Binära filer](binary.md) innan du läser objekt ur filer du inte själv har skrivit.
+
 ## Jämförelse: format
 
 | Format | Klass i Java | Användning |

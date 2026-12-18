@@ -1,5 +1,6 @@
 ---
 title: Decimal
+description: "Decimaltal i Java: double och float för snabbhet, BigDecimal när precisionen räknas, till exempel för pengar."
 author: Marcus Ackre Medina
 parent: Variabler
 nav_order: 120

@@ -1,5 +1,6 @@
 ---
 title: Evig loop
+description: "En evig loop har inget slutvillkor, och därför behöver du veta hur och när den ska brytas."
 author: Marcus Ackre Medina
 parent: Loopar
 nav_order: 80

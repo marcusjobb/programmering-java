@@ -1,5 +1,6 @@
 ---
 title: Klasser och Objekt inom programmering med Java
+description: "En klass är en ritning och ett objekt är ett exemplar byggt efter den. Här bygger du ett BankAccount steg för steg och ser varför klasser finns."
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
 nav_order: 20
@@ -46,9 +47,7 @@ I vårt glada äventyr har klasser många namn, precis som olika trollformler ha
 | Subklass       | En subklass är som en förtrollad lärling som ärver kunskapen och förmågorna från sin mästare (basklassen) och kan även lägga till egna unika magiska tricks!     | Underklass         |
 | Instans        | En instans är som en konkret manifestation av en magisk ritning (klass) i den verkliga världen! Det är själva objektet, vår magiska skapelse som vi kan använda! | Objekt             |
 | Entitet        | En entitet är som ett speciellt magiskt föremål som vi vill hålla reda på och spara information om, precis som en magisk artefakt i en gammal trollbok!          |                    |
-| Hjälpare       | En hjälpare är som en lojal vän som alltid är där för att hjälpa oss med små magiska uppgifter och gö                                                            |
-
-ra våra ritualer lite enklare och roligare! | Hjälpklass, Verktygsklass |
+| Hjälpare       | En hjälpare är som en lojal vän som alltid är där för att hjälpa oss med små magiska uppgifter och göra våra ritualer lite enklare och roligare! | Hjälpklass, Verktygsklass |
 | Verktyg | Ett verktyg är som en magisk föremålslåda full av användbara trollformler som hjälper oss att lösa specifika problem och sprida ännu mer glädje i vår värld! | |
 | Modul | En modul är som en självständig del av en större magisk ritual, som kan användas för att utföra specifika magiska uppgifter och sprida glädje i hela kungariket! | |
 | Singleton | Singleton är ett magiskt mönster som ser till att endast en enda instans av en klass skapas och att alla får dela den samma magiska förmågan! | |
@@ -82,9 +81,7 @@ I varje glatt äventyr finns det också utmaningar att möta, och så är det ä
 
 ## Användningsområden
 
-Klasser och Objekt är kraftfull
-
-a verktyg som kan användas på många förtrollande sätt inom programmering med Java. Låt oss utforska några av de glada användningsområden där Klasser och Objekt sprider sin magi:
+Klasser och Objekt är kraftfulla verktyg som kan användas på många förtrollande sätt inom programmering med Java. Låt oss utforska några av de glada användningsområden där Klasser och Objekt sprider sin magi:
 
 1. **Applikationsutveckling**: Klasser och Objekt används i en rad olika applikationer, från webbapplikationer till mobilappar. Med deras hjälp kan vi skapa välstrukturerad och återanvändbar kod som sprider glädje till användare runt om i världen!
 
@@ -93,6 +90,167 @@ a verktyg som kan användas på många förtrollande sätt inom programmering me
 3. **Simuleringar**: Simuleringar och modelleringar kan dra nytta av Klasser och Objekt för att representera olika entiteter och processer. På så sätt kan vi skapa realistiska och intressanta simuleringar som sprider glädje i forskningsvärlden!
 
 4. **Databashantering**: I den magiska världen av databashantering låter Klasser och Objekt oss representera data på ett strukturerat sätt. Vi kan skapa magiska kopplingar mellan olika data och skapa välfungerande databaser!
+
+## Ett konkret exempel: BankAccount
+
+Teorin ovan blir tydlig först när du har många av samma sak. Tänk dig ett program som hanterar bankkonton. Du behöver hålla reda på ägare, saldo och om kontot är aktivt, och du behöver kunna sätta in och ta ut pengar. Med tre lösa variabler och tre lösa metoder går det bra, men med hundra konton blandas variablerna ihop och metoderna vet inte vilket konto de jobbar med. En klass löser det: varje konto får sin egen data och vet själv hur den får ändras.
+
+```mermaid
+flowchart LR
+    K["Klass: BankAccount\n(ritning)"] --> O1["Objekt: alex\nÄgare: Alex\nSaldo: 1000"]
+    K --> O2["Objekt: sam\nÄgare: Sam\nSaldo: 500"]
+```
+
+En klass i Java har tre byggstenar: **fält** som lagrar data, en **konstruktor** som körs när objektet skapas och **metoder** som beskriver vad objektet kan göra:
+
+```java
+public class BankAccount {
+    // Fält — privata, så att bara klassen själv kan ändra dem
+    private final String owner;
+    private double balance;
+    private final boolean active;
+
+    // Konstruktor — körs en gång när objektet skapas
+    public BankAccount(String owner, double startBalance) {
+        this.owner = owner;
+        this.balance = startBalance;
+        this.active = true;
+    }
+
+    // Metod — sätter in pengar
+    public void deposit(double amount) {
+        if (amount <= 0) {
+            System.out.println("Beloppet måste vara positivt.");
+            return;
+        }
+        balance += amount;
+        System.out.println(owner + " satte in " + amount + " kr. Nytt saldo: " + balance + " kr.");
+    }
+
+    // Metod — tar ut pengar, returnerar true om det gick
+    public boolean withdraw(double amount) {
+        if (amount <= 0 || amount > balance) {
+            System.out.println("Uttag nekat — otillräckligt saldo.");
+            return false;
+        }
+        balance -= amount;
+        System.out.println(owner + " tog ut " + amount + " kr. Nytt saldo: " + balance + " kr.");
+        return true;
+    }
+
+    // Metod — skriver ut en presentation av kontot
+    public void present() {
+        String status = active ? "Aktivt" : "Inaktivt";
+        System.out.println("Konto: " + owner + " | Saldo: " + balance + " kr | Status: " + status);
+    }
+}
+```
+
+Klassen beskriver bara strukturen. Inget händer förrän du skapar ett objekt med `new`:
+
+```java
+BankAccount alex = new BankAccount("Alex", 1000);
+BankAccount sam = new BankAccount("Sam", 500);
+
+alex.present();
+sam.present();
+
+alex.deposit(500);
+alex.withdraw(200);
+alex.withdraw(5000);   // misslyckas — otillräckligt saldo
+
+alex.present();
+sam.present();
+```
+
+### Utskrift
+
+```text
+Konto: Alex | Saldo: 1000.0 kr | Status: Aktivt
+Konto: Sam | Saldo: 500.0 kr | Status: Aktivt
+Alex satte in 500.0 kr. Nytt saldo: 1500.0 kr.
+Alex tog ut 200.0 kr. Nytt saldo: 1300.0 kr.
+Uttag nekat — otillräckligt saldo.
+Konto: Alex | Saldo: 1300.0 kr | Status: Aktivt
+Konto: Sam | Saldo: 500.0 kr | Status: Aktivt
+```
+
+Varje `new` skapar ett eget objekt med egna värden. `alex` och `sam` är oberoende av varandra: att sätta in pengar på det ena påverkar inte det andra. Punkten i `alex.deposit(500)` betyder "be objektet `alex` utföra sin `deposit`". Objektet vet vem det är och arbetar med sin egen data.
+
+### Konstruktorn och `this`
+
+Konstruktorn har samma namn som klassen och inget returvärde. Utan den skulle ett nytt objekt sakna värden (`owner` skulle vara `null`). Här är platsen där du garanterar att objektet startar i ett giltigt tillstånd. `this.owner = owner;` behövs eftersom parametern och fältet heter likadant: `this` pekar på objektet som just skapas. Mer om det i [Konstruktorer](constructors.md).
+
+### private och public
+
+`public` betyder att vem som helst kan komma åt medlemmen, `private` att bara klassen själv kan det. Varför dölja något? Om `balance` vore `public` kunde vem som helst skriva `alex.balance = 999999` och kringgå all kontroll i `deposit` och `withdraw`. Försöker du med ett privat fält stoppar kompilatorn dig:
+
+```text
+error: balance has private access in BankAccount
+```
+
+Tumregeln är **data är privat, beteende är publikt**. Det kallas [inkapsling](encapsulation.md). Vill omvärlden läsa saldot lägger du till en getter, `getBalance()`, och ingen setter. C# har properties för det, Java har getters och setters, se [Properties och getters/setters](properties.md).
+
+### Referens, inte kopia
+
+Variabeln `alex` innehåller inte själva objektet utan en **referens**, ungefär en adress till var objektet ligger i minnet. Det får en praktisk konsekvens:
+
+```java
+BankAccount account = new BankAccount("Alex", 1000);
+BankAccount copy = account;   // pekar på SAMMA objekt
+
+copy.deposit(500);
+account.present();            // visar 1500 — inte 1000!
+```
+
+```text
+Alex satte in 500.0 kr. Nytt saldo: 1500.0 kr.
+Konto: Alex | Saldo: 1500.0 kr | Status: Aktivt
+```
+
+`account` och `copy` är två variabler men ett och samma objekt. Vill du ha ett nytt objekt med samma värden måste du skapa det med `new`.
+
+### static: något som tillhör klassen
+
+Instansmetoder och fält tillhör objektet. `static` används för sådant som tillhör klassen som helhet, till exempel en räknare över hur många konton som skapats:
+
+```java
+public class BankAccount {
+    private static int countAccounts = 0;
+
+    public BankAccount(String owner, double startBalance) {
+        // ... sätt ägare och saldo ...
+        countAccounts++;   // räknas upp för varje nytt konto
+    }
+
+    public static int getCountAccounts() { return countAccounts; }
+}
+
+// Anropas på klassen, inte på ett objekt:
+System.out.println(BankAccount.getCountAccounts());   // 0
+BankAccount k1 = new BankAccount("Alex", 1000);
+BankAccount k2 = new BankAccount("Sam", 500);
+System.out.println(BankAccount.getCountAccounts());   // 2
+```
+
+Håll dig till vanliga objektmetoder tills du har en särskild anledning till `static`.
+
+### UML-klassdiagram
+
+Klasser ritas ofta som UML-klassdiagram, ett gemensamt språk för att visa en klass struktur utan kod. `-` betyder `private` och `+` betyder `public`:
+
+```mermaid
+classDiagram
+  class BankAccount {
+    -String owner
+    -double balance
+    -boolean active
+    +BankAccount(owner, startBalance)
+    +deposit(amount)
+    +withdraw(amount) boolean
+    +present()
+  }
+```
 
 ## Exempelkod
 

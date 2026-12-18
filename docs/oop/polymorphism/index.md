@@ -1,5 +1,6 @@
 ---
 title: Polymorfism
+description: "Polymorfism betyder många former: objekt av olika klasser som delar ett gränssnitt kan hanteras på samma sätt. Här får du överblicken över kapitlet."
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
 nav_order: 90
@@ -31,9 +32,42 @@ Polymorfism är en kraftfull teknik som ger utvecklare möjligheten att skapa me
 
 - **Positiva effekter**: Polymorfism ger oss möjligheten att skapa mer flexibla och skalbara program. Genom att använda polymorfism kan vi skapa program som kan anpassa sig till förändringar och utvecklas över tiden. Detta gör det möjligt för oss att skapa mer dynamiska och utbytbara system.
 
-- **Negativa effekter**: Polymorfism kostar minne och prestande, minimalt men dock tillräckligt för att det ibland ska kännas som ett hinder. Detta beror på att polymorfism kräver att vi skapar fler objekt än nödvändigt, vilket kan leda till ökad minnesanvändning och långsammare prestanda. Detta kan dock undvikas genom att använda polymorfism på ett effektivt sätt.Polymorfism kan orsaka komplicerade beroenden mellan klasser, vilket kan göra det svårt att förstå och underhålla koden. Detta kan undvikas genom att använda polymorfism på ett effektivt sätt.
+- **Negativa effekter**: Polymorfism kostar minne och prestande, minimalt men dock tillräckligt för att det ibland ska kännas som ett hinder. Det beror på att ett anrop via en basklass eller ett interface måste slå upp vilken metod som faktiskt ska köras, och på att man ofta får fler små klasser att hålla reda på. Polymorfism kan orsaka komplicerade beroenden mellan klasser, vilket kan göra det svårt att förstå och underhålla koden. Detta kan undvikas genom att använda polymorfism på ett effektivt sätt.
 
 Säg "låt" till en hund och en katt och du får två olika konserter. Samma uppmaning, olika svar. Det är polymorfism.
+
+## När du läst detta ska du kunna
+
+- Förklara vad polymorfism är med egna ord
+- Skilja på deklarerad typ och faktisk typ
+- Välja mellan arv med `@Override`, en abstrakt klass och ett interface
+
+## Tre vägar till polymorfism
+
+Kapitlet går igenom tre sätt att få "samma anrop, olika svar":
+
+| Väg | Passar när | Sida |
+|-----|------------|------|
+| Vanligt arv och `@Override` | Subklasserna är en särskild sorts av basklassen och delar kod | [Grunderna](basics.md) |
+| Abstrakt klass | Basklassen ska ha färdig, delad kod *och* tvinga subklasserna att fylla i resten | [Abstrakta klasser](abstract-classes/index.md) |
+| Interface | Helt olika klasser ska kunna lova samma kontrakt, och en klass kan implementera flera | [Interfaces](interfaces/index.md) |
+
+Börja med [Grunderna](basics.md). Resten bygger vidare på det.
+
+## Testa dig själv
+
+1. Du skriver `Animal a = new Dog("Fido"); a.makeSound();` och `Dog` har skrivit över `makeSound`. Vilken version körs?
+2. Varför kompilerar inte `a.bite()` när `bite()` bara finns på `Dog`?
+3. Vad avgör vilken `makeSound` som körs: variabelns deklarerade typ eller objektets faktiska typ?
+
+<details>
+<summary>Lösningsförslag</summary>
+
+1. `Dog`s version. Java väljer metod efter objektets faktiska typ när programmet körs.
+2. Kompilatorn tittar på den deklarerade typen, `Animal`, och `Animal` har ingen `bite()`. Kolla typen med `a instanceof Dog dog` om du vill åt den.
+3. Den faktiska typen avgör vilken *metod* som körs, den deklarerade typen avgör vilka metoder du *får* anropa.
+
+</details>
 
 ## Summan av kardemumman
 

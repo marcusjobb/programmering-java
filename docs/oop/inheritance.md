@@ -1,5 +1,6 @@
 ---
 title: Arv
+description: "Arv låter en klass återanvända kod från en annan klass med extends. Här bygger du en djurhierarki och lär dig super, @Override och fällorna."
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
 nav_order: 80
@@ -65,9 +66,7 @@ Arv kan tillämpas i olika scenarier och användningsområden inom programmering
 
 3. **Databashanterare**: I en databashanterare kan arv användas för att skapa en hierarki av databasobjekt. Till exempel kan en överordnad klass "DatabaseObject" innehålla generella funktioner för att hantera databasoperationer, medan nedärvande klasser som "Tabell" (Table) och "Fråga" (Query) specialiserar funktionaliteten för specifika databasentiteter.
 
-Detta är bara några exempel på användningsom
-
-råden där arv kan tillämpas inom programmering. Principen om arv kan vara användbar i olika typer av program och system, oavsett om det är grafiska användargränssnitt, spel eller databashantering.
+Detta är bara några exempel på användningsområden där arv kan tillämpas inom programmering. Principen om arv kan vara användbar i olika typer av program och system, oavsett om det är grafiska användargränssnitt, spel eller databashantering.
 
 ## Exempelkod - Arv i en spelvärlden
 
@@ -76,41 +75,204 @@ För att bättre förstå arv kan vi titta på ett kodexempel som illustrerar an
 Anta att vi bygger ett spel där vi har olika typer av karaktärer, inklusive fiender och hjältar. Vi kan använda arv för att skapa en hierarki av karaktärsklasser.
 
 ```java
-// Definiera överordnad klass Karaktär
+// Överordnad klass: det som alla karaktärer har gemensamt
 public class Character {
-    public String Name;
-    public int Greet;
-}
+    private final String name;
+    private int health;
 
-// Definiera nedärvande klass Fiende
-public class Enemy extends Character {
-    public void Attack() {
-        // Implementera attacklogik för fiender
+    public Character(String name, int health) {
+        this.name = name;
+        this.health = health;
     }
+
+    public String getName() { return name; }
+    public int getHealth() { return health; }
+
+    public void takeDamage(int damage) { health -= damage; }
 }
 
-// Definiera nedärvande klass Hjälte
+// Hjälten ärver allt från Character och lägger till en egen nivå och en egen förmåga
 public class Hero extends Character {
-    public void Defend() {
-        // Implementera försvarlogik för hjältar
+    private final int heroLevel;
+
+    public Hero(String name, int health, int heroLevel) {
+        super(name, health);   // anropar basklassens konstruktor
+        this.heroLevel = heroLevel;
+    }
+
+    public void useSuperpower() {
+        System.out.println(getName() + " (nivå " + heroLevel + ") använder sin superkraft!");
     }
 }
 
-// Användning av arv i spellogik
-Enemy enemy = new Enemy();
-enemy.Name = "Ond skurk";
-enemy.Greet = 100;
-enemy.Attack();
+// Skurken har en egen förmåga men ingen nivå
+public class Villain extends Character {
+    public Villain(String name, int health) {
+        super(name, health);
+    }
 
-Hero hero = new Hero();
-hero.Name = "Modig hjälte";
-hero.Greet = 100;
-hero.Defend();
+    public void makeEvilPlan() {
+        System.out.println(getName() + " smider en ondskefull plan.");
+    }
+}
 ```
 
-I detta kodexempel har vi en överordnad klass `Character` som innehåller gemensamma egenskaper för både fiender och hjältar. Genom att ärva från `Character` kan vi definiera specialiserad funktionalitet för fiender och hjältar i deras respektive nedärvande klasser `Enemy` och `Hero`. Vi kan sedan skapa instanser av dessa klasser och använda deras unika funktioner, som `Attack()` för fiender och `Defend()` för hjältar.
+Användning:
+
+```java
+Hero hero = new Hero("Superman", 100, 5);
+Villain villain = new Villain("Joker", 80);
+
+hero.useSuperpower();
+villain.makeEvilPlan();
+villain.takeDamage(30);                // ärvd från Character
+System.out.println(villain.getName() + " har " + villain.getHealth() + " i hälsa kvar.");
+```
+
+### Utskrift
+
+```text
+Superman (nivå 5) använder sin superkraft!
+Joker smider en ondskefull plan.
+Joker har 50 i hälsa kvar.
+```
+
+I detta kodexempel har vi en överordnad klass `Character` som innehåller det som är gemensamt för hjältar och skurkar: namn, hälsa och `takeDamage`. Genom att ärva med `extends` får `Hero` och `Villain` allt det gratis och kan lägga till sådant som bara de har, som `useSuperpower()` och `makeEvilPlan()`. (Klassen heter `Character` som i C#-boken, men i Java finns redan `java.lang.Character`. I ett riktigt projekt är ett annat namn, till exempel `GameCharacter`, att föredra.)
 
 La du märke till hur lite kod barnklasserna behövde? Det mesta får de hemifrån.
+
+## Arv i Java steg för steg
+
+Tänk dig att du bygger `Dog` och `Cat` var för sig. `present()` blir **exakt samma** metod i båda, rad för rad. Vill du lägga till en ålder ändrar du på två ställen, och en kanin ger en tredje kopia. Det kallas ett DRY-brott (Don't Repeat Yourself), och det är det arv löser: flytta det gemensamma till en **basklass**.
+
+### Basklassen
+
+```java
+public class Animal {
+    private final String name;
+
+    public Animal(String name) { this.name = name; }
+
+    public String getName() { return name; }
+
+    public void present() { System.out.println("Jag heter " + name + "."); }
+
+    public void playSound() { }   // vet inte hur — gör ingenting
+}
+```
+
+`present()` skrivs en gång. `playSound()` finns med för att subklasserna ska kunna skriva sin egen version.
+
+### Subklasserna: `extends`, `super` och `@Override`
+
+```java
+public class Dog extends Animal {
+    public Dog(String name) { super(name); }
+
+    @Override
+    public void playSound() { System.out.println("Voff!"); }
+}
+
+public class Cat extends Animal {
+    public Cat(String name) { super(name); }
+
+    @Override
+    public void playSound() { System.out.println("Mjau!"); }
+}
+```
+
+- `extends Animal`: en hund *är en* djur.
+- `super(name)`: anropar basklassens konstruktor. Utan det vet inte `Animal` vad `name` ska vara.
+- `@Override`: skriver över basklassens `playSound`. Till skillnad från C# behöver basklassen inget `virtual`, alla vanliga instansmetoder går att skriva över i Java.
+
+```java
+Dog dog = new Dog("Fido");
+Cat cat = new Cat("Luna");
+
+dog.present();      // ärvd från Animal
+dog.playSound();    // Dogs egen version
+cat.present();
+cat.playSound();
+```
+
+```text
+Jag heter Fido.
+Voff!
+Jag heter Luna.
+Mjau!
+```
+
+### Lägg till ett nytt djur: minimal kod
+
+Det är här arv lönar sig. En kanin behöver bara det som är unikt för den, och `present()` fungerar direkt:
+
+```java
+public class Rabbit extends Animal {
+    public Rabbit(String name) { super(name); }
+
+    @Override
+    public void playSound() { System.out.println("Nöff!"); }
+}
+```
+
+Eftersom en `Rabbit` är ett `Animal` kan den ligga i samma lista som de andra, och loopen behöver aldrig ändras (det är [polymorfism](polymorphism/basics.md)):
+
+```java
+for (Animal a : List.of(dog, cat, new Rabbit("Pelle"))) {
+    a.playSound();
+}
+```
+
+```text
+Voff!
+Mjau!
+Nöff!
+```
+
+### Åtkomst och arv
+
+| Nyckelord | Tillgänglig för |
+|-----------|-----------------|
+| `private` | Bara basklassen själv. Subklassen når fältet via en getter som `getName()` |
+| `protected` | Basklassen, subklasser och klasser i samma paket |
+| `public` | Alla |
+
+Mer om det i [Åtkomstmoderator](access-modifiers/index.md).
+
+### Fällor
+
+**Glömd `super(...)`.** Har basklassen bara en konstruktor med parametrar måste varje subklass anropa den. Annars:
+
+```text
+error: constructor Animal in class Animal cannot be applied to given types;
+  required: String
+  found:    no arguments
+```
+
+**Felstavad override.** Skriver du `playsound()` i stället för `playSound()` har du inte skrivit över något, du har skapat en ny metod, och basklassens tomma version körs. Med `@Override` säger kompilatorn ifrån direkt:
+
+```text
+error: method does not override or implement a method from a supertype
+```
+
+Skriv därför alltid `@Override`.
+
+**Bara en basklass.** En klass kan `extends` exakt en klass. Vill du ha flera sorters förmågor använder du [interfaces](polymorphism/interfaces/index.md) eller [komposition](composition-over-inheritance.md).
+
+**Allt ärver från `Object`.** Har klassen ingen `extends` ärver den ändå från `java.lang.Object`. Därför har alla objekt `toString()`, `equals()` och `hashCode()`, se [toString, equals och hashCode](to-string.md). Vill du stänga en klass för arv skriver du `final class`, och för en kontrollerad lista över tillåtna subklasser finns [sealed](sealed.md).
+
+### De tre sakerna att komma ihåg
+
+```java
+public class Dog extends Animal {                // arv: en hund är ett djur
+    public Dog(String name) { super(name); }     // kedja konstruktorerna
+
+    @Override                                    // skriv över basklassens metod
+    public void playSound() { System.out.println("Voff!"); }
+}
+```
+
+Kom ihåg: `extends` · `super(...)` · `@Override`
 
 ## Avslutning
 

@@ -50,8 +50,8 @@ det bara finnas en Primary Key och den kan inte ha ett NULL-värde.
 
 Foreign Key är ett värde i en tabell som refererar till ett Primary Key-värde i en annan
 tabell. Det används för att skapa relationer mellan tabeller och säkerställa referentiell
-integritet. Precis som med Primary Key kan det bara finnas en Foreign Key i en tabell och
-den kan inte vara NULL.
+integritet. En tabell kan ha flera Foreign Keys. Till skillnad från Primary Key får en Foreign Key
+vara NULL (en order utan kund, till exempel), om kolumnen inte är deklarerad `NOT NULL`.
 
 ### Fördelar
 
@@ -92,6 +92,59 @@ CREATE TABLE Orders (
 
 I detta exempel skapar vi en relation mellan Person och Orders genom att använda Foreign Key.
 PersonID i Orders refererar till PersonID i Person-tabellen.
+
+För att koppla ihop tabellerna och visa information från båda kan vi använda en `INNER JOIN`:
+
+```sql
+SELECT * FROM Person
+INNER JOIN Orders ON Person.PersonId = Orders.PersonId;
+```
+
+Frågan hämtar de rader där primary key-värdet i `Person` matchar foreign key-värdet i `Orders`.
+
+
+### Fler constraints: NOT NULL, UNIQUE, CHECK och DEFAULT
+
+Primary key och foreign key är inte de enda reglerna. Fyra till gör att tabellen själv stoppar skräpdata. Vem hindrar någon från att spara en person som är -5 år gammal? Det gör `CHECK`:
+
+```sql
+CREATE TABLE Person (
+    PersonId INT NOT NULL PRIMARY KEY,
+    LastName VARCHAR(255) NOT NULL,
+    FirstName VARCHAR(255),
+    Email VARCHAR(255) UNIQUE,
+    Age INT CHECK (Age >= 0),
+    City VARCHAR(255) DEFAULT 'Okänd'
+);
+
+INSERT INTO Person (PersonId, LastName, FirstName, Email, Age)
+VALUES (1, 'Skywalker', 'Leia', 'leia@example.com', 23);
+```
+
+Raden går in, och `City` får värdet `Okänd` av sig själv. Nu bryter vi mot reglerna, en i taget:
+
+```sql
+INSERT INTO Person (PersonId, LastName, Age) VALUES (2, 'Solo', -5);
+INSERT INTO Person (PersonId, LastName, Email) VALUES (3, 'Solo', 'leia@example.com');
+INSERT INTO Person (PersonId, FirstName) VALUES (4, 'Chewbacca');
+```
+
+Alla tre avvisas (här med SQLites felmeddelanden, de andra databaserna säger samma sak med egna ord):
+
+```text
+CHECK constraint failed: Age >= 0
+UNIQUE constraint failed: Person.Email
+NOT NULL constraint failed: Person.LastName
+```
+
+| Constraint | Vad det kräver |
+|------------|----------------|
+| `NOT NULL` | Kolumnen måste ha ett värde |
+| `UNIQUE` | Inga två rader får ha samma värde i kolumnen (till skillnad från primary key får du ha flera sådana per tabell) |
+| `CHECK (villkor)` | Villkoret måste vara sant för raden |
+| `DEFAULT värde` | Värdet som används när du inte anger något. Strikt sett ingen begränsning, men hör ihop med dem |
+
+Exemplen är körda i SQLite, MySQL 8 och PostgreSQL 16.
 
 ### Referenser
 

@@ -88,7 +88,7 @@ ROLLBACK;               -- ångra allt sedan BEGIN
 -- COMMIT;              -- eller spara
 ```
 
-Det här är det närmaste en ångra-knapp du kommer i SQL.
+Det här är det närmaste en ångra-knapp du kommer i SQL. Mer om det i [Transaktioner](../transactions.md).
 
 ## När databasen säger nej
 

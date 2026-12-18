@@ -1,5 +1,6 @@
 ---
 title: Åtkomstmoderator
+description: "En åtkomstmodifierare bestämmer vilka klassmedlemmar som är synliga för andra klasser: public, protected, package-private och private."
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
 nav_order: 120
@@ -32,7 +33,22 @@ Här är en översikt av de viktigaste åtkomstmodifikatorerna och deras betydel
 9. **volatile**: Förhindrar att en klassmedlem cachas av JVM. Används för att hantera trådsäkerhet.
 10. **synchronized**: Används för att kontrollera trådåtkomst till en klassmedlem. Används för att hantera trådsäkerhet och förhindra att flera trådar ändrar en klassmedlem samtidigt.
 11. **native**: Implementeras i en annan programmeringsspråk. Används när vi behöver använda en extern implementation för en metod.
-12. **sealed**: Förhindrar att en klassmedlem ärver från andra klasser. Används för att skapa slutna klasser som inte kan ärvas.
+12. **sealed**: Gäller klasser och interfaces, inte medlemmar. Begränsar vilka klasser som får ärva, med en `permits`-lista. Se [Sealed](../sealed.md).
+
+## Vem ser vad?
+
+De fyra nivåerna, från öppnast till stängdast:
+
+| Modifierare | Samma klass | Samma paket | Underklass i annat paket | Annat paket |
+|---|---|---|---|---|
+| `public` | ✔ | ✔ | ✔ | ✔ |
+| `protected` | ✔ | ✔ | ✔ | – |
+| (ingen) package-private | ✔ | ✔ | – | – |
+| `private` | ✔ | – | – | – |
+
+Två saker att lägga märke till. Dels släpper `protected` i Java även in alla klasser i samma paket, inte bara underklasser (i C# är det `protected internal` som gör det, och bara inom samma assembly). Dels har Java ingen motsvarighet till `private protected`. Standardnivån är package-private, där C# har `private` för medlemmar och `internal` för typer.
+
+Tumregeln: börja med `private` och öppna först när någon faktiskt behöver komma in.
 
 ## Exempel
 

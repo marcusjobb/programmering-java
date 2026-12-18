@@ -1,5 +1,6 @@
 ---
 title: Exempel
+description: "En abstrakt klass för webbskrapning med både färdig kod och abstrakta metoder, och en subklass som fyller i det som saknas."
 grand_parent: Polymorfism
 author: Marcus Ackre Medina
 parent: Abstrakta Klasser
@@ -141,8 +142,7 @@ public class GetKittens extends WebScraper {
         if (images.isEmpty()) {
             System.out.println("No kitten images found.");
             return;
-
- }
+        }
 
         // Hämtar en slumpmässig bild från listan
         Random random = new Random();
@@ -193,9 +193,76 @@ JSoup-biblioteket har varit till stor hjälp för att hantera HTML-dokumentet oc
 
 Nu är det din tur. Byt ut kattbilderna mot något annat du gillar (finns det något annat?) och var inte rädd för att ha sönder saker på vägen.
 
+## Kör utan nätverk
+
+Exemplet ovan kräver en riktig webbadress, vilket gör det svårt att prova. Konstruktorn gör dessutom nätverksanropet och sväljer felet med `printStackTrace()`, så en klass som misslyckats ser ut som en som lyckats. Ett enklare sätt att öva på samma idé är att låta basklassen ta emot färdig HTML. Då går allt att köra lokalt, och den abstrakta metoden är fortfarande det enda subklassen måste skriva:
+
+```java
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.select.Elements;
+
+public abstract class HtmlScraper {
+    private final Document document;
+
+    // Tar emot färdig HTML i stället för en adress
+    protected HtmlScraper(String html) {
+        this.document = Jsoup.parse(html);
+    }
+
+    protected Document getDocument() { return document; }
+
+    // Färdig kod, samma för alla subklasser
+    public Elements getImages() { return document.select("img"); }
+
+    // Varje subklass måste skriva sin egen
+    public abstract void scrape();
+}
+
+public class KittenScraper extends HtmlScraper {
+    public KittenScraper(String html) { super(html); }
+
+    @Override
+    public void scrape() {
+        Elements images = getImages();
+        images.removeIf(image -> !image.attr("src").contains("kitten"));
+        System.out.println("Hittade " + images.size() + " kattbilder:");
+        for (var image : images) {
+            System.out.println(" - " + image.attr("src"));
+        }
+    }
+}
+```
+
+```java
+String html = """
+        <html><body>
+          <img src="/img/kitten-1.jpg"><img src="/img/dog.jpg"><img src="/img/kitten-2.jpg">
+        </body></html>
+        """;
+new KittenScraper(html).scrape();
+```
+
+### Utskrift
+
+```text
+Hittade 2 kattbilder:
+ - /img/kitten-1.jpg
+ - /img/kitten-2.jpg
+```
+
+Byt ut `KittenScraper` mot en egen subklass som letar efter något annat, till exempel länkar (`a[href]`), och `HtmlScraper` behöver inte röras.
+
 ## Termer
 
-[Samma termlista som tidigare]
+| Term | Förklaring |
+|------|------------|
+| Abstrakt klass | En klass som inte går att skapa objekt av och som kan blanda färdig kod med abstrakta metoder |
+| Abstrakt metod | En metod utan kropp som varje konkret subklass måste skriva |
+| Konkret klass | En klass som implementerar alla abstrakta metoder och därför går att instansiera |
+| `super(...)` | Anropar basklassens konstruktor från subklassen |
+| JSoup | Java-bibliotek för att läsa och söka i HTML |
+| Webbskrapning | Att plocka ut data ur webbsidor med kod |
 
 ## Referenser
 

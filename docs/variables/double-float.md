@@ -1,5 +1,6 @@
 ---
 title: double och float
+description: "Varför ger 0.1 + 0.2 inte riktigt 0,3? Double och float lagrar decimaltal som flyttal, och det har sina konsekvenser."
 author: Marcus Ackre Medina
 parent: Variabler
 nav_order: 110

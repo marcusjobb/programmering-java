@@ -1,5 +1,6 @@
 ---
 title: Abstrakta Klasser
+description: "En abstrakt klass blandar färdig kod med metoder som saknar implementation, och tvingar varje subklass att fylla i resten."
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
 parent: Polymorfism
@@ -107,7 +108,89 @@ Genom att använda abstrakta klasser och polymorfism kan vi på ett smidigt sät
 
 "En form" går inte att rita, men en cirkel gör det. Det är precis därför `Shape` får vara abstrakt.
 
+## Utskrift och kompilatorns vakt
+
+Kör vi loopen får vi:
+
+```text
+78.53981633974483
+50.0
+```
+
+(Med radie 5 och sidorna 5 och 10 som i exemplet ovan.) Det går aldrig att skapa ett objekt av en abstrakt klass:
+
+```java
+Shape shape = new Shape();
+```
+
+```text
+error: Shape is abstract; cannot be instantiated
+```
+
+`Shape` vet att varje form har en area, det är vad `abstract double area();` säger, men den vet inte *hur* man räknar ut den, för det är olika för varje form. Varje subklass måste svara på den frågan själv, annars vägrar kompilatorn bygga klassen.
+
+## Färdig kod som bygger på den abstrakta metoden
+
+Det som skiljer en abstrakt klass från ett interface är att den kan ha **färdig, delad kod** och fält. Här får `Shape` ett namn och en metod `describe()` som alla former ärver. Den använder `area()`, som varje subklass fyller i:
+
+```java
+public abstract class Shape {
+    private final String name;
+
+    protected Shape(String name) { this.name = name; }
+
+    public abstract double area();
+
+    // Färdig kod som delas av alla former
+    public String describe() {
+        return name + " med arean " + Math.round(area() * 100) / 100.0;
+    }
+}
+
+public class Circle extends Shape {
+    private final double radius;
+
+    public Circle(double radius) {
+        super("Cirkel");
+        this.radius = radius;
+    }
+
+    @Override
+    public double area() { return Math.PI * radius * radius; }
+}
+
+public class Rectangle extends Shape {
+    private final double width, height;
+
+    public Rectangle(double width, double height) {
+        super("Rektangel");
+        this.width = width;
+        this.height = height;
+    }
+
+    @Override
+    public double area() { return width * height; }
+}
+```
+
+```java
+List<Shape> shapes = List.of(new Circle(3), new Rectangle(4, 5));
+for (Shape s : shapes) {
+    System.out.println(s.describe());
+}
+```
+
+```text
+Cirkel med arean 28.27
+Rektangel med arean 20.0
+```
+
+`describe()` skrevs en gång och fungerar för alla former, även dem som ännu inte finns. Konstruktorn är `protected` eftersom den bara ska anropas av subklasserna via `super(...)`.
+
+## Abstrakt klass eller interface?
+
+Båda tvingar subklasser att implementera vissa metoder, men de skiljer sig på en viktig punkt: en abstrakt klass kan innehålla **delad kod och fält**, medan ett interface i första hand är ett kontrakt (det kan ha `default`-metoder, men inga fält med tillstånd). Behöver subklasserna dela på faktisk logik, och räcker det med en enda basklass, är en abstrakt klass ofta rätt. Behöver helt orelaterade klasser lova samma kontrakt är ett [interface](../interfaces/index.md) flexiblare, eftersom en klass kan implementera flera interfaces men bara ärva från en klass.
+
 ## Referenser
 
-- [Abstrakta klasser - Microsoft](https://docs.microsoft.com/en-us/dotnet/Java/programming-guide/classes-and-structs/abstract-classes)
-- [Abstract class - W3Schools](https://www.w3schools.com/cs/cs_abstract.php)
+- [Abstract Methods and Classes — The Java Tutorials (Oracle)](https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html)

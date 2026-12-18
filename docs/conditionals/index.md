@@ -1,5 +1,6 @@
 ---
 title: If
+description: "Regnar det? Ta paraply. Så skriver du beslut i Java med if, else och switch."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 30

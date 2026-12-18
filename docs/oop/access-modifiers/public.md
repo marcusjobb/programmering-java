@@ -1,5 +1,6 @@
 ---
 title: Public
+description: "Public gör en klass, metod eller egenskap tillgänglig för alla klasser, och är ett löfte till alla som använder din kod."
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
 parent: Åtkomstmoderator
@@ -75,6 +76,43 @@ public int getAge(Date currentDate) {
 ```
 
 La du märke till att getters och setters ger dig en dörrvakt? Alla får knacka, men du bestämmer vad som släpps in.
+
+## Public är ett löfte
+
+Det som är `public` är ett löfte till alla som använder din kod. Ändrar du namn eller beteende på en publik metod kan kod du aldrig sett sluta fungera. Gör därför bara publikt det som verkligen ska användas utifrån, och håll fälten privata.
+
+Med ett publikt fält går det att skriva vad som helst:
+
+```java
+public class Person {
+    public String name;
+    public int age;
+}
+
+Person p = new Person();
+p.age = -5;
+System.out.println(p.age);   // -5 — ingen kontroll
+```
+
+Med ett privat fält och en setter kan klassen stå upp för sina egna regler:
+
+```java
+public class PersonSafe {
+    private int age;
+
+    public void setAge(int age) {
+        if (age < 0) throw new IllegalArgumentException("Åldern kan inte vara negativ");
+        this.age = age;
+    }
+
+    public int getAge() { return age; }
+}
+
+PersonSafe s = new PersonSafe();
+s.setAge(-5);   // IllegalArgumentException: Åldern kan inte vara negativ
+```
+
+Se [Inkapsling](../encapsulation.md) och [Properties och getters/setters](../properties.md).
 
 ## Summan av kardemumman
 

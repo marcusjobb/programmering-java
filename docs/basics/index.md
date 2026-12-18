@@ -1,5 +1,6 @@
 ---
 title: Grunder
+description: "Här börjar resan: vad Java är, hur ett program ser ut och hur du kommer igång."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 15

@@ -1,5 +1,6 @@
 ---
 title: Interfaces
+description: "Ett interface är ett kontrakt: en lista av metoder en klass lovar att implementera, utan att säga något om hur."
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
 parent: Polymorfism
@@ -87,6 +88,89 @@ Whiskers is taking a shit.
 I detta exempel skapar vi en katt med namnet "Whiskers" och använder sedan dess metoder för att simulera kattens beteende. Resultatet skrivs ut i konsolen.
 
 *Tja... det är en katts liv... äta skita, sova...*
+
+## Använd interfacet som typ
+
+Poängen med ett interface är att du kan hantera objekten via kontraktet, utan att veta vilken klass som ligger bakom. Variabeln deklareras som `Animal`, inte `Cat`, och det räcker för att anropa allt interfacet lovar:
+
+```java
+Animal cat = new Cat("Måns");
+cat.eat();
+cat.sleep();
+```
+
+```text
+Måns is eating.
+Måns is sleeping.
+```
+
+Det är samma polymorfism som i [Grunderna](../basics.md), men med ett kontrakt i stället för en basklass som gemensam nämnare. Det betyder att helt orelaterade klasser kan hamna i samma lista, så länge de lovar samma sak.
+
+## Kompilatorn håller dig till löftet
+
+Glömmer en klass att implementera en metod kompilerar inte koden:
+
+```java
+class Cat implements Animal {
+    public String getName() { return "Måns"; }   // eat() och sleep() saknas
+}
+```
+
+```text
+error: Cat is not abstract and does not override abstract method eat() in Animal
+```
+
+Du behöver inte komma ihåg löftet själv, det gör kompilatorn.
+
+## Flera interfaces och default-metoder
+
+En klass kan ärva från bara en klass men implementera **flera** interfaces, och sedan Java 8 kan ett interface ha `default`-metoder med färdig kod (här är `Animal` förkortat till tre metoder plus en `default`):
+
+```java
+interface Animal {
+    String getName();
+    void eat();
+    void sleep();
+
+    // default-metod: färdig kod som alla implementationer får gratis
+    default void present() { System.out.println("I am " + getName() + " and I can eat and sleep."); }
+}
+
+interface Swimmer {
+    void swim();
+}
+
+class Otter implements Animal, Swimmer {
+    private final String name;
+
+    public Otter(String name) { this.name = name; }
+
+    public String getName() { return name; }
+    public void eat() { System.out.println(name + " is eating."); }
+    public void sleep() { System.out.println(name + " is sleeping on its back."); }
+    public void swim() { System.out.println(name + " is swimming."); }
+}
+```
+
+```java
+Animal cat = new Cat("Måns");
+cat.present();
+
+List<Animal> animals = List.of(cat, new Otter("Ottar"));
+for (Animal a : animals) {
+    a.sleep();
+    if (a instanceof Swimmer swimmer) swimmer.swim();
+}
+```
+
+```text
+I am Måns and I can eat and sleep.
+Måns is sleeping.
+Ottar is sleeping on its back.
+Ottar is swimming.
+```
+
+Ett interface kan inte ha instansfält (data som varje objekt äger). Fält i ett interface är automatiskt konstanter (`public static final`). Behöver du delad data och färdig kod i en basklass är en [abstrakt klass](../abstract-classes/index.md) rätt val.
 
 ## Termer
 

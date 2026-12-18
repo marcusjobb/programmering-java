@@ -1,5 +1,6 @@
 ---
 title: "if / else"
+description: "Med else får programmet en andra väg, och med else if bygger du en hel stege av val."
 author: Marcus Ackre Medina
 parent: If
 nav_order: 10

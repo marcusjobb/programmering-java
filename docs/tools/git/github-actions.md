@@ -73,6 +73,35 @@ jobs:
       run: mvn clean verify
 ```
 
+Läs workflown som en receptlista, uppifrån och ner:
+
+- **`on:`** säger när den ska köras. Exemplet ovan körs bara vid push till `main`. Lägg till `pull_request:` (med `branches: [ main ]`) så körs den också på varje pull request, innan koden hamnar i `main`.
+- **`runs-on:`** väljer maskin: en färsk virtuell Ubuntu-maskin, varje gång.
+- **`steps:`** är de faktiska kommandona, i ordning. `mvn clean verify` är samma kommando du redan kör lokalt, bara att GitHub kör det åt dig. `cache: maven` sparar de nedladdade beroendena till nästa körning så att bygget går fortare.
+
+## Vad du faktiskt ser hända
+
+Pusha en commit eller öppna en pull request, och GitHub kör hela workflown i bakgrunden. Resultatet syns direkt i GitHub: en grön bock när alla steg lyckades, ett rött kryss när något misslyckades (ofta ett test). Klickar du på resultatet ser du exakt vilket steg som gick fel och hela loggen, samma information du hade fått lokalt men körd på GitHubs servrar.
+
+## Varför en PR-gate spelar roll
+
+Kombinerar du workflown med en branch protection-regel ("kräv gröna checks innan merge till `main`") blir det omöjligt att av misstag merga in kod som inte kompilerar eller vars tester failar. Det är skillnaden mellan "vi hoppas att alla kört testerna innan de pushade" och "det går inte att komma runt testerna": en regel i stället för en förhoppning.
+
+## Utöka workflown
+
+Samma mönster går att bygga vidare på. Det här steget sparar den färdiga jar-filen, men bara på `main`:
+
+```yaml
+      - name: Spara jar-filen
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: target/*.jar
+```
+
+`if: github.ref == 'refs/heads/main'` gör att steget bara körs efter merge, inte på varje förslag på en ändring. Workflow-filerna är kontrollerade som YAML, men inte körda på GitHub här.
+
 Vilka tester som ska köras i pipelinen, och hur du mäter täckning där med JaCoCo, står i [Tester i CI](../../testing/tests-in-ci.md).
 
 ## Termer

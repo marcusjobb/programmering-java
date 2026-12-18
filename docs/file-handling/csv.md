@@ -172,6 +172,67 @@ class Person {
 }
 ```
 
+### Fällan: värden som innehåller kommatecken
+
+Koden ovan fungerar så länge ingen sätter ett kommatecken i ett värde. Men vad händer med en hjälte som heter `Wayne, Bruce`? Då delar `Split` upp namnet i två värden, och alla kolumner efter det hamnar fel. CSV har en regel för det: ett värde som innehåller kommatecken, citattecken eller radbrytning **omsluts av citattecken**, och citattecken inuti värdet **dubbleras**. Här är både skrivandet och läsandet med den regeln:
+
+```java
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class CsvQuote {
+    public static void main(String[] args) {
+        List<String> row = List.of("1", "Wayne, Bruce", "Han kallas \"Batman\"", "40");
+        String line = row.stream().map(CsvQuote::escape).collect(Collectors.joining(","));
+        System.out.println(line);
+
+        System.out.println("Naiv split ger " + line.split(",").length + " värden");
+        List<String> values = splitCsvLine(line);
+        System.out.println("Rätt delning ger " + values.size() + " värden:");
+        values.forEach(v -> System.out.println("  " + v));
+    }
+
+    // Omslut med citattecken om värdet innehåller kommatecken, citattecken eller radbrytning
+    static String escape(String value) {
+        boolean special = value.contains(",") || value.contains("\"")
+                || value.contains("\n") || value.contains("\r");
+        return special ? "\"" + value.replace("\"", "\"\"") + "\"" : value;
+    }
+
+    static List<String> splitCsvLine(String line) {
+        List<String> result = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        boolean inQuotes = false;
+
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (inQuotes) {
+                if (c == '"' && i + 1 < line.length() && line.charAt(i + 1) == '"') { current.append('"'); i++; }
+                else if (c == '"') inQuotes = false;
+                else current.append(c);
+            } else if (c == '"') inQuotes = true;
+            else if (c == ',') { result.add(current.toString()); current.setLength(0); }
+            else current.append(c);
+        }
+        result.add(current.toString());
+        return result;
+    }
+}
+```
+
+Utskrift:
+
+```text
+1,"Wayne, Bruce","Han kallas ""Batman""",40
+Naiv split ger 5 värden
+Rätt delning ger 4 värden:
+  1
+  Wayne, Bruce
+  Han kallas "Batman"
+  40
+```
+
+Den naiva `split` gav fem värden i stället för fyra. Den hemgjorda delaren klarar citattecken på en rad, men inte värden som innehåller radbrytningar. Kommer filen från någon annan, till exempel från ett kalkylark, använd ett färdigt bibliotek som Apache Commons CSV (ej provat här) i stället för att skriva delaren själv. Exemplet är kört med JDK 21.
 ### Slutsats
 
 Vad har vi lärt oss? En rad är en post och kommatecknet skiljer värdena åt. Inte värre än så.

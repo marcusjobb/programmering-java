@@ -1,6 +1,6 @@
 ---
 title: Jaccard-similaritet
-description: "Hur lika är två kundvagnar? Två taggade artiklar? Två dokument? Jaccard-similaritet (uppkallad efter Paul Jaccard, 1901) svarar på precis den frågan med…"
+description: "Jaccard-similaritet mäter hur lika två mängder är med ett tal mellan 0 och 1: gemensamma element delat på alla unika element."
 parent: Algoritmer
 nav_order: 50
 ---

@@ -93,6 +93,68 @@ glob: katt.jpg
 
 Ordningen från `list` och `walk` är inte garanterad av filsystemet. Vi sorterade för att få samma utskrift varje gång.
 
+## Hitta filer: på namn och på innehåll
+
+`Files.walk` ger dig alla filer i trädet som en ström, och då räcker vanliga `filter`-steg för att hitta det du söker. Vi bygger en liten mappstruktur och letar i den:
+
+```java
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.stream.Stream;
+
+public class Find {
+    public static void main(String[] args) throws IOException {
+        Path rot = Path.of("hemligt");
+        Files.createDirectories(rot.resolve("under"));
+        Files.writeString(rot.resolve("Katt.txt"), "mjau");
+        Files.writeString(rot.resolve("Hemlighet.txt"), "ingen får se det här");
+        Files.writeString(rot.resolve("under").resolve("anteckningar.txt"), "Mitt Lösenord är 1234");
+
+        // Filer vars namn innehåller "Katt"
+        try (Stream<Path> s = Files.walk(rot)) {
+            s.filter(Files::isRegularFile)
+             .filter(p -> p.getFileName().toString().contains("Katt"))
+             .forEach(p -> System.out.println("Namn: " + p));
+        }
+
+        // Filer med texten "Lösenord" i sig
+        try (Stream<Path> s = Files.walk(rot)) {
+            s.filter(Files::isRegularFile)
+             .filter(p -> innehåller(p, "Lösenord"))
+             .forEach(p -> System.out.println("Text: " + p));
+        }
+
+        // Hitta och radera filen "Hemlighet"
+        try (Stream<Path> s = Files.walk(rot)) {
+            for (Path p : s.filter(Files::isRegularFile)
+                           .filter(f -> f.getFileName().toString().contains("Hemlighet"))
+                           .toList()) {
+                Files.delete(p);
+                System.out.println("Raderade: " + p);
+            }
+        }
+    }
+
+    static boolean innehåller(Path fil, String text) {
+        try {
+            return Files.readString(fil).contains(text);
+        } catch (IOException e) {
+            return false;   // binära eller oläsbara filer hoppar vi över
+        }
+    }
+}
+```
+
+Utskrift (på Linux):
+
+```text
+Namn: hemligt/Katt.txt
+Text: hemligt/under/anteckningar.txt
+Raderade: hemligt/Hemlighet.txt
+```
+
+Två saker att notera. Vi samlar träffarna i en `toList()` innan vi raderar, så att vi inte ändrar mappen medan strömmen fortfarande går igenom den. Och `Files.readString` kastar `MalformedInputException` på filer som inte är UTF-8-text (bilder, till exempel), vilket vi fångar och tolkar som "ingen träff".
+
 ## Ta bort en hel mapp
 
 `Files.delete` vägrar ta bort en mapp som inte är tom. Du måste ta bort innehållet först. Trick: sortera trädet i omvänd ordning, så kommer barnen före föräldrarna:

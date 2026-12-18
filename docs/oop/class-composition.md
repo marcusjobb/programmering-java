@@ -1,5 +1,6 @@
 ---
 title: Klasskomposition
+description: "En klass kan innehålla objekt av andra klasser och bygga sitt beteende genom att delegera till dem, i stället för att göra allt själv."
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
 nav_order: 100
@@ -69,9 +70,7 @@ public class Address {
     private String zipCode;
 
     public Address(String street, String city, String state, String zipCode) {
-        this.street =
-
- street;
+        this.street = street;
         this.city = city;
         this.state = state;
         this.zipCode = zipCode;
@@ -134,6 +133,126 @@ Address: 123 Main St, Cityville, Stateville, 12345
 ```
 
 Härligt! Nu har vi fått veta var John Doe bor, och vi har använt klasskomposition för att skapa en smidig och tydlig kodstruktur.
+
+## Ett exempel: en kundvagn som håller varor
+
+En klass behöver inte göra allt själv. Den kan innehålla objekt av andra klasser och delegera jobbet till dem. `Person` och `Address` ovan är ett exempel. Här är ett till, där ansvaret är delat på två klasser:
+
+```java
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CartItem {
+    private final String productName;
+    private final BigDecimal price;
+    private int quantity;
+
+    public CartItem(String productName, BigDecimal price, int quantity) {
+        this.productName = productName;
+        this.price = price;
+        this.quantity = quantity;
+    }
+
+    public String getProductName() { return productName; }
+    public int getQuantity() { return quantity; }
+
+    public BigDecimal getTotal() { return price.multiply(BigDecimal.valueOf(quantity)); }
+}
+
+public class ShoppingCart {
+    private final List<CartItem> items = new ArrayList<>();
+
+    public void add(CartItem item) { items.add(item); }
+
+    public BigDecimal getTotal() {
+        return items.stream().map(CartItem::getTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    public void printReceipt() {
+        for (CartItem item : items) {
+            System.out.printf("%dx %s — %s kr%n", item.getQuantity(), item.getProductName(), item.getTotal());
+        }
+        System.out.println("Summa: " + getTotal() + " kr");
+    }
+}
+```
+
+```java
+var cart = new ShoppingCart();
+cart.add(new CartItem("Kaffe", new BigDecimal("89"), 2));
+cart.add(new CartItem("Croissant", new BigDecimal("32"), 3));
+
+cart.printReceipt();
+```
+
+### Utskrift
+
+```text
+2x Kaffe — 178 kr
+3x Croissant — 96 kr
+Summa: 274 kr
+```
+
+`ShoppingCart` innehåller en lista av `CartItem`-objekt men **är** inte en `CartItem`: det finns inget arv här. Kundvagnen äger och samordnar sina varor. `CartItem` vet hur man räknar sin egen totalsumma, och `ShoppingCart` vet hur man håller reda på flera av dem och summerar helheten. (Pengar skrivs med `BigDecimal` och inte `double`, eftersom `double` avrundar fel.)
+
+### Varför inte en enda stor klass?
+
+Allt i en klass fungerar tekniskt:
+
+```java
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+public class MonolithicCart {
+    private final List<String> names = new ArrayList<>();
+    private final List<BigDecimal> prices = new ArrayList<>();
+    private final List<Integer> quantities = new ArrayList<>();
+    // ... och metoder som håller reda på vilket index som hör ihop med vilket
+}
+```
+
+Tre parallella listor som måste hållas synkroniserade för hand är en klassisk källa till buggar. Lägg till ett namn men glöm priset och du har ett inkonsekvent tillstånd. Med `CartItem` som egen klass hänger namn, pris och antal ihop av sig själva.
+
+### Delegering: komposition i praktiken
+
+Ofta betyder komposition att den yttre klassen bara **vidarebefordrar** anrop till sina delar i stället för att göra jobbet själv:
+
+```java
+public class Engine {
+    public void start() { System.out.println("Motorn startar."); }
+}
+
+public class Radio {
+    public void turnOn() { System.out.println("Radion spelar musik."); }
+}
+
+public class Car {
+    private final Engine engine = new Engine();
+    private final Radio radio = new Radio();
+
+    public void start() {
+        engine.start();
+        radio.turnOn();
+    }
+}
+```
+
+```java
+new Car().start();
+```
+
+```text
+Motorn startar.
+Radion spelar musik.
+```
+
+`Car.start()` gör inget själv. Den ber sina delar göra sitt jobb. `Car` vet *att* den har en motor, men inte *hur* motorn startar, och den detaljen är inkapslad i `Engine`.
+
+### Komposition eller komposition över arv?
+
+Den här sidan svarar på "hur bygger jag en klass av mindre, samarbetande delar?", en generell teknik oavsett om arv är inblandat. [Komposition över arv](composition-over-inheritance.md) svarar på en annan fråga: "jag överväger att ärva för att återanvända beteende, är komposition ett bättre val?". En bil *har en* motor. Den *är* inte en motor.
 
 ## Slutsats
 

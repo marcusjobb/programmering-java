@@ -30,7 +30,7 @@ För att skapa en tabell i SQL Server använder vi följande syntax:
 ```sql
 CREATE TABLE tableName (
     column1 dataType1 constraints,
-    column2 dataType2 constraints,
+    column2 dataType2 constraints
 );
 ```
 
@@ -41,7 +41,7 @@ För att skapa en tabell i SQLite använder vi en liknande syntax, men SQLite ä
 ```sql
 CREATE TABLE tableName (
     column1 dataType1 constraints,
-    column2 dataType2 constraints,
+    column2 dataType2 constraints
 );
 ```
 
@@ -52,7 +52,7 @@ I MySQL används också liknande syntax för att skapa en tabell:
 ```sql
 CREATE TABLE tableName (
     column1 dataType1 constraints,
-    column2 dataType2 constraints,
+    column2 dataType2 constraints
 );
 ```
 
@@ -66,7 +66,7 @@ I SQL Server definieras en primärnyckel på följande sätt:
 
 ```sql
 CREATE TABLE tableName (
-    primaryKeyColumn dataType constraints PRIMARY KEY,
+    primaryKeyColumn dataType constraints PRIMARY KEY
 );
 ```
 
@@ -107,7 +107,7 @@ CREATE TABLE tableName (
 
 ### SQLite
 
-SQLite stödjer också främmande nycklar, men de är inte lika strikta som i SQL Server. Här är hur en främmande nyckel kan definieras:
+SQLite stödjer också främmande nycklar, men de är avstängda som standard. Du måste slå på dem för varje anslutning med `PRAGMA foreign_keys = ON;`, annars kontrolleras inget. Här är hur en främmande nyckel kan definieras:
 
 ```sql
 CREATE TABLE tableName (
@@ -134,7 +134,7 @@ Här är ett exempel som visar hur tabellen "cars" kan skapas för varje databas
 
 ```sql
 CREATE TABLE cars (
-    CarId INT PRIMARY KEY,
+    CarId INT IDENTITY(1,1) PRIMARY KEY,
     Model VARCHAR(30) NOT NULL,
     Brand VARCHAR(50)
 );
@@ -159,6 +159,38 @@ CREATE TABLE cars (
     Brand VARCHAR(50)
 );
 ```
+
+## Ett helt exempel: Student och Kurs
+
+Mallarna ovan blir mer begripliga med riktiga namn. Här skapar vi en tabell, lägger in en rad, hämtar den, ändrar strukturen och kopplar en andra tabell till den första:
+
+```sql
+CREATE TABLE Student (
+    Id INT PRIMARY KEY,
+    Namn VARCHAR(100) NOT NULL,
+    Epost VARCHAR(255) UNIQUE,
+    Fodelsedatum DATE
+);
+
+INSERT INTO Student (Id, Namn, Epost, Fodelsedatum)
+VALUES (1, 'Kim Andersson', 'kim@example.com', '2001-04-12');
+
+SELECT Namn, Epost FROM Student
+WHERE Fodelsedatum > '2000-01-01';
+
+ALTER TABLE Student ADD COLUMN Program VARCHAR(100);
+
+CREATE TABLE Kurs (
+    Id INT PRIMARY KEY,
+    Namn VARCHAR(100) NOT NULL,
+    StudentId INT,
+    FOREIGN KEY (StudentId) REFERENCES Student(Id)
+);
+```
+
+`StudentId` i `Kurs` pekar på `Id` i `Student`. Varje kursrad hör ihop med en student, utan att studentens uppgifter behöver dupliceras. Försöker du lägga in en kurs för student 99, som inte finns, säger databasen nej (i SQLite om du slagit på `PRAGMA foreign_keys`).
+
+Satserna är körda i MySQL 8, PostgreSQL 16, SQL Server 2022 och SQLite, med en skillnad: SQL Server skriver `ALTER TABLE Student ADD Program VARCHAR(100);`, utan ordet `COLUMN`. Vill du ha automatiskt stigande id i PostgreSQL skriver du `Id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY`.
 
 ## Summan av kardemumman
 

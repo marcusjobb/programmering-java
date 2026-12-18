@@ -1,5 +1,6 @@
 ---
 title: Inkapsling
+description: "Inkapsling handlar om att skydda ett objekts data så att bara klassen själv bestämmer vad som händer med den. Här ser du hur private, getters och validering gör det."
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
 nav_order: 60
@@ -48,9 +49,7 @@ Inkapsling har många spännande användningsområden inom Java-programmering! H
 
 1. **Skapa Klasser och Objekt**: Tänk dig att varje skapelse i vårt program är som en hjältinna som hjälper till att lösa våra programmeringsutmaningar. Med hjälp av inkapsling kan vi definiera vilka delar av hjältarna som är synliga för resten av programmet och hur de kan samverka. Låt oss låta våra klasser skinna och stråla som ljuspunkter i vår kod!
 
-2. **Egenskaper med Getters och Setters**: Tänk dig att våra klasser är som sagolika ting som behöver hanteras med omsorg. Genom att använda getters och setters kan vi kontrollera åtkomsten till våra sagolika ting och låta dem läsas och skrivas på ett tryggt och
-
- kontrollerat sätt. Låt oss ge våra ting möjlighet att lysa och sprida glädje i vår kod!
+2. **Egenskaper med Getters och Setters**: Tänk dig att våra klasser är som sagolika ting som behöver hanteras med omsorg. Genom att använda getters och setters kan vi kontrollera åtkomsten till våra sagolika ting och låta dem läsas och skrivas på ett tryggt och kontrollerat sätt. Låt oss ge våra ting möjlighet att lysa och sprida glädje i vår kod!
 
 3. **Gränssnitt (Interfaces)**: Tänk dig att våra klasser är som unika förmågor som kan kommunicera med varandra på ett magiskt sätt. Genom att använda gränssnitt kan vi separera definitionen av en klass från hur den används. Detta ger oss en förtrollande flexibilitet och låter våra klasser samarbeta med lätthet!
 
@@ -111,6 +110,94 @@ public class Main {
 ```
 
 I detta exempel har vi en klass `Superhero` som representerar en fantastisk hjältinna med namnet och krafterna. Med hjälp av inkapsling är dessa egenskaper privata och kan endast nås och ändras genom metoder som `getName`, `getPowers` och `setPowers`. På så sätt kan vi säkerställa att vårt hjältinna är trygg och kan dela sina magiska krafter med världen på ett kontrollerat sätt!
+
+## Vad händer utan inkapsling?
+
+Tänk dig ett bankkonto utan lås på dörren:
+
+```java
+// Utan inkapsling — alla kan göra vad de vill
+public class OpenAccount {
+    public double balance = 1000;   // publikt fält — farligt!
+}
+
+OpenAccount account = new OpenAccount();
+account.balance = -99999;           // ingen koll, ingen validering
+System.out.println(account.balance);   // -99999.0
+```
+
+Ingen kontroll och inga spärrar: vad som helst kan hända med dina data. Ett **publikt fält** är i princip alltid fel.
+
+## Lösningen: privat fält, kontrollerade metoder
+
+Gör fältet `private` och släpp bara in via metoder som kontrollerar att värdet är rimligt:
+
+```java
+public class SafeAccount {
+    private double balance;   // privat — ingen utifrån kan röra det
+
+    public SafeAccount(double startBalance) {
+        this.balance = startBalance;
+    }
+
+    public double getBalance() { return balance; }   // alla kan läsa, ingen setter
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+
+    public boolean withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            return true;
+        }
+        return false;
+    }
+}
+```
+
+```java
+SafeAccount account = new SafeAccount(1000);
+System.out.println("Saldo: " + account.getBalance() + " kr");   // 1000.0
+
+account.deposit(500);
+System.out.println("Saldo: " + account.getBalance() + " kr");   // 1500.0
+
+boolean succeeded = account.withdraw(200);
+System.out.println("Uttag lyckades: " + succeeded);             // true
+System.out.println("Saldo: " + account.getBalance() + " kr");   // 1300.0
+
+boolean failed = account.withdraw(9999);
+System.out.println("Uttag lyckades: " + failed);                // false
+```
+
+Konstruktorn är den enda ingångsporten när objektet skapas, och metoderna avvisar ogiltiga operationer. Saldot kan aldrig hamna i ett ogiltigt tillstånd. Observera att det inte finns någon `setBalance`: utan setter kan ingen utifrån skriva ett värde direkt, bara via `deposit` och `withdraw`. (C# gör samma sak med `{ get; private set; }`, se [Properties och getters/setters](properties.md).)
+
+## Ditt jobb som klassdesigner
+
+Ställ dig alltid de här frågorna om varje fält:
+
+- Behöver kod utanför klassen **läsa** det? → en publik getter.
+- Behöver kod utanför klassen **ändra** det? → en setter eller en metod med validering (sällan rätt att släppa in helt fritt).
+- Är det intern logik som ingen annan ska röra? → `private`, utan getter.
+
+Det är inte bara teknik. Det är design.
+
+## Oföränderliga objekt: `final` och `record`
+
+Vill du gå ett steg längre än "ingen setter" kan du göra fältet `final`, så att inte ens klassen själv kan ändra det efter konstruktionen. Det passar för sådant som aldrig ska ändras, som ett kontonummer eller ett skapandedatum. Är hela objektet bara data är en `record` kortast:
+
+```java
+// Alla fält är private final, och getters, equals och toString skapas åt dig
+public record Transaction(String type, double amount) { }
+
+var t = new Transaction("Insättning", 500);
+System.out.println(t);   // Transaction[type=Insättning, amount=500.0]
+```
+
+Vill du "ändra" en record skapar du en ny. Se [Record i Java](../data-structures/records.md).
 
 ## Summan av kardemumman
 

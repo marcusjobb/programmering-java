@@ -14,6 +14,13 @@ Programmera och Reagera på Spännande Händelser!
 
 I denna översikt kommer vi att dyka in i konceptet händelser i Java. Händelser är en kraftfull funktion som låter oss agera på händelser som inträffar under körningen av vårt Java-program. Genom att använda händelser kan vi skapa mer dynamiska och interaktiva applikationer. Låt oss börja med att förstå vad händelser är och varför de är så användbara inom programmering. Vidare kommer vi att upptäcka olika användningsområden där händelser kan tillämpas för att förbättra våra program.
 
+## När du läst detta ska du kunna
+
+- Förklara vad en händelse är och varför sändaren inte behöver veta vem som lyssnar
+- Bygga en händelsekälla med ett gränssnitt, en lyssnarlista och en registreringsmetod
+- Registrera lyssnare med klasser och med lambdauttryck
+- Känna till `PropertyChangeSupport` som Javas färdiga mekanism för ändringshändelser
+
 ## Vad är händelser i Java?
 
 Händelser i Java är en mekanism som låter oss reagera på specifika händelser som uppstår under programkörningen. Istället för att använda if-satser eller liknande för att kontrollera och hantera olika scenarier, kan vi definiera händelser som utlöses när något specifikt händer i vårt program.
@@ -110,6 +117,59 @@ eventSource.registerEventHandler(event -> System.out.println("Lambda fick: " + e
 ```
 
 Ett fullständigt exempel med flera händelser finns i [Exempel](examples.md).
+
+## Javas färdiga mekanism: PropertyChangeSupport
+
+Du behöver inte alltid bygga lyssnarlistan själv. Paketet `java.beans` har `PropertyChangeSupport`, som sköter listan och anropen åt dig, och som är standardlösningen för "ett värde har ändrats":
+
+```java
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+
+class Hero {
+    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private int level = 1;
+
+    public void addPropertyChangeListener(PropertyChangeListener listener) {
+        changes.addPropertyChangeListener(listener);
+    }
+
+    public void removePropertyChangeListener(PropertyChangeListener listener) {
+        changes.removePropertyChangeListener(listener);
+    }
+
+    public int getLevel() { return level; }
+
+    public void levelUp() {
+        int old = level;
+        level++;
+        changes.firePropertyChange("level", old, level);   // gammalt och nytt värde skickas med
+    }
+}
+```
+
+```java
+Hero hero = new Hero();
+hero.addPropertyChangeListener(e ->
+        System.out.println(e.getPropertyName() + " gick från " + e.getOldValue() + " till " + e.getNewValue()));
+
+hero.levelUp();
+hero.levelUp();
+```
+
+```text
+level gick från 1 till 2
+level gick från 2 till 3
+```
+
+Lyssnaren är ett funktionellt gränssnitt, så en lambda räcker. Det är samma tänk som `Hero` med `LevelUp`-eventet i C#-boken: hjälten vet inte vad som händer när den levlar upp, bara att den ska säga till. (Klassen `java.util.Observable` som du kan stöta på i gammal kod är markerad som föråldrad sedan Java 9, välj `PropertyChangeSupport` eller ditt eget gränssnitt.)
+
+## TL;DR
+
+- En händelse är en signal en klass skickar ut när något hänt. Andra delar av koden lyssnar utan att sändaren känner till dem.
+- Java har inget `event`-nyckelord: du bygger en lyssnarlista av ett funktionellt gränssnitt, håller den `private` och släpper bara ut en registreringsmetod.
+- Lyssnare registreras som klasser eller lambdor. Namnge händelser i dåtid: det som redan hänt.
+- `PropertyChangeSupport` är den färdiga varianten för ändrade värden.
 
 ## Summering
 

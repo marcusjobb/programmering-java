@@ -1,5 +1,6 @@
 ---
 title: var
+description: "Med var låter du kompilatorn lista ut typen på en lokal variabel, men du bestämmer fortfarande själv när det är en bra idé."
 author: Marcus Ackre Medina
 parent: Variabler
 nav_order: 50

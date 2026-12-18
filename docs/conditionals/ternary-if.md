@@ -1,5 +1,6 @@
 ---
 title: Ternary if
+description: "Ternary if är ett kortare sätt att välja mellan två värden på en rad."
 author: Marcus Ackre Medina
 parent: If
 nav_order: 40

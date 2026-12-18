@@ -1,5 +1,6 @@
 ---
 title: Komposition över arv
+description: "Arv modellerar är en, komposition modellerar har en. När egenskaper kan kombineras fritt är komposition ofta den enklare vägen."
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)
 nav_order: 110
@@ -121,11 +122,11 @@ class Family
 
     public HumanPet getFather(){ return father; }
     public HumanPet getMother(){ return mother; }
-    public HumanPet getChild(){ return child; }
+    public HumanPet[] getChild(){ return child; }
     public Pet[] getFamilyPets(){ return familyPets; }
     public void setFather(HumanPet father){ this.father = father; }
     public void setMother(HumanPet mother){ this.mother = mother; }
-    public void setChild(HumanPet child){ this.child = child; }
+    public void setChild(HumanPet[] child){ this.child = child; }
     public void setFamilyPets(Pet[] familyPets){ this.familyPets = familyPets; }
 }
 ```
@@ -211,6 +212,94 @@ I `Main`-klassen skapar vi instanser av `Lightsaber` och `Blaster` som represent
 Detta exempel visar hur vi kan använda komposition för att sammansätta klasser och uppnå flexibilitet och återanvändbarhet. Istället för att ha en hierarki av klasser med olika kombinationer av vapen, kan vi enkelt kombinera olika karaktärer och vapen genom att ändra vilka objektinstanser som tilldelas till varje karaktär.
 
 Fråga dig: *är* den en sån, eller *har* den en sån? Det svaret räddar dig från många kluriga klassträd.
+
+## Var arv börjar krångla
+
+Arv fungerar bra så länge karaktärerna skiljer sig åt i **en** dimension, till exempel hur de låter. Problemet uppstår när de skiljer sig åt i flera samtidigt. Säg att spelet växer och karaktärer ska kunna flyga *eller* inte, simma *eller* inte och ha vapen *eller* inte, i alla kombinationer. Med arv blir det en klass per kombination:
+
+```java
+// (konstruktorerna är utelämnade för att hålla det kort)
+class FlyingSwimmingArmedCharacter extends Character { }
+class FlyingArmedCharacter extends Character { }
+class SwimmingArmedCharacter extends Character { }
+class FlyingCharacter extends Character { }
+// ... och så vidare, för varje kombination
+```
+
+Det kallas en **kombinatorisk explosion**. Fyra oberoende egenskaper ger upp till sexton klasser, och en femte dubblerar det igen. Arv är fel verktyg när egenskaperna inte bildar en naturlig hierarki utan bara kan kombineras fritt. Dessutom har Java bara enkelt arv, så "flygande och simmande" går inte ens att lösa med två basklasser.
+
+## Lösningen: bygg av delar
+
+Komposition modellerar **"har en"** i stället för **"är en"**. En karaktär *har* en förmåga att röra sig, i stället för att *vara* en `FlyingCharacter`. Varje förmåga blir ett interface med några implementationer, och karaktären får de den behöver:
+
+```java
+interface Movable {
+    void move();
+}
+
+class Flying implements Movable {
+    @Override public void move() { System.out.println("Flyger genom luften."); }
+}
+
+class Swimming implements Movable {
+    @Override public void move() { System.out.println("Simmar genom vattnet."); }
+}
+
+interface Attacker {
+    void attack();
+}
+
+class Sword implements Attacker {
+    @Override public void attack() { System.out.println("Svärdet viner!"); }
+}
+
+class Fighter {
+    private final Movable movement;
+    private final Attacker weapon;   // null = obeväpnad
+
+    public Fighter(Movable movement, Attacker weapon) {
+        this.movement = movement;
+        this.weapon = weapon;
+    }
+
+    public Fighter(Movable movement) { this(movement, null); }
+
+    public void move() { movement.move(); }
+
+    public void attack() {
+        if (weapon != null) weapon.attack();
+    }
+}
+```
+
+```java
+var eagle = new Fighter(new Flying());
+var shark = new Fighter(new Swimming(), new Sword());
+
+eagle.move();
+shark.move();
+eagle.attack();   // obeväpnad — inget händer
+shark.attack();
+```
+
+```text
+Flyger genom luften.
+Simmar genom vattnet.
+Svärdet viner!
+```
+
+Flygande och beväpnad, simmande och obeväpnad, eller någon annan kombination: samma `Fighter`-klass, olika komponenter inskickade. Ingen ny klass per kombination. En ny rörelsetyp är en klass till som implementerar `Movable`, och inga befintliga klasser rörs. Det här är i grunden *strategimönstret*: beteendet är en utbytbar del, inte en del av klasshierarkin.
+
+## Så väljer du
+
+| Fråga | Svar pekar mot |
+|---|---|
+| Är det en tydlig "är en"-relation? (`Dog` är ett `Animal`) | Arv |
+| Skiljer sig objekten åt i flera oberoende dimensioner? | Komposition |
+| Behöver beteendet kunna bytas ut medan programmet körs? | Komposition (byt ut komponenten) |
+| Är hierarkin ett eller två steg djup och stabil? | Arv är okej |
+
+De utesluter inte varandra. `Fighter` kan fortfarande ärva grundläggande fält som `name` och `health` från en basklass, samtidigt som den bygger ihop sitt beteende av utbytbara delar. Många robusta designer använder båda: en tunn, stabil arvshierarki för det som verkligen är en "är en"-relation, och komposition för allt som varierar fritt.
 
 ## Summan av kardemumman
 

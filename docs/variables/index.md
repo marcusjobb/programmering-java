@@ -1,5 +1,6 @@
 ---
 title: Variabler
+description: "Variabler är behållare för data: hur du deklarerar dem, ger dem ett värde och väljer rätt datatyp."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 20

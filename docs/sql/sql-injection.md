@@ -1,6 +1,6 @@
 ---
 title: SQL injection
-description: "SQL injection är en av de äldsta och farligaste säkerhetsbristerna inom webbutveckling — och en av de enklaste att undvika, om man vet vad man ska se upp…"
+description: "SQL injection är en av de äldsta och farligaste säkerhetsbristerna, och parametriserade frågor är skyddet."
 parent: SQL
 nav_order: 140
 ---

@@ -1,5 +1,6 @@
 ---
 title: Enum
+description: "En enum kan vara en enkel lista av värden eller en hel klass, och här ser du när du ska välja vad."
 author: Marcus Ackre Medina
 parent: Variabler
 nav_order: 160

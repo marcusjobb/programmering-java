@@ -1,5 +1,6 @@
 ---
 title: Byte och Short
+description: "Byte och short är små heltalstyper som sparar minne när du vet att talen håller sig inom smala gränser."
 author: Marcus Ackre Medina
 parent: Variabler
 nav_order: 90

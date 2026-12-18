@@ -1,5 +1,6 @@
 ---
 title: Loop kontroller
+description: "Med break, continue och return styr du när en loop ska avbrytas, hoppa över ett varv eller lämna metoden."
 author: Marcus Ackre Medina
 parent: Loopar
 nav_order: 90

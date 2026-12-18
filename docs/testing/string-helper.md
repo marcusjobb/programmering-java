@@ -15,113 +15,129 @@ Test-Driven Development (TDD) är en utvecklingsmetodik där tester skrivs innan
 skapas. Vi kommer att tillämpa TDD för att utveckla en klass kallad StringHelper. Denna klass
 kommer att innehålla olika metoder för strängmanipulation.
 
-Var noga med att ditt Mavenprojekt innehåller
-följande beroenden:
+Var noga med att ditt Mavenprojekt innehåller följande beroende och plugin:
 
 ```xml
 <dependencies>
     <dependency>
         <groupId>org.junit.jupiter</groupId>
         <artifactId>junit-jupiter</artifactId>
-        <version>5.9.3</version>
+        <version>5.11.4</version>
         <scope>test</scope>
     </dependency>
 </dependencies>
+
+<build>
+    <plugins>
+        <plugin>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.5.2</version>
+        </plugin>
+    </plugins>
+</build>
 ```
 
 ## Steg 1: Skapa projekt och StringHelper-klass
 
 Först börjar vi med att skapa ett nytt Java-projekt i din favorit-IDE (Integrated Development
-Environment). Skapa sedan en ny Java-klass med namnet "StringHelper".
+Environment). Skapa sedan en ny Java-klass med namnet `StringHelper` i paketet `com.marcusjobb`.
 
 ```java
+package com.marcusjobb;
+
+import java.util.List;
+
 public class StringHelper {
-    package com.marcusjobb;
-
-    import java.util.Arrays;
-    import java.util.List;
-
+    // Metoderna kommer här
 }
 ```
 
-## Steg 2: Skapa metoden GetWord
+Vi bygger metod för metod. Java har inga standardvärden för parametrar, så de metoder som ska använda
+mellanslag som standardseparator får två varianter (överlagring): en utan och en med `separator`.
+Metodnamn i Java skrivs med liten begynnelsebokstav, så vi kallar dem `getWord` och inte `GetWord`.
+Varje skelett kastar `UnsupportedOperationException`, så att inget testar grönt av misstag.
 
-Nu ska vi skapa metoder till vår klass att implementera metoden "GetWord", som returnerar ett specifikt ord från en sträng vid ett givet index. Om ett separator tecken anges delar metoden strängen baserat på det.
+## Steg 2: Skapa metoden getWord
+
+Nu ska vi skapa metoden `getWord`, som returnerar ett specifikt ord från en sträng vid ett givet index. Om ett separator-tecken anges delar metoden strängen baserat på det.
 
 ```java
+/** Ordet på plats index, eller "" om indexet är ogiltigt. Mellanslag är standardseparator. */
+public String getWord(String text, int index) {
+    throw new UnsupportedOperationException();
+}
+
 /**
  * Returnerar ett specifikt ord från en sträng vid ett givet index.
- * Om ett separator-tecken anges, delas strängen baserat på det.
  *
  * @param text      strängen som ska delas och behandlas
- * @param x         indexet för det önskade ordet i strängen
- * @param separator (valfritt) tecknet som används för att dela strängen, standardvärde är mellanslag
+ * @param index     indexet för det önskade ordet i strängen
+ * @param separator tecknet som används för att dela strängen
  * @return det önskade ordet vid det givna indexet eller en tom sträng om indexet är ogiltigt
  */
-public String GetWord(String text, int x, char separator) {
-    // Implementera koden för att få ordet vid det givna indexet från strängen
-    // och dela strängen med separator om det är angivet.
-    return "";
+public String getWord(String text, int index, char separator) {
+    throw new UnsupportedOperationException();
 }
 ```
 
-## Steg 3: Skapa metoden StringToList
+## Steg 3: Skapa metoden stringToList
 
-Nästa metod vi ska implementera är "StringToList", som tar en sträng och returnerar en lista med dess ord, delade genom ett separator-tecken om det är angivet.
+Nästa metod vi ska implementera är `stringToList`, som tar en sträng och returnerar en lista med dess ord, delade genom ett separator-tecken (mellanslag om inget anges). Varje ord trimmas.
 
 ```java
+public List<String> stringToList(String text) {
+    throw new UnsupportedOperationException();
+}
+
 /**
- * Delar en sträng baserat på ett separator-tecken (om angivet) och returnerar en lista med dess ord.
+ * Delar en sträng vid ett separator-tecken och returnerar en lista med dess trimmade delar.
  *
  * @param text      strängen som ska delas och behandlas
- * @param separator (valfritt) tecknet som används för att dela strängen, standardvärde är mellanslag
- * @return en List<String> som innehåller ord från den ursprungliga strängen
+ * @param separator tecknet som används för att dela strängen
+ * @return en List<String> som innehåller delarna av den ursprungliga strängen
  */
-public List<String> StringToList(String text, char separator) {
-    // Implementera koden för att dela strängen och returnera en List<String>.
-    return new ArrayList<>();
+public List<String> stringToList(String text, char separator) {
+    throw new UnsupportedOperationException();
 }
 ```
 
-## Steg 4: Skapa metoden RemoveWord
+## Steg 4: Skapa metoden removeWord
 
-Nu ska vi skapa metoden "RemoveWord", som tar bort ett specifikt ord från en given text och returnerar den uppdaterade texten.
+Nu ska vi skapa metoden `removeWord`, som tar bort ett specifikt ord från en given text och returnerar den uppdaterade texten.
 
 ```java
 /**
- * Tar bort ett specifikt ord från en given text och returnerar den uppdaterade texten.
+ * Tar bort alla förekomster av ett ord från en given text.
  *
  * @param text   den ursprungliga texten som ska bearbetas
  * @param remove ordet som ska tas bort från texten
  * @return den uppdaterade texten utan det specifika ordet
  */
-public String RemoveWord(String text, String remove) {
-    // Implementera koden för att ta bort ett specifikt ord från texten.
-    return "";
+public String removeWord(String text, String remove) {
+    throw new UnsupportedOperationException();
 }
 ```
 
-## Steg 5: Skapa metoden RemoveWordAt
+## Steg 5: Skapa metoden removeWordAt
 
-Nu ska vi implementera metoden "RemoveWordAt", som tar bort ett ord från en given text baserat på dess index i texten.
+Nu ska vi implementera metoden `removeWordAt`, som tar bort ett ord från en given text baserat på dess index i texten.
 
 ```java
 /**
- * Tar bort ett ord från en given text baserat på dess index i texten.
+ * Tar bort ett ord från en given text baserat på dess index i texten (0-baserat).
  *
- * @param text den ursprungliga texten som ska bearbetas
- * @param pos  indexet för ordet som ska tas bort
- * @return den uppdaterade texten utan det ordet vid det givna indexet
+ * @param text     den ursprungliga texten som ska bearbetas
+ * @param position indexet för ordet som ska tas bort
+ * @return den uppdaterade texten, eller texten orörd om indexet är ogiltigt
  */
-public String RemoveWordAt(String text, int pos) {
-    // Implementera koden för att ta bort ordet vid det givna indexet från texten.
-    return "";
+public String removeWordAt(String text, int position) {
+    throw new UnsupportedOperationException();
 }
 ```
 
-## Steg 6: Skapa metoden InsertWordAfter
+## Steg 6: Skapa metoden insertWordAfter
 
-Vi kommer nu att skapa metoden "InsertWordAfter", som lägger till ett ord efter ett annat ord i en given text.
+Vi kommer nu att skapa metoden `insertWordAfter`, som lägger till ett ord efter ett annat ord i en given text.
 
 ```java
 /**
@@ -132,140 +148,32 @@ Vi kommer nu att skapa metoden "InsertWordAfter", som lägger till ett ord efter
  * @param add   det nya ordet som ska läggas till
  * @return den uppdaterade texten med det nya ordet infogat efter det angivna ordet
  */
-public String InsertWordAfter(String text, String after, String add) {
-// Implementera koden för att lägga till ett ord efter ett annat ord i texten.
-return "";
+public String insertWordAfter(String text, String after, String add) {
+    throw new UnsupportedOperationException();
 }
 ```
 
-## Steg 7: Skapa metoden SwapWords
+## Steg 7: Skapa metoden swapWords
 
-Slutligen, låt oss implementera metoden "SwapWords", som byter plats på två ord i en given text.
+Slutligen, låt oss implementera metoden `swapWords`, som byter plats på två ord i en given text.
 
+```java
 /**
-* Byter plats på två ord i en given text.
-*
-* @param text  den ursprungliga texten som ska bearbetas
-* @param word1 det första ordet som ska byta plats
-* @param word2 det andra ordet som ska byta plats
-* @return den uppdaterade texten med de två orden bytta
-*/
-```java
-public String SwapWords(String text, String word1, String word2) {
-    // Implementera koden för att byta plats på två ord i texten.
-    return "";
+ * Byter plats på två ord i en given text.
+ *
+ * @param text  den ursprungliga texten som ska bearbetas
+ * @param word1 det första ordet som ska byta plats
+ * @param word2 det andra ordet som ska byta plats
+ * @return den uppdaterade texten med de två orden bytta
+ */
+public String swapWords(String text, String word1, String word2) {
+    throw new UnsupportedOperationException();
 }
-```
-## Hela klassen
-
-Här är hela StringHelper-klassen med alla metoder implementerade:
-
-```java
-package com.marcusjobb;
-
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
-
-public class StringHelper {
-    /**
-     * Returnerar ett specifikt ord från en sträng vid ett givet index.
-     * Om ett separator-tecken anges, delas strängen baserat på det.
-     *
-     * @param text      strängen som ska delas och behandlas
-     * @param x         indexet för det önskade ordet i strängen
-     * @param separator (valfritt) tecknet som används för att dela strängen, standardvärde är mellanslag
-     * @return det önskade ordet vid det givna indexet eller en tom sträng om indexet är ogiltigt
-     */
-    public String GetWord(String text, int x, char separator) {
-        // Implementera koden för att få ordet vid det givna indexet från strängen
-        // och dela strängen med separator om det är angivet.
-        String[] words = text.split(Character.toString(separator));
-        if (x >= 0 && x < words.length) {
-            return words[x];
-        }
-        return "";
-
-    }
-
-    /**
-     * Delar en sträng baserat på ett separator-tecken (om angivet) och returnerar en lista med dess ord.
-     *
-     * @param text      strängen som ska delas och behandlas
-     * @param separator (valfritt) tecknet som används för att dela strängen, standardvärde är mellanslag
-     * @return en List<String> som innehåller ord från den ursprungliga strängen
-     */
-    public List<String> StringToList(String text, char separator) {
-        // Implementera koden för att dela strängen och returnera en List<String>.
-        return Arrays.asList(text.split(Character.toString(separator)));
-    }
-
-    /**
-     * Tar bort ett specifikt ord från en given text och returnerar den uppdaterade texten.
-     *
-     * @param text   den ursprungliga texten som ska bearbetas
-     * @param remove ordet som ska tas bort från texten
-     * @return den uppdaterade texten utan det specifika ordet
-     */
-    public String RemoveWord(String text, String remove) {
-        // Implementera koden för att ta bort ett specifikt ord från texten.
-        return text.replace(remove, "");
-    }
-
-    /**
-     * Tar bort ett ord från en given text baserat på dess index i texten.
-     *
-     * @param text den ursprungliga texten som ska bearbetas
-     * @param pos  indexet för ordet som ska tas bort
-     * @return den uppdaterade texten utan det ordet vid det givna indexet
-     */
-    public String RemoveWordAt(String text, int pos) {
-        // Implementera koden för att ta bort ordet vid det givna indexet från texten.
-        String[] words = text.split("\\s+");
-        if (pos >= 0 && pos < words.length) {
-            StringBuilder result = new StringBuilder();
-            for (int i = 0; i < words.length; i++) {
-                if (i != pos) {
-                    result.append(words[i]).append(" ");
-                }
-            }
-            return result.toString().trim();
-        }
-        return text;
-    }
-
-    /**
-     * Lägger till ett ord efter ett annat ord i en given text.
-     *
-     * @param text  den ursprungliga texten som ska bearbetas
-     * @param after ordet efter vilket det nya ordet ska läggas till
-     * @param add   det nya ordet som ska läggas till
-     * @return den uppdaterade texten med det nya ordet infogat efter det angivna ordet
-     */
-    public String InsertWordAfter(String text, String after, String add) {
-        // Implementera koden för att lägga till ett ord efter ett annat ord i texten.
-        return text.replace(after, after + " " + add);
-    }
-
-    /**
-     * Byter plats på två ord i en given text.
-     *
-     * @param text  den ursprungliga texten som ska bearbetas
-     * @param word1 det första ordet som ska byta plats
-     * @param word2 det andra ordet som ska byta plats
-     * @return den uppdaterade texten med de två orden bytta
-     */
-    public String SwapWords(String text, String word1, String word2) {
-        // Implementera koden för att byta plats på två ord i texten.
-        return text.replace(word1, "TEMP").replace(word2, word1).replace("TEMP", word2);
-    }
-}
-
 ```
 
 ## Steg 8: Skapa testklassen
 
-Nu ska vi skapa en testklass för att testa vår StringHelper-klass. Vi kommer att använda JUnit för att skapa våra testfall.
+Nu ska vi skapa en testklass för att testa vår StringHelper-klass. Vi kommer att använda JUnit 5 för att skapa våra testfall. Metoden märkt `@BeforeEach` körs före varje test, så varje test får en ny `StringHelper`.
 
 ```java
 package com.marcusjobb;
@@ -288,12 +196,10 @@ public class StringHelperTest {
 
     @Test
     public void testGetWord() {
-
     }
 
     @Test
     public void testStringToList() {
-
     }
 
     @Test
@@ -314,6 +220,8 @@ public class StringHelperTest {
 }
 ```
 
+Tänk först på det vanliga fallet, sedan på det som kan gå fel: index utanför listan, negativt index, ord som saknas, tomma strängar. Skriv testerna, kör dem och se dem bli röda. Först då implementerar du.
+
 Kör dina tester innan du tittar. Är allt grönt så behöver du knappt facit, snyggt jobbat!
 
 ## Facit
@@ -327,110 +235,76 @@ package com.marcusjobb;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
+import java.util.regex.Pattern;
 
 public class StringHelper {
-    /**
-     * Returnerar ett specifikt ord från en sträng vid ett givet index.
-     * Om ett separator-tecken anges, delas strängen baserat på det.
-     *
-     * @param text      strängen som ska delas och behandlas
-     * @param x         indexet för det önskade ordet i strängen
-     * @param separator (valfritt) tecknet som används för att dela strängen, standardvärde är mellanslag
-     * @return det önskade ordet vid det givna indexet eller en tom sträng om indexet är ogiltigt
-     */
-    public String GetWord(String text, int x, char separator) {
-        // Implementera koden för att få ordet vid det givna indexet från strängen
-        // och dela strängen med separator om det är angivet.
-        String[] words = text.split(Character.toString(separator));
-        if (x >= 0 && x < words.length) {
-            return words[x];
-        }
-        return "";
+
+    /** Ordet på plats index, eller "" om indexet är ogiltigt. Mellanslag är standardseparator. */
+    public String getWord(String text, int index) {
+        return getWord(text, index, ' ');
     }
 
-    /**
-     * Delar en sträng baserat på ett separator-tecken (om angivet) och returnerar en lista med dess ord.
-     *
-     * @param text      strängen som ska delas och behandlas
-     * @param separator (valfritt) tecknet som används för att dela strängen, standardvärde är mellanslag
-     * @return en List<String> som innehåller ord från den ursprungliga strängen
-     */
-    public List<String> StringToList(String text, char separator) {
-        // Implementera koden för att dela strängen och returnera en List<String>.
-        // Trimma alla rader innan return
-        String[] words = text.split(Character.toString(separator));
-        for (int i = 0; i < words.length; i++) {
-            words[i] = words[i].trim();
-        }
-        return Arrays.asList(words);
+    /** Ordet på plats index, delat vid separatorn, eller "" om indexet är ogiltigt. */
+    public String getWord(String text, int index, char separator) {
+        String[] words = text.split(Pattern.quote(String.valueOf(separator)), -1);
+        return index >= 0 && index < words.length ? words[index] : "";
     }
 
-    /**
-     * Tar bort ett specifikt ord från en given text och returnerar den uppdaterade texten.
-     *
-     * @param text   den ursprungliga texten som ska bearbetas
-     * @param remove ordet som ska tas bort från texten
-     * @return den uppdaterade texten utan det specifika ordet
-     */
-    public String RemoveWord(String text, String remove) {
-        // Implementera koden för att ta bort ett specifikt ord från texten.
+    /** Delar texten vid mellanslag och trimmar varje del. */
+    public List<String> stringToList(String text) {
+        return stringToList(text, ' ');
+    }
+
+    /** Delar texten vid separatorn och trimmar varje del. */
+    public List<String> stringToList(String text, char separator) {
+        return Arrays.stream(text.split(Pattern.quote(String.valueOf(separator)), -1))
+                .map(String::trim)
+                .toList();
+    }
+
+    /** Tar bort alla förekomster av ett ord. Mellanslagen runt om lämnas kvar. */
+    public String removeWord(String text, String remove) {
+        if (remove.isEmpty()) return text;
         return text.replace(remove, "");
     }
 
-    /**
-     * Tar bort ett ord från en given text baserat på dess index i texten.
-     *
-     * @param text den ursprungliga texten som ska bearbetas
-     * @param pos  indexet för ordet som ska tas bort
-     * @return den uppdaterade texten utan det ordet vid det givna indexet
-     */
-    public String RemoveWordAt(String text, int pos) {
-        // Implementera koden för att ta bort ordet vid det givna indexet från texten.
-        String[] words = text.split("\\s+");
-        if (pos >= 0 && pos < words.length) {
-            StringBuilder result = new StringBuilder();
-            for (int i = 0; i < words.length; i++) {
-                if (i != pos) {
-                    result.append(words[i]).append(" ");
-                }
+    /** Tar bort ordet på en given plats (0-baserat). Ogiltigt index lämnar texten orörd. */
+    public String removeWordAt(String text, int position) {
+        String trimmed = text.trim();
+        if (trimmed.isEmpty()) return text;
+
+        String[] words = trimmed.split("\\s+");
+        if (position < 0 || position >= words.length) return text;
+
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < words.length; i++) {
+            if (i != position) {
+                if (result.length() > 0) result.append(' ');
+                result.append(words[i]);
             }
-            return result.toString().trim();
         }
-        return text;
+        return result.toString();
     }
 
-    /**
-     * Lägger till ett ord efter ett annat ord i en given text.
-     *
-     * @param text  den ursprungliga texten som ska bearbetas
-     * @param after ordet efter vilket det nya ordet ska läggas till
-     * @param add   det nya ordet som ska läggas till
-     * @return den uppdaterade texten med det nya ordet infogat efter det angivna ordet
-     */
-    public String InsertWordAfter(String text, String after, String add) {
-        // Kontrollera edge cases
-        if (!text.contains(after)) return text;
-        if (text.equals("") || after.equals("") || add.equals("")) return text;
+    /** Lägger ett ord direkt efter ett annat. */
+    public String insertWordAfter(String text, String after, String add) {
+        if (after.isEmpty() || add.isEmpty() || !text.contains(after)) return text;
 
-        // gör jobbet
         return text.replace(after, after + " " + add);
     }
 
-    /**
-     * Byter plats på två ord i en given text.
-     *
-     * @param text  den ursprungliga texten som ska bearbetas
-     * @param word1 det första ordet som ska byta plats
-     * @param word2 det andra ordet som ska byta plats
-     * @return den uppdaterade texten med de två orden bytta
-     */
-    public String SwapWords(String text, String word1, String word2) {
-        // Implementera koden för att byta plats på två ord i texten.
-        return text.replace(word1, "TEMP").replace(word2, word1).replace("TEMP", word2);
+    /** Byter plats på två ord. Saknas något av dem lämnas texten orörd. */
+    public String swapWords(String text, String word1, String word2) {
+        if (word1.isEmpty() || word2.isEmpty()) return text;
+        if (!text.contains(word1) || !text.contains(word2)) return text;
+
+        String placeholder = "\0";
+        return text.replace(word1, placeholder).replace(word2, word1).replace(placeholder, word2);
     }
 }
 ```
+
+Två saker att notera. I Java kastar `text.replace("", "x")` inget fel: den stoppar in `x` mellan varje tecken (`"abc"` blir `"xaxbxcx"`). Därför kontrollerar vi tom sträng först. Och `swapWords` byter via en tillfällig markör (`"\0"`) så att andra ordet inte skrivs över av det första. Dessutom använder vi `Pattern.quote` och `-1` i `split`, så att en separator som `.` eller `|` tas som vanligt tecken och så att tomma delar sist i strängen inte försvinner.
 
 Här är lösningen på testklassen:
 
@@ -452,18 +326,19 @@ public class StringHelperTest {
     public void beforeEach() {
         stringHelper = new StringHelper();
     }
+
     @Test
     public void testGetWord() {
         String text = "It's not wise to upset a Wookiee";
-        char separator = ' ';
 
         // Vanlig test
-        assertEquals("wise", stringHelper.GetWord(text, 2, separator));
-        assertEquals("Wookiee", stringHelper.GetWord(text, 6, separator));
+        assertEquals("wise", stringHelper.getWord(text, 2));
+        assertEquals("Wookiee", stringHelper.getWord(text, 6));
+        assertEquals("Leia", stringHelper.getWord("Luke,Leia,Han", 1, ','));
 
         // Edge case
-        assertEquals("", stringHelper.GetWord(text, 10, separator));
-        assertEquals("", stringHelper.GetWord(text, -1, separator));
+        assertEquals("", stringHelper.getWord(text, 10));
+        assertEquals("", stringHelper.getWord(text, -1));
     }
 
     @Test
@@ -471,10 +346,10 @@ public class StringHelperTest {
         String text = "Luke, Leia, Han, Chewie";
 
         // Vanlig test
-        assertEquals(Arrays.asList("Luke", "Leia", "Han", "Chewie"), stringHelper.StringToList(text, ','));
+        assertEquals(Arrays.asList("Luke", "Leia", "Han", "Chewie"), stringHelper.stringToList(text, ','));
 
-        // Edge case
-        assertEquals(Arrays.asList("Luke,", "Leia,", "Han,", "Chewie"), stringHelper.StringToList(text, ' '));
+        // Edge case: fel separator, kommatecknen blir kvar
+        assertEquals(Arrays.asList("Luke,", "Leia,", "Han,", "Chewie"), stringHelper.stringToList(text));
     }
 
     @Test
@@ -482,13 +357,14 @@ public class StringHelperTest {
         String text = "May the force be with you always";
 
         // Vanlig test
-        assertEquals("May the force be with you ", stringHelper.RemoveWord(text, "always"));
-        assertEquals("May  force be with you always", stringHelper.RemoveWord(text, "the"));
-        // Observera att orden som valdes tas bort, men inte mellanslag före eller efter
-        // därav "May  force be with you always" och inte "May force be with you "
+        assertEquals("May the force be with you ", stringHelper.removeWord(text, "always"));
+        assertEquals("May  force be with you always", stringHelper.removeWord(text, "the"));
+        // Observera att ordet tas bort, men inte mellanslaget före eller efter
+        // därav "May  force be with you always" och inte "May force be with you always"
 
         // Edge case
-        assertEquals(text, stringHelper.RemoveWord(text, "Java"));
+        assertEquals(text, stringHelper.removeWord(text, "Java"));
+        assertEquals(text, stringHelper.removeWord(text, ""));
     }
 
     @Test
@@ -496,11 +372,12 @@ public class StringHelperTest {
         String text = "The force is my ally";
 
         // Vanlig test
-        assertEquals("The force my ally", stringHelper.RemoveWordAt(text, 2));
-        assertEquals("The force is ally", stringHelper.RemoveWordAt(text, 3));
+        assertEquals("The force my ally", stringHelper.removeWordAt(text, 2));
+        assertEquals("The force is ally", stringHelper.removeWordAt(text, 3));
+
         // Edge case
-        assertEquals(text, stringHelper.RemoveWordAt(text, 10));
-        assertEquals(text, stringHelper.RemoveWordAt(text, -1));
+        assertEquals(text, stringHelper.removeWordAt(text, 10));
+        assertEquals(text, stringHelper.removeWordAt(text, -1));
     }
 
     @Test
@@ -508,14 +385,13 @@ public class StringHelperTest {
         String text = "The force is strong with this one";
 
         // Vanlig test
-        assertEquals("The force is really strong with this one", stringHelper.InsertWordAfter(text, "force is", "really"));
-        assertEquals("The force is strong with the cat of this one", stringHelper.InsertWordAfter(text, "with", "the cat of"));
+        assertEquals("The force is really strong with this one", stringHelper.insertWordAfter(text, "force is", "really"));
+        assertEquals("The force is strong with the cat of this one", stringHelper.insertWordAfter(text, "with", "the cat of"));
 
         // Edge case
-        assertEquals(text, stringHelper.InsertWordAfter(text, "Java", "rocks"));
-        assertEquals(text, stringHelper.InsertWordAfter(text, "", "rocks"));
-        assertEquals(text, stringHelper.InsertWordAfter(text, "Java", ""));
-        assertEquals(text, stringHelper.InsertWordAfter(text, "is", ""));
+        assertEquals(text, stringHelper.insertWordAfter(text, "Java", "rocks"));
+        assertEquals(text, stringHelper.insertWordAfter(text, "", "rocks"));
+        assertEquals(text, stringHelper.insertWordAfter(text, "is", ""));
     }
 
     @Test
@@ -523,15 +399,23 @@ public class StringHelperTest {
         String text = "Trust the Force";
 
         // Vanlig test
-        assertEquals("Trust the Jedi", stringHelper.SwapWords(text, "Force", "Jedi"));
-        assertEquals("Force the Trust", stringHelper.SwapWords(text, "Trust", "Force"));
+        assertEquals("Force the Trust", stringHelper.swapWords(text, "Trust", "Force"));
+        assertEquals("Force the Trust", stringHelper.swapWords(text, "Force", "Trust"));
 
         // Edge case
-        assertEquals(text, stringHelper.SwapWords(text, "Java", "rocks"));
-        assertEquals(text, stringHelper.SwapWords(text, "", "rocks"));
+        assertEquals(text, stringHelper.swapWords(text, "Java", "Force"));
+        assertEquals(text, stringHelper.swapWords(text, "", "Force"));
     }
 }
 ```
+
+Sex tester: ett per metod, med både vanliga fall och gränsfall (`// Edge case`) i samma test. Har du skrivit andra tester än jag är det inte fel: huvudsaken är att du täckt gränsfallen.
+
+```text
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+```
+
+</details>
 
 ## Avslutning
 

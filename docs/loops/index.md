@@ -1,5 +1,6 @@
 ---
 title: Loopar
+description: "Loopar upprepar kod så att du slipper skriva samma sak hundra gånger: for, while, do-while och foreach."
 author: Marcus Ackre Medina
 parent: Java
 nav_order: 50

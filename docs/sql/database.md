@@ -27,27 +27,12 @@ Nu när vi har en grundläggande förståelse för vad en databas är, låt oss 
 CREATE DATABASE databaseName;
 ```
 
-### Skillnader i kod mellan SQL Server, SQLite och MySQL:
+### Skillnader mellan databassystemen
 
-- SQL Server:
+- SQL Server, MySQL och PostgreSQL: `CREATE DATABASE databaseName;`
+- SQLite: har ingen `CREATE DATABASE`. En SQLite-databas är en fil, och den skapas första gången du öppnar den, till exempel med `jdbc:sqlite:databaseName.db` (se [SQLite](sqlite.md)).
 
-```sql
-CREATE DATABASE databaseName;
-```
-
-- SQLite:
-
-```sql
-CREATE DATABASE databaseName;
-```
-
-- MySQL:
-
-```sql
-CREATE DATABASE databaseName;
-```
-
-Som vi kan se ovan är syntaxen för att skapa en databas liknande i SQL Server, SQLite och MySQL. Detta beror på att SQL-standarder används för att definiera grundläggande databashanteringskommandon.
+Grundsatsen är alltså lika i de tre serverbaserade systemen eftersom den följer SQL-standarden, men SQLite går en egen väg.
 
 ## Skapa en databas om den inte finns
 
@@ -59,6 +44,8 @@ CREATE DATABASE IF NOT EXISTS databaseName;
 
 På detta sätt kan vi säkerställa att databasen skapas bara om den inte redan är tillgänglig.
 
+`IF NOT EXISTS` på `CREATE DATABASE` finns bara i MySQL. I SQL Server skriver du `IF DB_ID(N'databaseName') IS NULL CREATE DATABASE databaseName;`. PostgreSQL har ingen motsvarighet i själva satsen, så där får klienten kolla först. I SQLite behövs det inte, eftersom filen skapas vid behov.
+
 ## Ta bort en databas
 
 Att ta bort en databas är en kritisk åtgärd och måste utföras med försiktighet. Innan du tar bort en databas, se till att göra en backup av dess innehåll för att undvika permanent förlust av data. I SQL använder vi följande kommando för att ta bort en databas:
@@ -69,27 +56,12 @@ DROP DATABASE databaseName;
 
 Tänk på att detta kommando är oåterkalleligt och all data i databasen kommer att raderas.
 
-### Skillnader i kod mellan SQL Server, SQLite och MySQL:
+### Skillnader mellan databassystemen
 
-- SQL Server:
+- SQL Server, MySQL och PostgreSQL: `DROP DATABASE IF EXISTS databaseName;`
+- SQLite: finns inte. Du tar bort databasen genom att radera filen.
 
-```sql
-DROP DATABASE databaseName;
-```
-
-- SQLite:
-
-```sql
-DROP DATABASE databaseName;
-```
-
-- MySQL:
-
-```sql
-DROP DATABASE databaseName;
-```
-
-Precis som vid skapandet av en databas är syntaxen för att ta bort en databas liknande i SQL Server, SQLite och MySQL på grund av användningen av SQL-standarder.
+`IF EXISTS` gör att satsen inte klagar när databasen redan är borta.
 
 ## Ändra namn på databasen
 
@@ -101,27 +73,14 @@ ALTER DATABASE databaseName RENAME TO new_databaseName;
 
 Var noga med att vara försiktig när du använder detta kommando för att undvika potentiella problem.
 
-### Skillnader i kod mellan SQL Server, SQLite och MySQL:
+### Skillnader mellan databassystemen
 
-- SQL Server:
+- SQL Server: `ALTER DATABASE databaseName MODIFY NAME = new_databaseName;`
+- PostgreSQL: `ALTER DATABASE databaseName RENAME TO new_databaseName;` (du får inte vara ansluten till databasen när du gör det)
+- MySQL: stöder inte att byta namn på en databas. Skapa en ny, flytta tabellerna med `RENAME TABLE databaseName.tabell TO new_databaseName.tabell;` och ta sedan bort den gamla med `DROP DATABASE databaseName;`
+- SQLite: döp om filen.
 
-```sql
-ALTER DATABASE databaseName MODIFY NAME = new_databaseName;
-```
-
-- SQLite:
-
-```sql
-ALTER DATABASE databaseName RENAME TO new_databaseName;
-```
-
-- MySQL:
-
-```sql
-ALTER DATABASE databaseName RENAME TO new_databaseName;
-```
-
-Som vi kan se ovan är syntaxen för att ändra namnet på en databas något olika i SQL Server, SQLite och MySQL. Detta beror på att olika databashanteringsverktyg har sina egna specifika kommandon för att hantera detta.
+Här skiljer sig systemen alltså på riktigt, och det är en bra anledning att läsa dokumentationen för just din databas.
 
 ## Termer
 
