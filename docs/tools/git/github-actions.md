@@ -1,5 +1,5 @@
 ---
-title: GitHub Actions
+title: GitHub Actions — CI/CD
 description: "GitHub Actions: automatisera bygge, test och leverans direkt i ditt repo."
 author: Marcus Ackre Medina
 parent: Git

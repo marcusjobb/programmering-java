@@ -3,7 +3,7 @@ title: Exempel
 description: "Ett bankkonto som sänder ut händelser för insättningar, uttag och regelbrott, med lyssnare som lambdauttryck."
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
-parent: Händelser i Java
+parent: Events
 nav_order: 10
 ---
 # Exempel

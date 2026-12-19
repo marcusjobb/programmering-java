@@ -1,5 +1,5 @@
 ---
-title: Record i Java
+title: Records
 description: "Record i Java: en kort klass för oföränderlig data, med equals, hashCode och toString på köpet."
 author: Marcus Ackre Medina
 parent: Datastrukturer

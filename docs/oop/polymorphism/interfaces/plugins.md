@@ -1,5 +1,5 @@
 ---
-title: Plugins
+title: Exempel på Pluginsystem med interfaces
 description: "Ett pluginsystem låter dig lägga till nya funktioner i en applikation utan att bygga om den. Här bygger du ett med interfaces och ServiceLoader."
 grand_parent: Polymorfism
 author: Marcus Ackre Medina

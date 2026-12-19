@@ -2,7 +2,7 @@
 title: Contribution Statistics
 description: "En action som skriver en markdown-fil med hur många commits varje person gjort, hur många rader som lagts till och tagits bort, och senaste commit. Skriven som ett Java-program."
 author: Marcus Ackre Medina
-parent: GitHub Actions Exempel
+parent: GitHub Actions, exempel
 nav_order: 10
 ---
 # Contribution Statistics

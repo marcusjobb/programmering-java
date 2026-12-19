@@ -2,7 +2,7 @@
 title: Commit historik
 description: "En action som skriver en markdown-fil med alla commits i repot och vem som gjort dem. Skriven som ett Java-program."
 author: Marcus Ackre Medina
-parent: GitHub Actions Exempel
+parent: GitHub Actions, exempel
 nav_order: 20
 ---
 # Commit historik

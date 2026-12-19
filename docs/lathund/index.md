@@ -57,8 +57,8 @@ JDBC, JPA med Hibernate och dokumentdatabaser.
 
 | Sida | Vad den täcker |
 |------|----------------|
-| [JDBC med SQLite](jdbc-sqlite.md) | JDBC med SQLite: Connection, PreparedStatement, CRUD, transaktioner och seeding utan ORM. |
-| [JPA och Hibernate](jpa-hibernate.md) | JPA och Hibernate: entiteter, SessionFactory, CRUD, transaktioner, relationer och seeding med SQLite. |
+| [JDBC med SQLite](sqlite.md) | JDBC med SQLite: Connection, PreparedStatement, CRUD, transaktioner och seeding utan ORM. |
+| [JPA och Hibernate](orm.md) | JPA och Hibernate: entiteter, SessionFactory, CRUD, transaktioner, relationer och seeding med SQLite. |
 | [MongoDB](mongodb.md) | MongoDB i Java: Docker, Atlas, Compass, konfiguration, CRUD, transaktioner med replica set och seeding. |
 
 ## Verktyg och arbetssätt

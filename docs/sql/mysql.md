@@ -2,7 +2,7 @@
 title: "MySQL i Java"
 description: "Från tom Java-applikation till en MySQL-databas med JDBC: anslutning, CREATE TABLE, INSERT och SELECT steg för steg."
 parent: "SQL"
-nav_order: 50
+nav_order: 62
 ---
 
 # MySQL i Java
@@ -262,4 +262,4 @@ public class Main {
 }
 ```
 
-> **Nästa steg:** i [MySQL med DbHandler](mysql-handler-java.md) flyttar vi databaskoden till en egen klass och håller `Main.java` ren.
+> **Nästa steg:** i [MySQL med DbHandler](mysql-handler.md) flyttar vi databaskoden till en egen klass och håller `Main.java` ren.

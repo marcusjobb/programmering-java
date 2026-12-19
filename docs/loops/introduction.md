@@ -1,5 +1,5 @@
 ---
-title: Loopar i Java
+title: Introduktion till loopar
 description: "En första titt på Javas loopar och vilken du ska välja när."
 author: Marcus Ackre Medina
 parent: Loopar

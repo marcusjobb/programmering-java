@@ -1,5 +1,5 @@
 ---
-title: Hur plattformen är uppbyggd
+title: Hur Java är uppbyggt
 author: Marcus Ackre Medina
 description: "Innan du skriver din första rad Java är det värt att förstå vad som händer när koden körs: JDK, JRE, JVM och bytekod."
 parent: Grunder

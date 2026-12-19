@@ -3,7 +3,7 @@ title: Exempel
 description: "En abstrakt klass för webbskrapning med både färdig kod och abstrakta metoder, och en subklass som fyller i det som saknas."
 grand_parent: Polymorfism
 author: Marcus Ackre Medina
-parent: Abstrakta Klasser
+parent: Abstrakta klasser
 nav_order: 10
 ---
 # Exempel

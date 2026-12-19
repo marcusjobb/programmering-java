@@ -1,5 +1,5 @@
 ---
-title: Abstrakta Klasser
+title: Abstrakta klasser
 description: "En abstrakt klass blandar färdig kod med metoder som saknar implementation, och tvingar varje subklass att fylla i resten."
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina

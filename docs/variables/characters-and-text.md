@@ -1,5 +1,5 @@
 ---
-title: Char
+title: Tecken och text
 description: "En char är ett enda tecken, och samtidigt ett tal, vilket är både förvirrande och praktiskt."
 author: Marcus Ackre Medina
 parent: Variabler

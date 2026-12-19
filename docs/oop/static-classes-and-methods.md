@@ -1,9 +1,9 @@
 ---
-title: Static
+title: Statiska klasser och metoder
 description: "static betyder att något tillhör själva klassen och inte ett enskilt objekt. Du behöver inget objekt för att använda det."
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
-parent: Åtkomstmoderator
+parent: Objektorienterad programmering (OOP)
 nav_order: 130
 ---
 # Static

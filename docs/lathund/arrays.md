@@ -1,5 +1,5 @@
 ---
-title: "Lathund: Arrayer"
+title: "Lathund: arrayer"
 author: Marcus Ackre Medina
 description: "Arrayer i Java: skapa, läsa, ändra, sortera och kopiera med hjälp av klassen Arrays."
 parent: Lathund

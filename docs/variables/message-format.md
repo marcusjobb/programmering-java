@@ -2,7 +2,7 @@
 title: MessageFormat
 author: Marcus Ackre Medina
 description: "MessageFormat fyller numrerade platshållare som {0} och {1} i en mall. Samma värde kan användas flera gånger, och mallen kan bytas per språk."
-parent: Stränghantering
+parent: Variabler
 nav_order: 220
 ---
 # MessageFormat

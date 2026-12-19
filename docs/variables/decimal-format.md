@@ -2,7 +2,7 @@
 title: DecimalFormat
 author: Marcus Ackre Medina
 description: "Med DecimalFormat och mönster som #,##0.00 bestämmer du själv hur ett tal ska se ut: antal decimaler, tusentalsavskiljare och text."
-parent: Stränghantering
+parent: Variabler
 nav_order: 230
 ---
 # DecimalFormat

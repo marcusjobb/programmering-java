@@ -2,7 +2,7 @@
 title: StringJoiner / String.join
 author: Marcus Ackre Medina
 description: "StringJoiner och String.join sätter ihop en lista med en avgränsare mellan varje element, och du slipper det sista kommatecknet."
-parent: Stränghantering
+parent: Variabler
 nav_order: 250
 ---
 # StringJoiner / String.join

@@ -1,5 +1,5 @@
 ---
-title: Git
+title: Git Ordlista
 author: Marcus Ackre Medina
 parent: Ordlista
 nav_order: 10

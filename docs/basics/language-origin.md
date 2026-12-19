@@ -1,5 +1,5 @@
 ---
-title: Java - Ett Kraftfullt Programmeringsspråk.
+title: Varför Java ser ut som det gör
 description: "Java kan låta gammalt och mögligt, men språket används fortfarande överallt, och här ser du varför."
 author: Marcus Ackre Medina
 parent: Grunder

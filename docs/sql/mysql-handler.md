@@ -2,14 +2,14 @@
 title: "MySQL med DbHandler"
 description: "Flytta MySQL-koden till en separat klass och håll Main.java ren — samma projekt som förut, bättre struktur."
 parent: "SQL"
-nav_order: 55
+nav_order: 64
 ---
 
 # MySQL med DbHandler
 
 **Verktyg:** Java 21, Maven, JDBC med MySQL Connector/J, MySQL (t.ex. via Docker)
 
-I [MySQL i Java](mysql-java.md) lade vi all kod direkt i `Main.java`. Det fungerar för enkla program, men när antalet frågor växer blir filen rörig. Lösningen är att flytta all databaskod till en **separat klass** — en `DbHandler`.
+I [MySQL i Java](mysql.md) lade vi all kod direkt i `Main.java`. Det fungerar för enkla program, men när antalet frågor växer blir filen rörig. Lösningen är att flytta all databaskod till en **separat klass** — en `DbHandler`.
 
 `Main.java` vet ingenting om hur SQL fungerar. Den ber `DbHandler` om data och litar på att det funkar.
 

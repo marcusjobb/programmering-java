@@ -1,5 +1,5 @@
 ---
-title: "Lathund: Heltal (int)"
+title: "Lathund: heltal (int)"
 author: Marcus Ackre Medina
 description: "Snabbreferens för heltalstypen int i Java: omvandling, aritmetik, jämförelser och vanliga fallgropar."
 parent: Lathund

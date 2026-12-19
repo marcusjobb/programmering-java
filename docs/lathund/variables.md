@@ -1,5 +1,5 @@
 ---
-title: "Lathund: Variabler"
+title: "Lathund: variabler"
 author: Marcus Ackre Medina
 description: "Snabbreferens för hur du deklarerar, initierar och använder variabler i Java."
 parent: Lathund

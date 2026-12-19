@@ -173,7 +173,7 @@ try (Session session = factory.openSession()) {
 }
 ```
 
-Samma idé som i [JDBC med SQLite](jdbc-sqlite.md). Hibernate skriver SQL:en, men transaktionen är din.
+Samma idé som i [JDBC med SQLite](sqlite.md). Hibernate skriver SQL:en, men transaktionen är din.
 
 ## Relationer
 

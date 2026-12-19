@@ -1,5 +1,5 @@
 ---
-title: "Lathund: Datatyper"
+title: "Lathund: datatyper"
 author: Marcus Ackre Medina
 description: "Översikt över Javas datatyper: primitiva typer, referenstyper, omfång och exempel på deklaration."
 parent: Lathund

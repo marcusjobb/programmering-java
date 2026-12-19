@@ -1,5 +1,5 @@
 ---
-title: "Lathund: if"
+title: "Lathund: if-satsen"
 author: Marcus Ackre Medina
 description: "if, else if och else i Java: syntax, jämförelseoperatorer, skillnaden mot flera if i rad och vanliga misstag."
 parent: Lathund

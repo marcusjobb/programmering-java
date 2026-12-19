@@ -1,5 +1,5 @@
 ---
-title: Arrayer
+title: Arrays
 description: "Arrayer i Java: en rad med värden av samma typ och en storlek som bestäms en gång."
 author: Marcus Ackre Medina
 parent: Datastrukturer

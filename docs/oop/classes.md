@@ -1,5 +1,5 @@
 ---
-title: Klasser och Objekt inom programmering med Java
+title: Klasser och objekt
 description: "En klass är en ritning och ett objekt är ett exemplar byggt efter den. Här bygger du ett BankAccount steg för steg och ser varför klasser finns."
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)

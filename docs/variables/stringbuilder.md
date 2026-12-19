@@ -1,8 +1,8 @@
 ---
-title: Stringbuilder
+title: StringBuilder
 description: "StringBuilder bygger och ändrar text utan att skapa nya strängobjekt vid varje ändring."
 author: Marcus Ackre Medina
-parent: Stränghantering
+parent: Variabler
 nav_order: 240
 ---
 # Stringbuilder

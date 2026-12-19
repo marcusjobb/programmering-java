@@ -1,5 +1,5 @@
 ---
-title: Händelser i Java
+title: Events
 description: "En händelse är en signal en klass skickar ut när något hänt. Andra delar av koden kan lyssna på den utan att klassen vet vem som lyssnar."
 author: Marcus Ackre Medina
 parent: Objektorienterad programmering (OOP)

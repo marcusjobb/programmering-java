@@ -4,7 +4,6 @@ author: Marcus Ackre Medina
 description: "Strängar i Java är objekt av typen String. De är immutabla: du kan inte ändra en sträng, bara skapa en ny. Klassen har massor av metoder för att arbeta med text."
 parent: Variabler
 nav_order: 190
-has_children: true
 ---
 # Stränghantering
 

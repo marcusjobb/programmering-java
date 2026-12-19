@@ -2,7 +2,7 @@
 title: String.format
 author: Marcus Ackre Medina
 description: "String.format fyller platshållare som %s och %d i en mall. Ett anrop i stället för en lång kedja av plustecken."
-parent: Stränghantering
+parent: Variabler
 nav_order: 210
 ---
 # String.format
