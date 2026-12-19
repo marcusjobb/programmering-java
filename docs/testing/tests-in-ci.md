@@ -28,7 +28,7 @@ Knut gjorde inget ont. Det fanns tester som hade sagt stopp, men ingen körde de
 - **CI** (Continuous Integration) bygger och testar koden varje gång någon pushar.
 - Roboten kör på en ny, ren maskin varje gång, så "det funkade på min dator" slutar vara en ursäkt.
 - Roboten ska vara snabb och pålitlig: unit tests och integrationstester med SQLite i minnet, inga tester som ringer externa tjänster, inga flaky tests.
-- Hur du skriver workflow-filen steg för steg: se [GitHub Actions](../tools/git/github-actions.md).
+- Hur du skriver workflow-filen steg för steg: se [GitHub Actions i Git-boken](https://marcusjobb.github.io/git-bok/actions/java-ci/).
 
 ---
 
@@ -80,7 +80,7 @@ Det finns ingen separat "återställ"- och "bygg"-rad som i C#: `mvn verify` kom
 
 Versionsnumren på `actions/...` ändras över tid, så kolla vilka som gäller på GitHub Marketplace när du skriver din egen fil. **Ej kontrollerat:** själva YAML-filen är inte körd på GitHub här, och inte heller versionerna `@v4` eller `distribution: temurin`. Kommandot `mvn --batch-mode verify` är däremot kört lokalt på JDK 21 mot ett projekt med JUnit 5 och JaCoCo, och gick grönt.
 
-Resten av förklaringen, rad för rad, står i [GitHub Actions](../tools/git/github-actions.md).
+Resten av förklaringen, rad för rad, står i [GitHub Actions i Git-boken](https://marcusjobb.github.io/git-bok/actions/java-ci/).
 
 ## Vad ska roboten köra?
 

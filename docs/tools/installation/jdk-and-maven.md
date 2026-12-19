@@ -199,7 +199,7 @@ Kör man `mvn test` i projektet ovan slutar det så här:
 
 Första gången hämtar Maven allt det behöver från internet och sparar det i `~/.m2`. Det tar en stund, nästa gång går det snabbt.
 
-Allt Maven genererar hamnar i `target/`. Den mappen ska aldrig in i Git, se [Git, grunder](../git/git-basics.md).
+Allt Maven genererar hamnar i `target/`. Den mappen ska aldrig in i Git, se [Git-boken](https://marcusjobb.github.io/git-bok/grunder/gitignore/).
 
 ## TL;DR
 
