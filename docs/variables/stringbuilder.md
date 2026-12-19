@@ -80,7 +80,7 @@ Resultat:
 Hocus Pocus! Abracadabra! Simsalabim!
 ```
 
-```Java
+```java
 StringBuilder bond=
     new StringBuilder("My name is ")
     .append("Bond, ")
