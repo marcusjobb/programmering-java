@@ -14,6 +14,10 @@ function entryUrl(entry: any) {
   return id ? `${base}/${id}/` : `${base}/`;
 }
 
+// Språkväxlare: den andra boken. Ändras bara här (och i motsvarande fil i den andra boken).
+const BOOK_BASE = '/programmering-java';
+const OTHER_BOOK = { name: 'C#', base: '/programmering-csharp' };
+
 const allDocs = await getCollection('docs');
 
 const sections = allDocs
@@ -117,6 +121,13 @@ function getChildren(sectionTitle: string) {
       })}
     </ul>
   )}
+
+  <p class="lang-switch">
+    <a id="lang-switch" href={OTHER_BOOK.base + '/'} data-base={BOOK_BASE} data-other-base={OTHER_BOOK.base}
+       title={`Öppnar samma sida i ${OTHER_BOOK.name}-boken`}>
+      Läs den här sidan i {OTHER_BOOK.name} ⇄
+    </a>
+  </p>
 </nav>
 
 <script>
@@ -246,6 +257,18 @@ document.addEventListener('astro:page-load', () => {
   const translateLink = document.getElementById('translate-link') as HTMLAnchorElement | null;
   if (translateLink) {
     translateLink.href = `https://translate.google.com/translate?sl=sv&u=${encodeURIComponent(window.location.href)}`;
+  }
+
+  // Språkväxlare: börjar på den andra bokens startsida, byter till motsvarande sida när listan hämtats
+  const langLink = document.getElementById('lang-switch') as HTMLAnchorElement | null;
+  if (langLink) {
+    const ownBase = langLink.dataset.base ?? '';
+    const otherBase = langLink.dataset.otherBase ?? '';
+    langLink.href = `${otherBase}/`;
+    const rel = relativePath(window.location.pathname, ownBase);
+    loadPages(otherBase).then(pages => {
+      if (pages.length > 0) langLink.href = otherBase + resolveTarget(rel, pages);
+    });
   }
 
   // Hamburger-meny på mobil
